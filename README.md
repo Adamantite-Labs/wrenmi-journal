@@ -38,6 +38,7 @@ Download the newest version from the [releases page](https://github.com/Adamanti
 | System | File | First start |
 |---|---|---|
 | Linux, x86-64 | `Wrenmi-Journal-x86_64.AppImage` | Allow the file to run: in its properties, or with `chmod +x`. Then open it. |
+| Linux, ARM64 | `Wrenmi-Journal-arm64.AppImage` | Allow the file to run: in its properties, or with `chmod +x`. Then open it. |
 | macOS 13 or newer, Intel and Apple silicon | `Wrenmi-Journal-universal-mac.zip` | Unpack it and open the application. macOS refuses the first time. Go to System Settings › Privacy & Security and choose *Open Anyway*. |
 | Windows, x64 | `Wrenmi-Journal-win.zip` | Choose *Extract all*, then open `Wrenmi Journal.exe`. If Windows shows *Windows protected your PC*, choose *More info*, then *Run anyway*. |
 
