@@ -83,6 +83,9 @@ jobs:
 
       - name: Build the package and test it
         if: runner.os != 'Linux'
+        env:
+          # The Mac package is signed ad hoc, with no certificate or secret, so a pull request signs it too.
+          CSC_FOR_PULL_REQUEST: 'true'
         run: npm run build:check
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
