@@ -22,16 +22,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-26.04
             package: package:linux
             files: build/dist/*.AppImage
-          - os: ubuntu-24.04-arm
+          - os: ubuntu-26.04-arm
             package: package:linux:arm64
             files: build/dist/*.AppImage
-          - os: macos-latest
+          - os: macos-26
             package: package:mac
             files: build/dist/*.zip
-          - os: windows-latest
+          - os: windows-2025-vs2026
             package: package:windows
             files: build/dist/*.zip
 
@@ -88,7 +88,7 @@ jobs:
   draft:
     name: draft release
     needs: package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
