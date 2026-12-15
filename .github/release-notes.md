@@ -1,10 +1,8 @@
-Routine update. Install it when convenient.
+The first release of Wrenmi Journal.
 
-<!-- For a security release, replace the line above with: Security update. Please install it soon. -->
+<!-- From 1.0.1 on, the first line is one of two: "Routine update. Install it when convenient." or "Security update. Please install it soon.", followed by a Changes section. -->
 
-## Changes
-
--
+A private journal for Linux, macOS and Windows, kept in one encrypted file on your own computer. It needs no account and runs without being installed. Before you rely on it, read [what it protects against and what it does not](https://github.com/Adamantite-Labs/wrenmi-journal#read-before-you-rely-on-it).
 
 ## Download
 

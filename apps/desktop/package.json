@@ -1,6 +1,6 @@
 {
   "name": "@wrenmi/desktop",
-  "version": "0.9.9",
+  "version": "1.0.0",
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
