@@ -26,6 +26,7 @@ const out = join(root, 'build', 'package-check');
 const mac = process.platform === 'darwin';
 const win = process.platform === 'win32';
 const linux = process.platform === 'linux';
+const linuxFolder = process.arch === 'arm64' ? 'linux-arm64-unpacked' : 'linux-unpacked';
 const names = JSON.parse(
   execFileSync(process.execPath, [join(root, 'scripts', 'package-names.mjs')], { encoding: 'utf8' }),
 ) as { productName: string; windowsProgram: string; macApp: string; macBinary: string; linuxBinary: string };
@@ -36,12 +37,12 @@ const binary = mac
   ? join(bundle, 'Contents', 'MacOS', names.macBinary)
   : win
     ? join(folder, names.windowsProgram)
-    : join(out, 'linux-unpacked', names.linuxBinary);
+    : join(out, linuxFolder, names.linuxBinary);
 const resources = mac
   ? join(bundle, 'Contents', 'Resources')
   : win
     ? join(folder, 'app', 'resources')
-    : join(out, 'linux-unpacked', 'resources');
+    : join(out, linuxFolder, 'resources');
 const built = existsSync(binary);
 const suffix = mac ? '-universal-mac.zip' : win ? '-win.zip' : '.AppImage';
 
