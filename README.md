@@ -1,7 +1,7 @@
 # Wrenmi Journal
 
 A private journal for Linux, macOS (13 or newer) and Windows. Everything you write is kept in one encrypted file on
-your own computer. There is no account, no server and nothing to install.
+your own computer. It needs no account and runs without being installed.
 
 The application calls that file your *Journal Vault*. These documents call it the container, because
 it can hold up to three journals, each with its own password.
@@ -42,46 +42,30 @@ Download the newest version from the [releases page](https://github.com/Adamanti
 | Windows, x64 | `Wrenmi-Journal-win.zip` | Choose *Extract all*, then open `Wrenmi Journal.exe`. If Windows shows *Windows protected your PC*, choose *More info*, then *Run anyway*. |
 
 macOS and Windows show these messages because the application is not notarised by Apple and not signed with
-a Windows certificate. Where Smart App Control is on, Windows can block the application without offering
-a way to run it.
+a Windows certificate.
 
-If Smart App Control blocks it, the only way to run the application is to turn Smart App Control
-off, in *Windows Security › App & browser control*. This lowers protection for the whole computer,
-and on some versions of Windows it cannot be turned on again without reinstalling. If you prefer to
-keep it on, do not use the application on that computer.
+Where Smart App Control is on, Windows can block the application without offering a way to run it. The only
+way round that is to turn Smart App Control off in *Windows Security › App & browser control*, which lowers
+protection for the whole computer and on some versions of Windows cannot be undone without reinstalling.
 
 ### Check your download
 
-Each release includes `SHA256SUMS`, which lists the SHA-256 of every file. Compare it with the one your
-computer calculates:
-
-| System | Command |
-|---|---|
-| Linux | `sha256sum <file>` |
-| macOS | `shasum -a 256 <file>` |
-| Windows (PowerShell) | `Get-FileHash <file>` |
-
-If they differ, do not open the file. If they match, the file is the one on the releases page. That does not
-prove who put it there. The signature does.
+Each release includes `SHA256SUMS`, which lists the SHA-256 of every file. Compare it with what
+`sha256sum <file>` (Linux), `shasum -a 256 <file>` (macOS) or `Get-FileHash <file>` (PowerShell) prints. If
+they differ, do not open the file. If they match, the file is the one on the releases page, which still does
+not prove who put it there. The signature does.
 
 ### Check the signature
 
-`SHA256SUMS` is signed with the release key. Its public key is:
-
-```
-RWSYmLNKzBR8dwNk+GOFiP359ri4kuFyhG7Pvl3KK+qxmFMkxxniJg/f
-```
-
-Install [minisign](https://jedisct1.github.io/minisign/), download `SHA256SUMS` and `SHA256SUMS.minisig` from the
-release, and run:
+`SHA256SUMS` is signed with [minisign](https://jedisct1.github.io/minisign/). Download it and
+`SHA256SUMS.minisig` from the release and run this, which contains the public key:
 
 ```
 minisign -Vm SHA256SUMS -P RWSYmLNKzBR8dwNk+GOFiP359ri4kuFyhG7Pvl3KK+qxmFMkxxniJg/f
 ```
 
-It should print `Signature and comment signature verified`. Anything else means the list was not signed with this
-key: do not use the files. Keep a note of the key. A release signed with a different one is not ours, even if
-this page shows the new key.
+It should print `Signature and comment signature verified`. If it prints anything else, do not use the files.
+Keep a note of the key: a release signed with a different one is not ours, even if this page shows the new key.
 
 ## Read before you rely on it
 
