@@ -53,6 +53,17 @@ jobs:
       - name: API contract — no drift
         run: npm run openapi:check
 
+      - name: Fetch the C libraries
+        shell: bash
+        run: npm run fetch:native
+
+      - name: udev headers for libfido2
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libudev-dev
+
+      - name: Build addon
+        run: npm run build:addon
+
       - name: Test
         run: npm test
 
