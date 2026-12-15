@@ -129,6 +129,17 @@ describe('what the differ finds', () => {
     expect(diff.slotsTouched).toEqual([1]);
   });
 
+  it('names no region that a changed run of pages only passes over', async () => {
+    const diff = await afterEditing(() => {
+      plant(0, 1);
+      plant(REGION_ALIGNMENT, 1);
+    });
+
+    expect(diff.ranges.map((range) => range.region.name)).toEqual(['file salt', 'slot 0 metadata (second copy)']);
+    expect(diff.ranges.map((range) => range.differingBytes)).toEqual([1, 1]);
+    expect(diff.ranges[1]!.firstDifference).toBe(REGION_ALIGNMENT);
+  });
+
   it('splits an extent that crosses a sub-region boundary, counting each side', async () => {
     const boundary = walOffsetOf(0);
     const diff = await afterEditing(() => {
@@ -233,19 +244,20 @@ describe('the differ against randomised edits', () => {
       writeFileSync(target, random(size));
       const before = await snapshotContainer(target, join(workspace, `random-before-${String(round)}.bin`));
 
-      const planted = new Set<number>();
-      const bytes = readFileSync(target);
+      const original = readFileSync(target);
+      const bytes = Buffer.from(original);
       for (let i = 0, wanted = pick(6); i < wanted; i++) {
-        const page = pick(pages);
-        const at = page * REGION_ALIGNMENT;
+        const at = pick(pages) * REGION_ALIGNMENT;
         const width = Math.max(1, pick(Math.min(REGION_ALIGNMENT, size - at)));
         for (let j = 0; j < width; j++) bytes[at + j] = bytes[at + j]! ^ 0xff;
-        for (let covered = at; covered < at + width; covered += REGION_ALIGNMENT) {
-          planted.add(covered - (covered % REGION_ALIGNMENT));
-        }
-        planted.add(page * REGION_ALIGNMENT);
       }
       writeFileSync(target, bytes);
+      // Two edits of one page can cancel out, so a page counts as planted only if it differs.
+      const planted = new Set<number>();
+      for (let at = 0; at < size; at += REGION_ALIGNMENT) {
+        const end = at + REGION_ALIGNMENT;
+        if (!original.subarray(at, end).equals(bytes.subarray(at, end))) planted.add(at);
+      }
       plantedTotal += planted.size;
       if (planted.size === 0) emptyRounds += 1;
 

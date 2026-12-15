@@ -266,8 +266,18 @@ async function countPerRange(
         const readB = await right.read(b, 0, length, range.from);
         const usable = Math.min(readA.bytesRead, readB.bytesRead);
         let differing = 0;
-        for (let i = 0; i < usable; i++) if (a[i] !== b[i]) differing += 1;
-        out.push({ ...range, differingBytes: differing });
+        let first = -1;
+        let last = -1;
+        for (let i = 0; i < usable; i++) {
+          if (a[i] === b[i]) continue;
+          differing += 1;
+          if (first < 0) first = range.from + i;
+          last = range.from + i;
+        }
+        // A changed run of pages can pass over a small region that did not change.
+        if (differing > 0) {
+          out.push({ ...range, firstDifference: first, lastDifference: last, differingBytes: differing });
+        }
       }
     } finally {
       await right.close();
