@@ -88,7 +88,7 @@ if (( WINDOWS )); then
   done
   FIDO_OPTS+=(-DCBOR_LIBRARIES=cbor -DCRYPTO_LIBRARIES=crypto -DZLIB_LIBRARIES=zs)
   # Newer MSVC warns (C4815) on a flexible array member in u2f.c, and libfido2 builds with -WX.
-  FIDO_OPTS+=("-DCMAKE_C_FLAGS_RELEASE=/O2 /Ob2 /DNDEBUG /wd4815")
+  FIDO_OPTS+=("-DCMAKE_C_FLAGS_RELEASE=-O2 -Ob2 -DNDEBUG -wd4815")
 fi
 build libfido2 "${FIDO_OPTS[@]}"
 
