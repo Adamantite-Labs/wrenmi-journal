@@ -101,9 +101,6 @@ const report = [
   '|---|---|---|---|',
   ...rows,
   '',
-  'Decide each newer version by the three questions in the release policy: is it in the package, can something',
-  'from outside reach it, is it being used already.',
-  '',
 ].join('\n');
 
 if (process.argv[2]) writeFileSync(process.argv[2], report);

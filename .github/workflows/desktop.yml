@@ -53,11 +53,19 @@ jobs:
         shell: bash
         run: npm run fetch:native
 
+      - name: udev headers for libfido2
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libudev-dev
+
       - name: Build addon
         run: npm run build:addon
 
       - name: Fetch the Electron binary
         run: node node_modules/electron/install.js
+
+      - name: Let Chromium's sandbox use user namespaces
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - name: End-to-end and heap batteries
         run: xvfb-run --auto-servernum npm run e2e

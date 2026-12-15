@@ -59,6 +59,10 @@ jobs:
       - name: Fetch the Electron binary
         run: node node_modules/electron/install.js
 
+      - name: Let Chromium's sandbox use user namespaces
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Xvfb
         if: runner.os == 'Linux'
         run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb)
