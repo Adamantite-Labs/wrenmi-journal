@@ -11,6 +11,7 @@ Routine update. Install it when convenient.
 | System | File |
 |---|---|
 | Linux, x86-64 | `Wrenmi-Journal-x86_64.AppImage` |
+| Linux, ARM64 | `Wrenmi-Journal-arm64.AppImage` |
 | macOS 13 or newer, Intel and Apple silicon | `Wrenmi-Journal-universal-mac.zip` |
 | Windows, x64 | `Wrenmi-Journal-win.zip` |
 
