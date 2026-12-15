@@ -118,6 +118,10 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: npm run desktop:build
 
+      - name: Let Chromium's sandbox use user namespaces
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: The gate, one group per process (format, power, timing, measure, app)
         if: matrix.os == 'ubuntu-latest'
         run: xvfb-run --auto-servernum npm run gate

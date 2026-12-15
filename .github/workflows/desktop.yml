@@ -63,6 +63,10 @@ jobs:
       - name: Fetch the Electron binary
         run: node node_modules/electron/install.js
 
+      - name: Let Chromium's sandbox use user namespaces
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: End-to-end and heap batteries
         run: xvfb-run --auto-servernum npm run e2e
 

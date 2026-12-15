@@ -46,15 +46,21 @@ if (( WINDOWS )); then
   COMMON+=(-A x64 -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded)
 fi
 
+failed() { # failed <name>: the compiler's errors, then the end of the log
+  grep -i -E '(fatal )?error [A-Z]*[0-9]+|: error|undefined reference' "$WORK/$1.log" | sort -u | head -30
+  tail -40 "$WORK/$1.log"
+  exit 1
+}
+
 build() { # build <name> <cmake options...>
   local name="$1"; shift
   echo "==> building $name"
   cmake -S "$SRC/$name" -B "$WORK/$name" "${COMMON[@]}" "$@" >"$WORK/$name.log" 2>&1 \
-    || { tail -40 "$WORK/$name.log"; exit 1; }
+    || failed "$name"
   cmake --build "$WORK/$name" --config Release -j "$JOBS" >>"$WORK/$name.log" 2>&1 \
-    || { tail -40 "$WORK/$name.log"; exit 1; }
+    || failed "$name"
   cmake --install "$WORK/$name" --config Release >>"$WORK/$name.log" 2>&1 \
-    || { tail -40 "$WORK/$name.log"; exit 1; }
+    || failed "$name"
 }
 
 build zlib -DZLIB_BUILD_TESTING=OFF -DZLIB_BUILD_SHARED=OFF -DZLIB_BUILD_STATIC=ON
