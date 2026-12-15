@@ -1,0 +1,20 @@
+Wrenmi Journal
+Copyright (C) 2026 The Wrenmi Journal authors
+
+Wrenmi Journal is free software: you can redistribute it and/or modify it under
+the terms of version 3 of the GNU General Public License as published by the
+Free Software Foundation. The licence is in the file LICENSE.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE.
+
+Additional permission under section 7 of the GNU GPL, version 3:
+
+If you modify this program, or any covered work, by linking or combining it with
+the LibreSSL or OpenSSL library (or a modified version of either), containing
+parts covered by the terms of the OpenSSL or SSLeay licences, the copyright
+holders grant you additional permission to convey the resulting work.
+Corresponding Source for a non-source form of such a combination shall include
+the source code for the parts of LibreSSL or OpenSSL used as well as that of the
+covered work.

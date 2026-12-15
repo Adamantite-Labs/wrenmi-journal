@@ -1,0 +1,44 @@
+name: C library versions
+
+# Dependabot does not watch the C libraries. Once a week this compares them with upstream and keeps one
+# open issue up to date when any is behind.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Compare
+        id: compare
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-native-versions.mjs report.md
+
+      - name: Open or update the issue
+        if: steps.compare.outputs.newer != '0' || steps.compare.outputs.failed != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: A C library has a newer version
+        run: |
+          number="$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi

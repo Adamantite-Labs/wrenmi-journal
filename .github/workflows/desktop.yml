@@ -1,0 +1,66 @@
+name: Desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/desktop/**'
+      - 'packages/ui/**'
+      - 'packages/api/**'
+      - 'packages/api-contract/**'
+      - 'packages/db/**'
+      - 'fixtures/**'
+      - '.github/workflows/desktop.yml'
+  pull_request:
+    paths:
+      - 'apps/desktop/**'
+      - 'packages/ui/**'
+      - 'packages/api/**'
+      - 'packages/api-contract/**'
+      - 'packages/db/**'
+      - 'fixtures/**'
+      - '.github/workflows/desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: end to end (electron)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Build TypeScript
+        run: npm run typecheck
+
+      - name: Fetch Argon2 and SQLite sources
+        shell: bash
+        run: npm run fetch:native
+
+      - name: Build addon
+        run: npm run build:addon
+
+      - name: Fetch the Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: End-to-end and heap batteries
+        run: xvfb-run --auto-servernum npm run e2e
+
+      - name: Renderer suite
+        run: npx vitest run packages/ui

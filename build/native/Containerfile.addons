@@ -1,0 +1,13 @@
+ARG BASE
+FROM ${BASE}
+ARG NODE_VERSION
+ARG NODE_ARCH
+ARG NODE_SHA256
+
+RUN dnf -y -q install systemd-devel && dnf clean all
+
+RUN curl -fsSLo /tmp/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" \
+ && echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - \
+ && mkdir -p /opt/node && tar xJf /tmp/node.tar.xz -C /opt/node --strip-components=1 && rm /tmp/node.tar.xz
+
+ENV PATH=/opt/node/bin:$PATH

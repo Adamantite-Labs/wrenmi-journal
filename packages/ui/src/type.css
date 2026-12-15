@@ -1,0 +1,84 @@
+:root {
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 16px;
+  --text-lg: 28px;
+  --text-xl: 40px;
+  --text-2xl: 64px;
+  --text-3xl: 64px;
+
+  --leading-tight: calc(1em + 8px);
+  --leading-normal: 1.5;
+  --leading-prose: 1.5;
+}
+
+body {
+  line-height: 24px;
+}
+
+.hint,
+small {
+  line-height: 20px;
+}
+
+h1,
+.editor-body .ProseMirror h1 {
+  font-size: 64px;
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+}
+
+h2,
+.editor-body .ProseMirror h2 {
+  font-size: 40px;
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-medium);
+}
+
+h3,
+.editor-body .ProseMirror h3 {
+  font-size: 28px;
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-medium);
+}
+
+:is([role='dialog'], [role='alertdialog']) :is(h1, h2, .confirm-title) {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.editor-body .ProseMirror {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.editor .title {
+  font-size: 40px;
+  font-weight: var(--weight-bold);
+}
+
+button {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--weight-medium);
+}
+
+.room-bar-dismiss {
+  font-size: 18px;
+}
+
+.card-day,
+.preview-day {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.search-box input {
+  font-size: 22px;
+}
+
+:is(.preset-disk, .destination-name, .free-up-total, .created-lede) {
+  font-size: 18px;
+  line-height: 1.4;
+}

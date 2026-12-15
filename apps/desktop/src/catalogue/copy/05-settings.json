@@ -1,0 +1,1167 @@
+{
+  "area": "Settings",
+  "screens": [
+    {
+      "screen": "Settings: the frame around every page",
+      "howToGetThere": "Settings, bottom right of the sidebar",
+      "states": ["settings-filter", "settings-rail-folded"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Settings", "shows": "Title at the top, light and in the theme’s colour, with a gear before it."},
+            {"say": "[category] › [page above] › [page]", "shows": "Under the title: where the open page is. Each step before the last is underlined and opens it; a category opens on its first page. Read out by screen readers as “Where this page is”."},
+            {"say": "Back to the journal", "shows": "Beside the title. Leaves Settings."},
+            {"say": "Settings updated", "shows": "A green toast at the bottom right after a setting is saved, with a line per thing that changed (Theme changed to Dusk). Gone after ten seconds; several stack, up to eight."},
+            {"say": "Settings not updated", "shows": "A red toast instead when the save failed: what was not changed, the reason when known, “It was put back as it was.”, and an error code to quote (WJ-1001 with the server’s code and status)."},
+            {"say": "Loading…", "shows": "While the settings load."},
+            {"say": "Could not read this journal’s settings.", "shows": "When they cannot be loaded."}
+          ]
+        },
+        {
+          "section": "The rail (left)",
+          "texts": [
+            {"say": "Settings sections", "shows": "Read out by screen readers as the name of the rail."},
+            {"say": "Editor", "shows": "A category in the rail, with a mark before it and a chevron after it, all closed at first. Pressing it opens it and closes any other; while closed, the one holding the open page is in blue."},
+            {"say": "Writing", "shows": "Under Editor once it is open: opens the page."},
+            {"say": "How entries save, check spelling and show formatting while you write.", "shows": "Under the page title once it is open."},
+            {"say": "Saving", "shows": "Indented under Writing: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Spelling", "shows": "Indented under Writing: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Formatting", "shows": "Indented under Writing: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Journal Fields", "shows": "Indented under Writing, after its parts: a page of its own."},
+            {"say": "Make fields to fill in on entries, like a mood, a place or the weather.", "shows": "Under the page title once it is open."},
+            {"say": "Look & feel", "shows": "Under Appearance once it is open: opens the page."},
+            {"say": "How Wrenmi Journal looks, and the keys that work it.", "shows": "Under the page title once it is open."},
+            {"say": "Entry list", "shows": "Indented under Appearance: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Autoplay", "shows": "Indented under Appearance: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Theme", "shows": "Indented under Appearance: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Shortcuts", "shows": "Indented under Appearance: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Security & Privacy", "shows": "A category in the rail, with a mark before it and a chevron after it, all closed at first. Pressing it opens it and closes any other; while closed, the one holding the open page is in blue."},
+            {"say": "Password & locking", "shows": "Under Security & Privacy once it is open: opens the page."},
+            {"say": "How you get into this journal, and when it locks.", "shows": "Under the page title once it is open."},
+            {"say": "Password", "shows": "Indented under Password & locking: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Auto-lock", "shows": "Indented under Password & locking: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "After locking", "shows": "Indented under Password & locking: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Privacy", "shows": "Under Security & Privacy once it is open: opens the page."},
+            {"say": "What other people, apps and websites can see.", "shows": "Under the page title once it is open."},
+            {"say": "Screen hiding", "shows": "Indented under Privacy: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Web links", "shows": "Indented under Privacy: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Unencrypted copies", "shows": "Indented under Privacy: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Storage & Data", "shows": "A category in the rail, with a mark before it and a chevron after it, all closed at first. Pressing it opens it and closes any other; while closed, the one holding the open page is in blue."},
+            {"say": "Storage", "shows": "Under Storage & Data once it is open: opens the page."},
+            {"say": "How full this journal is, what takes the room, and making more.", "shows": "Under the page title once it is open."},
+            {"say": "Space used", "shows": "Indented under Storage: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Journal size", "shows": "Indented under Storage: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Files", "shows": "Indented under Storage, after its parts: a page of its own."},
+            {"say": "The files stored in this journal.", "shows": "Under the page title once it is open."},
+            {"say": "Pictures", "shows": "Indented under Storage, after Files: a page of its own."},
+            {"say": "What happens to pictures when you add them.", "shows": "Under the page title once it is open."},
+            {"say": "Size", "shows": "A part of the Pictures page once it is open."},
+            {"say": "Web pictures", "shows": "A part of the Pictures page once it is open."},
+            {"say": "Image metadata", "shows": "A part of the Pictures page once it is open."},
+            {"say": "Versions", "shows": "Indented under Storage, after its parts: a page of its own."},
+            {"say": "Earlier versions of entries, and the room they take.", "shows": "Under the page title once it is open."},
+            {"say": "Trash", "shows": "Indented under Storage, after its parts: a page of its own."},
+            {"say": "How long deleted entries stay in the trash.", "shows": "Under the page title once it is open."},
+            {"say": "Backup", "shows": "Under Storage & Data once it is open: opens the page."},
+            {"say": "Keep a copy, check it for damage, and make sure it can always be opened.", "shows": "Under the page title once it is open."},
+            {"say": "Backup", "shows": "Indented under Backup: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Without Wrenmi Journal", "shows": "Indented under Backup: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Import", "shows": "Under Storage & Data once it is open: opens the page."},
+            {"say": "Bring entries in from another app or another journal.", "shows": "Under the page title once it is open."},
+            {"say": "Export", "shows": "Under Storage & Data once it is open: opens the page."},
+            {"say": "Take a copy of your writing with you.", "shows": "Under the page title once it is open."},
+            {"say": "Encrypted copy", "shows": "Indented under Export: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Readable copy", "shows": "Indented under Export: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Advanced", "shows": "A category in the rail, with a mark before it and a chevron after it, all closed at first. Pressing it opens it and closes any other; while closed, the one holding the open page is in blue."},
+            {"say": "Maintenance", "shows": "Under Advanced once it is open: opens the page; also its title."},
+            {"say": "Rarely needed, and some of it cannot be undone.", "shows": "Under the page title once it is open."},
+            {"say": "Re-encryption", "shows": "Indented under Advanced: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "This computer", "shows": "Indented under Advanced: goes to that part of the page, and is marked while it is on screen."},
+            {"say": "Delete journal", "shows": "Indented under Advanced: goes to that part of the page, and is marked while it is on screen. In red."}
+          ]
+        },
+        {
+          "section": "Find a setting (top of the rail)",
+          "texts": [
+            {"say": "Find a setting…", "shows": "Inside the box at the top of the rail, before anything is typed."},
+            {"say": "Find a setting", "shows": "Read out by screen readers as the name of the box."},
+            {"say": "Settings found", "shows": "Read out by screen readers as the name of the list of results."},
+            {"say": "[number] found", "shows": "Over the results."},
+            {"say": "Nothing matches every word. Closest:", "shows": "Over the results when only some of the words typed match."},
+            {"say": "No setting matches “[words]”.", "shows": "When nothing matches."}
+          ]
+        },
+        {
+          "section": "Find a setting: what it can find",
+          "texts": [
+            {"say": "Saving", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Spelling", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Formatting", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Journal Fields", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Entry list", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Autoplay", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Theme", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Wrenmi Journal follows your system’s light or dark mode.", "shows": "Under that result."},
+            {"say": "Shortcuts", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Size", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Web pictures", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Image metadata", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Password", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Forgotten password", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "A lost password cannot be recovered, by Wrenmi Journal or anyone else.", "shows": "Under that result."},
+            {"say": "Auto-lock", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "After locking", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Screen hiding", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Web links", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Unencrypted copies", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Space used", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Journal size", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Files", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Earlier versions", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Emptying the trash", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Backup", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Without Wrenmi Journal", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Import", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Encrypted copy", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Readable copy", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Re-encryption", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "This computer", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."},
+            {"say": "Delete journal", "shows": "A result, with the page it is on under it. Pressing it goes there and lights the setting up."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "That did not save. The setting is unchanged.", "shows": "When a change to any setting fails to save."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Writing",
+      "howToGetThere": "Settings › Writing",
+      "states": ["settings-writing"],
+      "sections": [
+        {
+          "section": "Saving",
+          "choices": [
+            {
+              "choice": "Save automatically",
+              "texts": [
+                {"say": "Saving", "shows": "Heading of the group."},
+                {"say": "Save automatically", "shows": "A switch, on by default."},
+                {"say": "Saves your changes as you write.", "shows": "Under the switch."},
+                {"say": "When off: Changes are saved when you click Save, leave the entry, close it, or lock the journal.", "shows": "Under that, always."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Spelling",
+          "choices": [
+            {
+              "choice": "Check spelling",
+              "texts": [
+                {"say": "Spelling", "shows": "Heading of the group."},
+                {"say": "Check spelling", "shows": "A switch."},
+                {"say": "Underlines misspelled words as you write, with corrections on the right-click.", "shows": "Under the switch."},
+                {"say": "Spellcheck runs inside Wrenmi Journal: nothing is sent anywhere. Words you add are kept in this journal, not on this computer.", "shows": "Under that."},
+                {"say": "Language", "shows": "Label of the language choice."}
+              ]
+            },
+            {
+              "choice": "Words you added",
+              "texts": [
+                {"say": "Words you added", "shows": "Heading of the list; also read out by screen readers."},
+                {"say": "None yet. Right-click an underlined word and choose Add to dictionary.", "shows": "When the list is empty."},
+                {"say": "The words you added could not be read.", "shows": "When the list cannot load."},
+                {"say": "Remove", "shows": "Beside each word; read out as “Remove [word]”."},
+                {"say": "Remove [word]", "shows": "Read out by screen readers."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Formatting",
+          "choices": [
+            {
+              "choice": "How entries open",
+              "texts": [
+                {"say": "Formatting", "shows": "Heading of the group; also read out by screen readers for the choices."},
+                {"say": "Choose how entries open. Aa and M↓ on an entry switch it while it is open.", "shows": "Under the heading."},
+                {"say": "Normal", "shows": "First choice."},
+                {"say": "Shows formatting as it will look. Markdown you type, like **bold** or # at the start of a line, formats as you type.", "shows": "Under “Normal”."},
+                {"say": "Markdown", "shows": "Second choice."},
+                {"say": "Shows each entry as Markdown, in an editor that colours it.", "shows": "Under “Markdown”."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Fields",
+      "howToGetThere": "Settings › Journal Fields",
+      "states": ["settings-fields"],
+      "sections": [
+        {
+          "section": "The list",
+          "texts": [
+            {"say": "Loading…", "shows": "While the fields load."},
+            {"say": "The fields could not be read.", "shows": "When they cannot load."},
+            {"say": "No fields yet.", "shows": "When there are none."},
+            {"say": "Drag to move", "shows": "On hovering a field’s grip. A field is dragged by its row to a new place; the arrows move it from the keyboard."},
+            {"say": "Fields", "shows": "Read out by screen readers as the name of the list."},
+            {"say": "[type]: [choices] · [where]", "shows": "Under each field’s name: its type, its choices for a list, and where it is offered, e.g. “Choice from a list: happy, busy · Every notebook”."},
+            {"say": "Every notebook", "shows": "Where a field is offered."},
+            {"say": "No notebook", "shows": "Where a field is offered, when no notebook is chosen."},
+            {"say": "In [notebooks]", "shows": "Where a field is offered, when some are chosen."},
+            {"say": "Move [field] up", "shows": "Read out by screen readers for ↑."},
+            {"say": "Move [field] down", "shows": "Read out by screen readers for ↓."},
+            {"say": "Edit", "shows": "Beside each field."},
+            {"say": "Delete", "shows": "Beside each field. Asks first."},
+            {"say": "Add field", "shows": "Under the list."}
+          ]
+        },
+        {
+          "section": "Delete a field?",
+          "texts": [
+            {"say": "Delete the field “[field]”?", "shows": "Title; read out as “Delete the field [field]”."},
+            {"say": "No entry has a value for it.", "shows": "When nothing uses it."},
+            {"say": "[number] entries have a value for it, counting any in the trash. The values are removed; the entries are kept.", "shows": "When entries use it; “1 entry has a value”, “The value is” for one."},
+            {"say": "This cannot be undone.", "shows": "Always."},
+            {"say": "Cancel", "shows": "Keeps the field."},
+            {"say": "Delete field", "shows": "Deletes it."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "That field was deleted. The list has been read again.", "shows": "When the field was deleted meanwhile."},
+            {"say": "Another field already has that name.", "shows": "When the name is taken."},
+            {"say": "Entries have values for this field, so its type can’t change. Remove those values first.", "shows": "When changing the type of a field in use."},
+            {"say": "Add at least one choice.", "shows": "When a list field has no choices."},
+            {"say": "A journal can have up to [number] fields.", "shows": "At the limit."},
+            {"say": "The list changed. Try again.", "shows": "When the list changed meanwhile."},
+            {"say": "That change could not be made.", "shows": "When a change fails."},
+            {"say": "That change could not be made. Try again in a moment.", "shows": "When a change fails for a passing reason."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Tags",
+      "howToGetThere": "Settings › Editor › Tags, or Manage tags… on a tag's menu, which opens it found to that tag",
+      "states": ["settings-tags", "tag-merge"],
+      "sections": [
+        {
+          "section": "The list",
+          "texts": [
+            {"say": "A tag lasts as long as an entry or a file carries it. Add one by typing it on an entry.", "shows": "Over the list."},
+            {"say": "Loading…", "shows": "While the tags load."},
+            {"say": "Could not read the tags.", "shows": "When they cannot load."},
+            {"say": "No tags yet.", "shows": "When there are none."},
+            {"say": "Find a tag…", "shows": "In the box over the list."},
+            {"say": "Sort by", "shows": "Beside it: Name, or Most used."},
+            {"say": "No tag matches “[words]”.", "shows": "When the box matches nothing."},
+            {"say": "Tags", "shows": "Read out by screen readers as the name of the list."},
+            {"say": "[number] entries · [number] in the trash · [number] files", "shows": "Beside each tag, each part only when there are any."},
+            {"say": "In the trash only ([number] entries)", "shows": "For a tag only trashed entries carry."},
+            {"say": "Entries", "shows": "Beside a tag live entries carry. Lists them; each opens the entry."},
+            {"say": "Rename", "shows": "Beside each tag. Edits the name in place; a name that exists asks to merge."},
+            {"say": "Icon", "shows": "Beside each tag. Opens the icon picker."},
+            {"say": "Colour", "shows": "Beside each tag. Shows the seven colours and No colour."},
+            {"say": "Delete", "shows": "Beside each tag. Asks first."},
+            {"say": "A tag cannot contain a comma, so it was not renamed.", "shows": "After a rename with a comma."}
+          ]
+        },
+        {
+          "section": "Delete a tag?",
+          "texts": [
+            {"say": "Delete the tag “[tag]”?", "shows": "Title."},
+            {"say": "It is on [number] entries, [number] in the trash and [number] files.", "shows": "What it touches, each part only when there are any."},
+            {"say": "It will be removed from all of them. The entries and files themselves are kept.", "shows": "Under it."},
+            {"say": "This cannot be undone.", "shows": "As a warning."},
+            {"say": "Cancel", "shows": "Keeps it."},
+            {"say": "Delete tag", "shows": "Deletes it."}
+          ]
+        },
+        {
+          "section": "Merge two tags",
+          "texts": [
+            {"say": "Merge “[tag]” into “[other tag]”?", "shows": "Title, when a tag is renamed to the name of one that exists. Always asked."},
+            {"say": "There is already a tag called “[other tag]”. Everything tagged “[tag]” will be tagged “[other tag]” instead, and “[tag]” will be gone.", "shows": "Under the title."},
+            {"say": "The two cannot be separated again.", "shows": "As a warning."},
+            {"say": "Cancel", "shows": "Keeps both. Has the focus."},
+            {"say": "Merge tags", "shows": "Merges them."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Appearance › Look & feel",
+      "howToGetThere": "Settings › Appearance › Look & feel",
+      "states": ["settings-appearance"],
+      "sections": [
+        {
+          "section": "Entry list",
+          "choices": [
+            {
+              "choice": "How entries are listed",
+              "texts": [
+                {"say": "Entry list", "shows": "Heading of the group; also read out by screen readers for the choices."},
+                {"say": "Choose how entries are shown in the list.", "shows": "Under the heading."},
+                {"say": "Detailed", "shows": "First choice, with a small preview of an entry."},
+                {"say": "Shows each entry’s title, its first lines, its tags and a picture, beside the date.", "shows": "Under “Detailed”."},
+                {"say": "Compact", "shows": "Second choice."},
+                {"say": "Shows each entry’s title, with its date and time underneath.", "shows": "Under “Compact”."},
+                {"say": "[month] [day], [year]", "shows": "The date in each preview."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Autoplay",
+          "choices": [
+            {
+              "choice": "Play main audio",
+              "texts": [
+                {"say": "Autoplay", "shows": "Heading of the group."},
+                {"say": "Play main audio when an entry opens", "shows": "A switch."},
+                {"say": "Starts the entry's main audio when you open it.", "shows": "Under the switch."},
+                {"say": "When off: Press ▶ beside the title to play it.", "shows": "Under that."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Theme",
+          "texts": [
+            {"say": "Theme", "shows": "Heading of the group."},
+            {"say": "Wrenmi Journal follows your system’s light or dark mode.", "shows": "Under the heading."}
+          ]
+        },
+        {
+          "section": "Shortcuts",
+          "texts": [
+            {"say": "Shortcuts", "shows": "Heading of the group."},
+            {"say": "Keyboard shortcuts", "shows": "Heading of the list inside the group."},
+            {"say": "Use these keys anywhere in Wrenmi Journal. Click a key to change it, and press [keys] to see the full list.", "shows": "Under the heading. “the help key” when that shortcut has no key."},
+            {"say": "the help key", "shows": "In that line when the list has no key."},
+            {"say": "Change the key for [shortcut]", "shows": "Read out by screen readers for each key button; hover text “Change”."},
+            {"say": "Change", "shows": "Hover text on a key button."},
+            {"say": "Press the new keys… Esc to cancel", "shows": "On the key button while waiting for new keys."},
+            {"say": "Remove", "shows": "Beside a key: leaves the shortcut with no key. Read out as “Remove the key for [shortcut]”."},
+            {"say": "Remove the key for [shortcut]", "shows": "Read out by screen readers."},
+            {"say": "Reset", "shows": "Beside a changed key: puts back the default. Read out as “Put back the default key for [shortcut]”."},
+            {"say": "Put back the default key for [shortcut]", "shows": "Read out by screen readers."},
+            {"say": "Reset all to defaults", "shows": "Under the list."},
+            {"say": "[keys] can’t be used. Hold Ctrl or Alt and press a letter, number or arrow key.", "shows": "When a key cannot be a shortcut."},
+            {"say": "[keys] is kept for [use].", "shows": "When the keys are reserved."},
+            {"say": "[keys] is already used for [shortcut]. Change that one first.", "shows": "When the keys are taken."},
+            {"say": "Before you unlock", "shows": "A fold-out question under the list."},
+            {"say": "Your own keys are saved inside this journal, so they apply once it is unlocked. Before that, the default keys work: [keys] quits and [keys] shows the list.", "shows": "Inside the fold-out."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Pictures",
+      "howToGetThere": "Settings › Pictures",
+      "states": ["settings-pictures"],
+      "sections": [
+        {
+          "section": "Size",
+          "choices": [
+            {
+              "choice": "How images are stored",
+              "texts": [
+                {"say": "Size", "shows": "Heading of the group."},
+                {"say": "Optimise images", "shows": "First choice."},
+                {"say": "Keep original quality", "shows": "Second choice."},
+                {"say": "Ask each time", "shows": "Third choice."},
+                {"say": "Keeping metadata also keeps images at their original size: making an image smaller rewrites the file, and its metadata does not survive that.", "shows": "Only when Keep metadata is chosen above."}
+              ]
+            },
+            {
+              "choice": "Image quality (when optimising)",
+              "texts": [
+                {"say": "Image quality", "shows": "Read out by screen readers for the quality choices."},
+                {"say": "Quality", "shows": "Small heading over the size tiles, inside Optimise images."},
+                {"say": "High quality", "shows": "A choice."},
+                {"say": "Up to [number] px", "shows": "Under “High quality”."},
+                {"say": "Balanced", "shows": "A choice."},
+                {"say": "Up to [number] px", "shows": "Under “Balanced”."},
+                {"say": "Maximum saving", "shows": "A choice."},
+                {"say": "Up to [number] px", "shows": "Under “Maximum saving”."},
+                {"say": "Custom", "shows": "A choice."},
+                {"say": "Choose the quality and the largest size yourself.", "shows": "Tooltip on “Custom”, which shows a sliders mark."},
+                {"say": "Quality (%)", "shows": "Label, for Custom."},
+                {"say": "Longest edge (px)", "shows": "Label, for Custom."},
+                {"say": "Keep size", "shows": "Grey hint in the longest-edge box."},
+                {"say": "Quality must be a whole number from [number] to 100.", "shows": "When the quality is out of range."},
+                {"say": "The longest edge must be from [number] to [number] pixels, or empty to keep the size.", "shows": "When the edge is out of range."},
+                {"say": "Smaller images use less storage but lose detail. Applies only to images added from now on.", "shows": "Under the custom boxes."},
+                {"say": "Choose whether added images are made smaller to save space.", "shows": "Under the group."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Web pictures",
+          "choices": [
+            {
+              "choice": "Downloading pasted pictures",
+              "texts": [
+                {"say": "Web pictures", "shows": "Heading of the group."},
+                {"say": "What happens to the pictures when you paste from a website.", "shows": "Under the heading."},
+                {"say": "Ask each time", "shows": "First choice."},
+                {"say": "Choose before downloading, and see how many pictures and from which sites.", "shows": "Under it."},
+                {"say": "Always download", "shows": "Second choice."},
+                {"say": "Download the pictures without asking.", "shows": "Under it."},
+                {"say": "Never download", "shows": "Third choice."},
+                {"say": "Keep each picture as a link, with a button to download it later.", "shows": "Under it."},
+                {"say": "When downloading: Each website sees your internet address and the time, as it would if you opened the page.", "shows": "Under the choices."},
+                {"say": "Size of web pictures", "shows": "Label of the size choice for downloaded pictures."},
+                {"say": "How web pictures are kept", "shows": "A fold-out question."},
+                {"say": "Pictures that are part of what you copied are kept without contacting anyone and without asking. Downloaded pictures have their metadata removed and are stored at the size above. A picture that is not downloaded keeps its web address, so you can download it later.", "shows": "Inside it."},
+                {"say": "Downloads use a secure connection only, send no cookies, and do not say which page you copied from.", "shows": "Inside it."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Image metadata",
+          "choices": [
+            {
+              "choice": "What happens to image metadata",
+              "texts": [
+                {"say": "Image metadata", "shows": "Heading of the group."},
+                {"say": "Photos can carry extra details, such as when and where they were taken and which camera or phone took them.", "shows": "Under the heading."},
+                {"say": "Keep metadata", "shows": "First choice."},
+                {"say": "Keep the image and its metadata unchanged.", "shows": "Under it."},
+                {"say": "Remove metadata", "shows": "Second choice."},
+                {"say": "Remove metadata from the copy stored in the journal, where the format allows it. The original file on your computer is not changed.", "shows": "Under it."},
+                {"say": "Ask each time", "shows": "Third choice."},
+                {"say": "Choose whether to keep or remove metadata when you add an image.", "shows": "Under it."},
+                {"say": "What image metadata can contain", "shows": "A fold-out question."},
+                {"say": "Metadata can include the date and time, location, device model, orientation and other technical details.", "shows": "Inside it."},
+                {"say": "Some image formats may be kept unchanged if Wrenmi Journal cannot safely remove their metadata.", "shows": "Inside it."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Keys & recovery",
+      "howToGetThere": "Settings › Keys & recovery",
+      "states": ["settings-security-keys"],
+      "sections": [
+        {
+          "section": "Security keys",
+          "texts": [
+            {"say": "Security keys and recovery words for this journal.", "shows": "The page's intro, over both sections."},
+            {"say": "Security keys", "shows": "Heading."},
+            {"say": "Require a security key you plug in and touch, as well as your password, to open this journal. You can add up to 3.", "shows": "Under it."},
+            {"say": "No security keys. Your password alone opens this journal.", "shows": "Status when the journal has none: plain, never a warning."},
+            {"say": "If you lose this key, this journal cannot be opened.", "shows": "Status with one key and no recovery words: in the warning colour, with a warning mark, and Add a second key and Make recovery words under it."},
+            {"say": "One key added. No second key yet.", "shows": "Warning toast when the second key of Add a second key next is left, with: If you lose it, this journal cannot be opened. Add a second key or make recovery words."},
+            {"say": "One key. If it is lost, your recovery words open this journal.", "shows": "Status with one key and recovery words: a green tick."},
+            {"say": "2 keys. Any one of them opens this journal with your password.", "shows": "Status with two or three keys: a green tick."},
+            {"say": "Security key, added 17 Nov 2026", "shows": "One box per key: its name and date, Rename and Remove beside them, then Open with a touch alone in three columns under a rule."},
+            {"say": "To open it, tick Use a security key at the door.", "shows": "Once it has keys."},
+            {"say": "Add a security key", "shows": "Button; opens the steps: the key found, how it will open, the password last. Add another key once the journal has one."},
+            {"say": "If this key is lost", "shows": "With a first key and no recovery words, in the password step: Make recovery words (chosen), Add a second key next, or No way back, which asks for Losing this key loses this journal ticked before Add key."},
+            {"say": "All 3 keys are added. Remove one to add another.", "shows": "Under the button, disabled, when the journal holds three."},
+            {"say": "Security key added", "shows": "Green toast after a key is added; Security key removed after one is removed."}
+          ]
+        },
+        {
+          "section": "Recovery words",
+          "texts": [
+            {"say": "Recovery words", "shows": "Heading."},
+            {"say": "Open this journal with 24 words if you forget your password or lose your security key.", "shows": "Under it."},
+            {"say": "Using them asks for a new password and removes the security keys.", "shows": "Its second line."},
+            {"say": "This journal has recovery words.", "shows": "Status with a green tick once it has them; If you forget your password, this journal cannot be opened. as a notice with no keys and no words; No recovery words. otherwise."},
+            {"say": "Make recovery words", "shows": "Button; Replace recovery words once there are some, with Remove beside it as a quieter link in the danger colour."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Password & locking",
+      "howToGetThere": "Settings › Password & locking",
+      "states": ["settings-password-locking", "change-password"],
+      "sections": [
+        {
+          "section": "Password",
+          "texts": [
+            {"say": "Password", "shows": "Heading; also read out by screen readers."},
+            {"say": "Change the password you use to unlock this journal.", "shows": "Under it."}
+          ],
+          "choices": [
+            {
+              "choice": "Passwords",
+              "texts": [
+                {"say": "Current password", "shows": "First box."},
+                {"say": "New password", "shows": "Second box. Has a strength rating under it, as in New container."},
+                {"say": "Confirm new password", "shows": "Third box."},
+                {"say": "Those two do not match.", "shows": "When the new and confirm boxes differ."},
+                {"say": "That is the password you already have.", "shows": "When the new one is the current one."},
+                {"say": "A forgotten password cannot be recovered.", "shows": "Always, under the boxes."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Before changing",
+          "texts": [
+            {"say": "Changing your password also refreshes the encryption protecting this journal. This may take a little while.", "shows": "Always."},
+            {"say": "When it finishes, the journal will lock. Unlock it again with your new password.", "shows": "Always."},
+            {
+              "group": "Button",
+              "shows": "Under the text.",
+              "oneAtATime": [
+                {"say": "Change password", "shows": "Ready."},
+                {"say": "Changing…", "shows": "While working."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "How passwords and encryption work (fold-out)",
+          "texts": [
+            {"say": "How passwords and encryption work", "shows": "A fold-out question."},
+            {"say": "Your password is used to unlock the encryption protecting this journal.", "shows": "Inside it."},
+            {"say": "Wrenmi Journal does not store your password in a recoverable form, so a forgotten password cannot be reset.", "shows": "Inside it."},
+            {"say": "When you change your password normally, Wrenmi Journal also creates new encryption keys for the journal.", "shows": "Inside it."}
+          ]
+        },
+        {
+          "section": "Progress (window)",
+          "texts": [
+            {"say": "Changing your password", "shows": "Title while changing."},
+            {"say": "Wrenmi Journal is setting your new password and giving this journal new encryption keys. On a large journal this can take a few minutes.", "shows": "Under it, for Change password."},
+            {"say": "Wrenmi Journal is setting the new password for this journal. It takes a moment.", "shows": "Under it, for Change password only."},
+            {"say": "Setting your new password", "shows": "A step."},
+            {"say": "Re-encrypting your journal with new keys", "shows": "A step."},
+            {"say": "Locking your journal", "shows": "A step."},
+            {"say": "Creating new encryption keys", "shows": "Title, for new keys."},
+            {"say": "Wrenmi Journal is re-encrypting everything in this journal with new keys. On a large journal this can take a few minutes.", "shows": "Under it."},
+            {"say": "If something stops it anyway, such as a crash or a power cut, Wrenmi Journal finishes or undoes the change the next time you unlock. Letting it finish is still the safe way.", "shows": "At the foot of these progress windows."}
+          ]
+        },
+        {
+          "section": "Results",
+          "texts": [
+            {"say": "Password updated", "shows": "Notice title on the door after Change password."},
+            {"say": "Password updated, but the keys were not replaced", "shows": "Notice title when the keys could not be replaced."},
+            {"say": "Unlock with your new password, then replace them under Advanced › Maintenance.", "shows": "Under that notice title."},
+            {"say": "Password changed", "shows": "Amber toast title when the password changed but there was not enough spare room to replace the keys; stays until closed."},
+            {"say": "Encryption keys not replaced: rewriting them needs more spare room than this container has. Make it bigger, then replace them under Advanced › Maintenance.", "shows": "The toast's one line."},
+            {"say": "Encryption keys replaced", "shows": "Notice title after replacing the keys on their own."},
+            {"say": "Everything in this journal is re-encrypted under them. Unlock it with the same password. If somebody may know that password, change it as well: new keys do not change that it opens this journal.", "shows": "Under it."},
+            {"say": "New keys were not created", "shows": "Notice title when new keys failed."},
+            {"say": "That password did not open this journal, so nothing was changed. The journal locks whenever this is attempted, whatever the outcome.", "shows": "Under it, for a wrong password."},
+            {"say": "Your journal is locked now. Unlock it with your password; if it does not open, check your copy of the container.", "shows": "Under it, for another failure."},
+            {"say": "Not enough spare room to replace the keys, even after tidying up. Make the container bigger first. Nothing was changed.", "shows": "Under Replace encryption keys when there is no room, after the tidy-up it tries first."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "That is not this journal’s current password. Nothing was changed.", "shows": "Wrong current password, for Change password only."},
+            {"say": "That is not this journal’s current password. Nothing has been changed, and your keys have not been replaced.", "shows": "Wrong current password, for Change password."},
+            {"say": "That could not be done. Nothing was changed.", "shows": "Another failure."},
+            {"say": "The password could not be changed, so nothing else was attempted. Nothing has been changed.", "shows": "Another failure, for Change password."}
+          ]
+        },
+        {
+          "section": "Auto-lock",
+          "choices": [
+            {
+              "choice": "Lock after inactivity",
+              "texts": [
+                {"say": "Auto-lock", "shows": "Heading of the group."},
+                {"say": "Lock after inactivity", "shows": "A switch with a time."},
+                {"say": "Locks the journal after you have not used Wrenmi Journal for this long.", "shows": "Under it."}
+              ]
+            },
+            {
+              "choice": "Lock after switching to another app",
+              "texts": [
+                {"say": "Lock after switching to another app", "shows": "A switch with a time."},
+                {"say": "Locks sooner when you switch to another app.", "shows": "Under it."},
+                {"say": "The second timeout is longer than the first, so [time] applies to both.", "shows": "Only when the second time is longer than the first."}
+              ]
+            },
+            {
+              "choice": "Times",
+              "texts": [
+                {"say": "seconds", "shows": "A unit in each time."},
+                {"say": "minutes", "shows": "A unit."},
+                {"say": "hours", "shows": "A unit."},
+                {"say": "[setting], unit", "shows": "Read out by screen readers for the unit choice."},
+                {"say": "Not saved. This has to be between [time] and [time].", "shows": "When a time is out of range."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "How auto-lock works (fold-out)",
+          "texts": [
+            {"say": "How auto-lock works", "shows": "A fold-out question."},
+            {"say": "The shorter timeout applies when Wrenmi Journal is not the active app, and whichever reaches its deadline first locks the journal.", "shows": "Inside the fold-out."},
+            {"say": "Typing and moving around the journal count as using it. Reading an entry without touching anything does not.", "shows": "Inside the fold-out."},
+            {"say": "Putting the computer to sleep or locking the operating system locks it at once.", "shows": "Inside the fold-out."}
+          ]
+        },
+        {
+          "section": "After locking",
+          "choices": [
+            {
+              "choice": "What Wrenmi Journal shows after locking",
+              "texts": [
+                {"say": "After locking", "shows": "Heading of the group; also read out by screen readers for the choices."},
+                {"say": "Choose what Wrenmi Journal shows after locking.", "shows": "Under the heading."},
+                {"say": "Remember this container", "shows": "First choice."},
+                {"say": "Returns to the password screen for this container after locking.", "shows": "Under it."},
+                {"say": "Remember for a limited time", "shows": "Second choice."},
+                {"say": "Returns to this container at first, then forgets it after the selected time.", "shows": "Under it."},
+                {"say": "Forget after", "shows": "Label of the time, under the second choice."},
+                {"say": "Forget this container immediately", "shows": "Third choice."},
+                {"say": "Returns to the start screen after locking.", "shows": "Under it."}
+              ]
+            },
+            {
+              "choice": "Quit while locked",
+              "texts": [
+                {"say": "Quit Wrenmi Journal while locked", "shows": "A switch."},
+                {"say": "Automatically closes Wrenmi Journal if the journal stays locked for the selected time.", "shows": "Under it."},
+                {"say": "Quit after", "shows": "Label of its time."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "What a remembered container shows (fold-out)",
+          "texts": [
+            {"say": "What a remembered container shows", "shows": "A fold-out question."},
+            {"say": "Remembering a container lets anyone using this computer see its file name, but not where it is kept or what is inside.", "shows": "Inside the fold-out."},
+            {"say": "Wrenmi Journal forgets it when you quit, when the computer sleeps or locks, or when you choose another container.", "shows": "Inside the fold-out."},
+            {"say": "This is kept only while Wrenmi Journal is running and is never saved.", "shows": "Inside the fold-out."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Privacy",
+      "howToGetThere": "Settings › Privacy",
+      "states": ["settings-privacy"],
+      "sections": [
+        {
+          "section": "Screen hiding",
+          "choices": [
+            {
+              "choice": "Hide journal when I switch apps",
+              "texts": [
+                {"say": "Screen hiding", "shows": "Heading of the group."},
+                {"say": "Hide journal when I switch apps", "shows": "A switch."},
+                {"say": "Covers the journal when you switch to another app.", "shows": "Under it."},
+                {"say": "Helps prevent journal contents appearing in window previews.", "shows": "Under that."},
+                {"say": "Note: Dragging files into Wrenmi Journal from another app is disabled while this is on.", "shows": "Under that."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Screen capture limitations (fold-out)",
+          "texts": [
+            {"say": "Screen capture limitations", "shows": "A fold-out question."},
+            {"say": "Wrenmi Journal can hide its own window, but it cannot block every type of screenshot or screen recording.", "shows": "Inside the fold-out."},
+            {"say": "On supported systems, Wrenmi Journal also asks the operating system to exclude its window from screen capture.", "shows": "Inside the fold-out."},
+            {
+              "group": "On this computer",
+              "shows": "Last line of the fold-out, depending on the computer.",
+              "oneAtATime": [
+                {"say": "On this computer: The window is excluded from screen capture, whether or not this is on.", "shows": "On Windows and macOS."},
+                {"say": "On this computer: Screen-capture exclusion is not supported on this system.", "shows": "On Linux."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Web links",
+          "choices": [
+            {
+              "choice": "Ask before opening web links",
+              "texts": [
+                {"say": "Web links", "shows": "Heading of the group."},
+                {"say": "Ask before opening web links", "shows": "A switch."},
+                {"say": "Shows the address and asks before a link in your writing opens in your browser.", "shows": "Under it."},
+                {"say": "When off: A click on a link opens it at once.", "shows": "Under that."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Unencrypted copies",
+          "choices": [
+            {
+              "choice": "Ask before saving an unencrypted file",
+              "texts": [
+                {"say": "Unencrypted copies", "shows": "Heading of the group."},
+                {"say": "Ask before saving an unencrypted file", "shows": "A switch at the end of the page."},
+                {"say": "Reminds you that an exported entry, or a copy of an attachment, is not encrypted, before it is saved.", "shows": "Under it."},
+                {"say": "When off: The file is saved without asking.", "shows": "Under that."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Storage",
+      "howToGetThere": "Settings › Storage",
+      "states": ["settings-storage"],
+      "sections": [
+        {
+          "section": "Space used",
+          "texts": [
+            {"say": "Space used", "shows": "Heading of the group."},
+            {"say": "Reading…", "shows": "While the figures load."},
+            {"say": "This journal is [number]% full", "shows": "In bold, above a bar."},
+            {"say": "This journal is full.", "shows": "Instead, when full."},
+            {"say": "This journal is [number] per cent full", "shows": "Read out by screen readers for the bar."},
+            {"say": "[size] used of [size]", "shows": "Beside the bar."},
+            {"say": "Approximately [size] available.", "shows": "Under the bar."},
+            {"say": "This journal is full. Make the container bigger to save more.", "shows": "Instead, when full."},
+            {"say": "What takes the room in this journal", "shows": "Read out by screen readers for the coloured breakdown."},
+            {"say": "Images", "shows": "A part of the breakdown; pressing it opens the files of that kind."},
+            {"say": "Audio", "shows": "A part of the breakdown."},
+            {"say": "Files", "shows": "A part of the breakdown."},
+            {"say": "History", "shows": "A part of the breakdown: earlier versions."},
+            {"say": "Trash", "shows": "A part of the breakdown."},
+            {"say": "Entries", "shows": "A part of the breakdown. Hover text: “Your entries, and the index that searches them”."},
+            {"say": "Your entries, and the index that searches them", "shows": "Hover text on Entries."},
+            {"say": "Free", "shows": "The last part of the breakdown: room left."},
+            {"say": "Room freed here goes back to this journal. The container file does not shrink.", "shows": "Under the breakdown."},
+            {"say": "Free up space…", "shows": "Opens Free up space."}
+          ]
+        },
+        {
+          "section": "Space used: the files",
+          "texts": [
+            {"say": "This journal does not contain any images or other attachments.", "shows": "When there are none."},
+            {"say": "[number] images, [number] audio files and [number] other files are stored in this journal.", "shows": "Otherwise; only the kinds present are named, e.g. “3 images and 2 files are stored in this journal.” Singular forms for one."},
+            {"say": "[number] images", "shows": "In that sentence; “1 image” for one."},
+            {"say": "[number] audio files", "shows": "In that sentence; “1 audio file” for one."},
+            {"say": "One image an entry refers to is missing.", "shows": "When one picture is missing."},
+            {"say": "[number] images entries refer to are missing.", "shows": "When several are missing."},
+            {"say": "Manage attachments…", "shows": "Opens Files."}
+          ]
+        },
+        {
+          "section": "Journal size",
+          "texts": [
+            {"say": "Journal size", "shows": "Heading of the group."},
+            {"say": "Make the container bigger…", "shows": "Opens Make the container bigger."}
+          ],
+          "choices": [
+            {
+              "choice": "Keep the previous container",
+              "texts": [
+                {"say": "Keep the previous container after resizing", "shows": "A switch."},
+                {"say": "Keeps the previous container as a fallback copy after a successful resize.", "shows": "Under it."},
+                {"say": "The previous container holds every journal as it was when the container was resized. It is not updated afterwards.", "shows": "Under that."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Versions",
+      "howToGetThere": "Settings › Storage › Versions",
+      "states": ["settings-versions"],
+      "sections": [
+        {
+          "section": "Earlier versions",
+          "texts": [
+            {"say": "Reading…", "shows": "While the figure loads."},
+            {"say": "No earlier versions are kept.", "shows": "When there are none."},
+            {"say": "Earlier versions use [size] of this journal ([number] versions).", "shows": "Otherwise; “1 version” for one."},
+            {"say": "Forget all earlier versions", "shows": "Button; also the screen-reader name of its question."},
+            {"say": "Forget every earlier version of every entry? Your entries stay as they are now. This cannot be undone.", "shows": "After pressing it."},
+            {"say": "Forget them", "shows": "Confirms."},
+            {"say": "Keep them", "shows": "Cancels."},
+            {"say": "The earlier versions could not be forgotten.", "shows": "When it fails."}
+          ],
+          "choices": [
+            {
+              "choice": "Keep earlier versions",
+              "texts": [
+                {"say": "Earlier versions", "shows": "Heading of the group."},
+                {"say": "Keep earlier versions", "shows": "A switch."},
+                {"say": "Keeps each entry as it was before you wrote in it: the last 20, or every one from the last 30 days if that is more.", "shows": "Under it."},
+                {"say": "When off: No new versions are kept. Versions already kept stay until you forget them.", "shows": "Under that."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Which entries use the most",
+          "texts": [
+            {"say": "Which entries use the most", "shows": "A fold-out at the foot of the Earlier versions card, once any version is kept; open when arriving from History on the Storage page."},
+            {"say": "Entries by the room their history takes", "shows": "Read out by screen readers for the list."},
+            {"say": "Reading…", "shows": "While it loads."},
+            {"say": "The history could not be read.", "shows": "When it cannot load."},
+            {"say": "No entry has any earlier versions kept.", "shows": "When none has."},
+            {"say": "Untitled", "shows": "In place of a missing title."},
+            {"say": "· in the trash", "shows": "After an entry in the trash."},
+            {"say": "[number] versions · [size]", "shows": "Beside each entry; “1 version” for one."},
+            {"say": "Clear history…", "shows": "Beside each entry."},
+            {"say": "Clear the history of [title]", "shows": "Read out by screen readers for the question."},
+            {"say": "The entry stays as it is now. This cannot be undone.", "shows": "After pressing Clear history…."},
+            {"say": "Clear", "shows": "Confirms."},
+            {"say": "Cancel", "shows": "Cancels."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Trash",
+      "howToGetThere": "Settings › Storage › Trash",
+      "states": ["settings-trash"],
+      "sections": [
+        {
+          "section": "Emptying the trash",
+          "choices": [
+            {
+              "choice": "Empty the trash automatically",
+              "texts": [
+                {"say": "Emptying the trash", "shows": "Heading of the group."},
+                {"say": "Empty the trash automatically", "shows": "A switch."},
+                {"say": "Deletes entries and notebooks for good once they have been in the trash for the number of days below.", "shows": "Under the switch."},
+                {"say": "When off: Nothing leaves the trash unless you delete it yourself.", "shows": "Under that."},
+                {"say": "Days in the trash", "shows": "Label of the number of days; also read out by screen readers."},
+                {"say": "days", "shows": "After the number."},
+                {"say": "Not saved. This has to be between [number] and [number] days.", "shows": "When the number is out of range."},
+                {"say": "When the trash is emptied", "shows": "A fold-out question."},
+                {"say": "Once each time you open the journal, straight after the first change you make. Opening the journal and reading it never deletes anything.", "shows": "Inside the fold-out."},
+                {"say": "Days are counted from when each item went into the trash. Deleting for good leaves a note that something was once there, as Delete forever does.", "shows": "Inside the fold-out."},
+                {"say": "Open the trash", "shows": "A button under the setting. Goes to the trash."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Backup",
+      "howToGetThere": "Settings › Backup",
+      "states": ["settings-backup", "check-journal"],
+      "sections": [
+        {
+          "section": "Back up this container",
+          "texts": [
+            {"say": "Backup", "shows": "Heading of the group."},
+            {"say": "Back up this container", "shows": "Heading."},
+            {"say": "Save a complete copy of the container file, with every journal in it. Each journal in the copy opens with the same password as the original.", "shows": "Under it."},
+            {"say": "Select backup location…", "shows": "Until a place is chosen. The place card works as in New container (status lines included)."},
+            {"say": "Select different backup location…", "shows": "Once one is chosen."},
+            {"say": "This build cannot save a backup.", "shows": "In a build that cannot."},
+            {"say": "This place could not be checked in advance. Saving may still work.", "shows": "When the place cannot be checked."},
+            {"say": "Making sure the folder is empty and there is room for the files.", "shows": "While checking a folder."},
+            {"say": "Folder is empty", "shows": "When a chosen folder is fine."},
+            {"say": "This folder is not empty. Choose an empty folder, or make a new one in the dialog.", "shows": "When a chosen folder has files in it."},
+            {"say": "This drive is formatted as FAT32, which cannot hold a file larger than 4 GB, and this needs up to [size]. Choose another drive.", "shows": "When the drive is FAT32 and the copy is over 4 GB."},
+            {"say": "Not enough free disk space. This needs about [size], and about [size] is free here.", "shows": "When there is not room."},
+            {
+              "group": "Button",
+              "shows": "On the card once the place is fine.",
+              "oneAtATime": [
+                {"say": "Save backup", "shows": "Ready."},
+                {"say": "Checking…", "shows": "While the journal is checked, before the password is asked."}
+              ]
+            },
+            {"say": "Backup saved", "shows": "A green notice once a backup is done; the journal stays open. It goes after eight seconds."},
+            {"say": "Saved as “[file name]” and checked. It opens with the passwords your journals have now.", "shows": "Under it."},
+            {"say": "The backup could not be completed. Nothing was kept at “[file name]”. The container is unchanged.", "shows": "Instead, when the copy failed or did not match."},
+            {"say": "Saving your backup", "shows": "Heading of the screen that covers the window while the copy is made."},
+            {
+              "group": "Under it",
+              "shows": "Changing as the copy goes.",
+              "oneAtATime": [
+                {"say": "Getting ready…", "shows": "Before the first figure."},
+                {"say": "Copying the container: [number]%", "shows": "While copying."},
+                {"say": "Checking the copy: [number]%", "shows": "While the copy is read back."}
+              ]
+            },
+            {"say": "Copying", "shows": "First step, beside the bar."},
+            {"say": "Checking the copy", "shows": "Second step."},
+            {"say": "Locking stops the backup and removes the unfinished copy. The container is not changed either way.", "shows": "In the box under the steps, after “Keep Wrenmi Journal open until this finishes. Keep your computer awake, too.”"},
+            {"say": "The check before the backup found [number] problems in this journal.", "shows": "When the check finds something; “1 problem” for one. Each problem is listed under it, as below."},
+            {"say": "The check before the backup could not run.", "shows": "When the check fails."},
+            {"say": "Cancel", "shows": "Under the problems."},
+            {"say": "Back up anyway", "shows": "Under the problems: asks for the password and backs up."},
+            {"say": "Confirm to continue saving your backup.", "shows": "In the password box that opens after Save backup."},
+            {"say": "That password did not open this journal.", "shows": "When the password is wrong."},
+            {"say": "The backup could not be saved there.", "shows": "When saving fails."}
+          ]
+        },
+        {
+          "section": "What the check before a backup can find",
+          "texts": [
+            {"say": "One of the two copies of what unlocks this journal is damaged. The other copy still unlocks it, and locking and unlocking again repairs the damaged one.", "shows": "A problem."},
+            {"say": "Part of this journal is still stored the old way. It is updated the next time you unlock it.", "shows": "A problem."},
+            {"say": "An entry could not be read.", "shows": "A problem."},
+            {"say": "An earlier version of an entry could not be read. The entry itself is not affected.", "shows": "A problem."},
+            {"say": "A tag could not be read.", "shows": "A problem."},
+            {"say": "A notebook name could not be read.", "shows": "A problem."},
+            {"say": "A custom field could not be read.", "shows": "A problem."},
+            {"say": "The list of bookmarked entries and notebooks could not be read. Your entries and notebooks are not affected.", "shows": "A problem."},
+            {"say": "The icons on notebooks and tags could not be read. Your notebooks, tags and entries are not affected.", "shows": "A problem."},
+            {"say": "The words you added to spellcheck could not be read. Your entries are not affected.", "shows": "A problem."},
+            {"say": "An attached file could not be read.", "shows": "A problem."},
+            {"say": "Part of this journal's storage could not be read.", "shows": "A problem."},
+            {"say": "Keep every backup you already have. A backup made before the damage may still be whole.", "shows": "Under the problems."}
+          ]
+        },
+        {
+          "section": "Reminder",
+          "texts": [
+            {
+              "group": "When",
+              "shows": "At the top of the card.",
+              "oneAtATime": [
+                {"say": "Not backed up yet.", "shows": "Before the first backup."},
+                {"say": "Last backed up today.", "shows": "The same day."},
+                {"say": "Last backed up [number] days ago.", "shows": "Later; “1 day” for one."}
+              ]
+            },
+            {"say": "Recent backups", "shows": "Caption of a small table under it, once there has been one: the last three, newest first."},
+            {"say": "Date", "shows": "Column heading."},
+            {"say": "Time", "shows": "Column heading."},
+            {"say": "Fingerprint", "shows": "Column heading: the first 12 characters of the copy's SHA-256 under it, the whole of it on hover (“SHA-256 [hex]”); a dash for a backup made before fingerprints were kept."},
+            {"say": "Remind me to back up", "shows": "A switch, off until turned on."},
+            {"say": "Says so once when you open the journal, if the last backup is older than the days below.", "shows": "Under it."},
+            {"say": "Days between backups", "shows": "A number, 1 to 365, while the switch is on; 30 when it is first turned on."},
+            {"say": "Not saved. This has to be between 1 and 365 days.", "shows": "Under a number out of range."}
+          ]
+        },
+        {
+          "section": "Long-term access",
+          "texts": [
+            {"say": "Without Wrenmi Journal", "shows": "Heading of the group."},
+            {"say": "Long-term access", "shows": "Heading (same section as on Container created)."},
+            {"say": "Wrenmi Journal uses a documented file format (version [number]), allowing journals to remain accessible independently of the app.", "shows": "Under it."},
+            {"say": "This journal opens with:", "shows": "Under that, then a list of this journal's ways in, each in bold."},
+            {"say": "Its password", "shows": "When it has no security key."},
+            {"say": "Its password and one of its security keys", "shows": "When it has keys; each key under it by its name (“Security key” when it has none), with “added [date], with its PIN” or “added [date], a touch alone”."},
+            {"say": "Its recovery words, on their own", "shows": "When it has them."},
+            {"say": "With the format documentation and one of these, it can be opened without Wrenmi Journal.", "shows": "Under the list."},
+            {"say": "Keep a copy of the documentation somewhere separate from the container file, and keep your password safe. Wrenmi Journal cannot recover a lost password.", "shows": "Under that."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Export",
+      "howToGetThere": "Settings › Export",
+      "states": ["settings-export"],
+      "sections": [
+        {
+          "section": "Move or copy to another Wrenmi Journal journal",
+          "texts": [
+            {"say": "Encrypted copy", "shows": "Heading of the group."},
+            {"say": "Move or copy to another Wrenmi Journal journal", "shows": "Heading."},
+            {"say": "Create an encrypted Wrenmi Journal transfer file containing your entries, notebooks, tags and images. You can import this file into another Wrenmi Journal journal later.", "shows": "Under it, on this page."},
+            {"say": "Create an encrypted Wrenmi Journal transfer file containing [notebook]: its entries, the notebooks inside it, their tags and images.", "shows": "Under it, when exporting one notebook, followed by “You can import this file into another Wrenmi Journal journal later.”"},
+            {"say": "Select where to save the transfer file…", "shows": "Until a place is chosen."},
+            {"say": "Select a different place…", "shows": "Once one is chosen."},
+            {"say": "This place could not be checked in advance. Creating the file may still work.", "shows": "When the place cannot be checked."},
+            {"say": "Create transfer file", "shows": "On the card once the place is fine."},
+            {"say": "The transfer file keeps the password used when it was created. Changing this journal's password later does not change the transfer file.", "shows": "Under the card."},
+            {"say": "The file can be identified as a Wrenmi Journal file, but its contents remain encrypted.", "shows": "Under that."},
+            {"say": "Confirm to continue creating your transfer file.", "shows": "In the password box after Create transfer file."},
+            {"say": "That password did not open this journal, or the file could not be written.", "shows": "When it fails."}
+          ]
+        },
+        {
+          "section": "Use your data outside Wrenmi Journal",
+          "texts": [
+            {"say": "Readable copy", "shows": "Heading of the group."},
+            {"say": "Use your data outside Wrenmi Journal", "shows": "Heading."},
+            {"say": "Export your journal in standard formats that other apps can open and use.", "shows": "Under it, on this page."},
+            {"say": "Export [notebook] in standard formats that other apps can open and use.", "shows": "Under it, when exporting one notebook."}
+          ],
+          "choices": [
+            {
+              "choice": "Format",
+              "texts": [
+                {"say": "Format", "shows": "Heading of the format choices: tiles, three to a row where there is room, each with its file's mark over the name."},
+                {"say": "JSON", "shows": "A format."},
+                {"say": "Structured data for other apps. Can be imported back.", "shows": "Under JSON."},
+                {"say": "Markdown", "shows": "A format."},
+                {"say": "Plain text, one file per entry. Can be imported back, without bookmarks, icons or earlier versions.", "shows": "Under Markdown."},
+                {"say": "PDF", "shows": "A format."},
+                {"say": "One file per entry, with its pictures. For reading or printing.", "shows": "Under PDF."},
+                {"say": "ODT", "shows": "A format."},
+                {"say": "OpenDocument, to edit in LibreOffice and other editors.", "shows": "Under it."},
+                {"say": "DOCX", "shows": "A format."},
+                {"say": "Microsoft Word document, to edit in Word.", "shows": "Under it."},
+                {"say": "HTML", "shows": "A format."},
+                {"say": "One web page per entry, with its pictures. Opens in any browser.", "shows": "Under it."}
+              ]
+            },
+            {
+              "choice": "Save as",
+              "texts": [
+                {"say": "Save as", "shows": "Heading of the packaging choices."},
+                {"say": "ZIP file", "shows": "First choice."},
+                {"say": "Saves everything together in one file.", "shows": "Under it."},
+                {"say": "Protect the ZIP with a passphrase", "shows": "A switch under ZIP."},
+                {"say": "Encrypts the ZIP so a passphrase is required to open it.", "shows": "Under it."},
+                {"say": "Uses AES-256 encryption.", "shows": "Under that."},
+                {"say": "Passphrase", "shows": "Label, with a Copy button beside it."},
+                {"say": "Copy", "shows": "Copies the passphrase; reads “Copied” after."},
+                {"say": "Copied", "shows": "After copying."},
+                {"say": "Generate new passphrase", "shows": "Makes a new one."},
+                {"say": "Keep this passphrase somewhere safe. Wrenmi Journal does not save it and cannot recover it.", "shows": "Under it."},
+                {"say": "Confirm passphrase", "shows": "Label of the second box."},
+                {"say": "Type the passphrase again to continue.", "shows": "When Export is pressed before confirming."},
+                {"say": "That is not the same passphrase yet. Type it again to continue.", "shows": "When Export is pressed with a mismatch."},
+                {"say": "That is not the same passphrase yet.", "shows": "Under the box while they differ."},
+                {"say": "Encrypted ZIP files may require an app such as 7-Zip, Keka, WinRAR or PeaZip.", "shows": "Under the passphrase."},
+                {"say": "The names of the files inside stay readable. Only their contents are locked.", "shows": "Under that."},
+                {"say": "A passphrase could not be made. The ZIP can still be written without one.", "shows": "When generating fails."},
+                {"say": "Without a passphrase", "shows": "Title of a warning box, when the ZIP is not protected."},
+                {"say": "Anyone who has access to this ZIP can open and read its contents.", "shows": "In that box."},
+                {"say": "For extra privacy, you can turn on passphrase protection.", "shows": "In that box."},
+                {"say": "Folder", "shows": "Second choice."},
+                {"say": "Saves the exported files directly into a folder.", "shows": "Under it."},
+                {"say": "Files in this folder are not locked", "shows": "Title of a warning box, when Folder is chosen."},
+                {"say": "They are saved as regular files, so anyone who can access this folder may be able to open them.", "shows": "In that box."},
+                {"say": "If you prefer one protected file, choose ZIP with a passphrase.", "shows": "In that box."}
+              ]
+            },
+            {
+              "choice": "Save to",
+              "texts": [
+                {"say": "Save to", "shows": "Heading of the place card."},
+                {"say": "Select where to save the ZIP…", "shows": "For a ZIP, until a place is chosen; “Select a different place…” after."},
+                {"say": "Select export folder…", "shows": "For a folder; “Select a different folder…” after."},
+                {"say": "Select a different folder…", "shows": "After a folder is chosen."},
+                {"say": "This place could not be checked in advance. Exporting may still work.", "shows": "When the place cannot be checked."},
+                {"say": "Confirm the passphrase above to export.", "shows": "On the card while the passphrase is not confirmed."},
+                {"say": "Export [format] in locked ZIP", "shows": "The button on the card, e.g. “Export Markdown in locked ZIP”; “unlocked ZIP” without a passphrase."},
+                {"say": "Export [format] in unlocked ZIP", "shows": "Without a passphrase."},
+                {"say": "Export as folder", "shows": "For a folder."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Advanced › Maintenance",
+      "howToGetThere": "Settings › Advanced › Maintenance",
+      "states": ["settings-advanced"],
+      "sections": [
+        {
+          "section": "Re-encryption",
+          "texts": [
+            {"say": "Re-encryption", "shows": "Heading of the group."},
+            {"say": "Changing your password replaces the encryption keys too.", "shows": "Under the heading."},
+            {"say": "Replace encryption keys", "shows": "The one option."},
+            {"say": "Only needed if replacing them did not finish when you changed your password.", "shows": "Under it."},
+            {"say": "Replace encryption keys…", "shows": "Its button."}
+          ]
+        },
+        {
+          "section": "Replace encryption keys? (question)",
+          "texts": [
+            {"say": "Replace encryption keys?", "shows": "Title; also read out by screen readers without the question mark."},
+            {"say": "Everything in this journal is re-encrypted under new keys. Your password stays the same.", "shows": "Under it."},
+            {"say": "This alone does not lock anybody out. If somebody may know your password, use Change password instead.", "shows": "Under it."},
+            {"say": "The journal locks when this starts, even if the password below is wrong. Do not interrupt it.", "shows": "Under it."},
+            {"say": "Journal password", "shows": "Label of the password box."},
+            {"say": "Cancel", "shows": "Closes."},
+            {
+              "group": "Button",
+              "shows": "Confirms.",
+              "oneAtATime": [
+                {"say": "Replace keys", "shows": "Ready."},
+                {"say": "Replacing keys…", "shows": "While working."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Data stored on this computer",
+          "texts": [
+            {"say": "This computer", "shows": "Heading of the group."},
+            {"say": "What Wrenmi Journal stores locally", "shows": "Sub-heading."},
+            {"say": "Wrenmi Journal keeps a small amount of app information on this computer, outside your container.", "shows": "Under it."},
+            {"say": "Looking…", "shows": "While it looks."},
+            {"say": "Installation identifier", "shows": "A stored item."},
+            {"say": "Window size and position", "shows": "A stored item."},
+            {"say": "Removable-media warning, marked as read", "shows": "A stored item, left only by a build from before 2026-11-26, which showed that warning."},
+            {"say": "[size] · Last updated [date and time]", "shows": "Beside each stored item."},
+            {"say": "Wrenmi Journal’s folder on this computer, in total", "shows": "The total."},
+            {"say": "Recent-files entry for this container", "shows": "A stored item; “entries” for several."},
+            {"say": "Recent-files entries for this container", "shows": "Several."},
+            {"say": "[number] entries", "shows": "Beside it; “1 entry” for one."},
+            {"say": "This application has written none of its own files here yet. That is not the same as this machine holding nothing. The two below cannot be counted from inside Wrenmi Journal.", "shows": "When nothing is stored."},
+            {"say": "Entries this desktop kept for containers you opened in earlier sessions. Wrenmi Journal no longer keeps a list of which files those were, so it can only clear the one you have open.", "shows": "A note under the list."},
+            {"say": "What the operating system recorded about Wrenmi Journal having run. Those need administrator or forensic access, and they are not this application’s to read.", "shows": "A note under the list."}
+          ]
+        },
+        {
+          "section": "Recent files",
+          "texts": [
+            {"say": "Recent-files history", "shows": "Read out by screen readers."},
+            {"say": "Recent files", "shows": "Sub-heading."},
+            {"say": "Your operating system may record files you open in its recent-files list.", "shows": "Under it."},
+            {"say": "Wrenmi Journal removes this container (and only this container) from this computer’s recent-files list whenever it locks or quits. Nothing to do here.", "shows": "Under it."}
+          ]
+        },
+        {
+          "section": "Clean up this computer",
+          "texts": [
+            {"say": "Clean up this computer", "shows": "Sub-heading."},
+            {"say": "Nothing here deletes or changes your container or the journals in it.", "shows": "In bold, under it."},
+            {"say": "Remove Wrenmi Journal data from this computer", "shows": "An option; also read out by screen readers."},
+            {"say": "Removes the local information Wrenmi Journal created on this computer, including its recent-files entry, window size and position, and installation identifier.", "shows": "Under it."},
+            {"say": "Your container file is not changed or deleted.", "shows": "Under it."},
+            {"say": "Remove local Wrenmi Journal data…", "shows": "Its button."},
+            {"say": "What Wrenmi Journal cannot remove", "shows": "A fold-out question."},
+            {"say": "Wrenmi Journal can remove data that it created and can access. Your operating system or other apps may keep separate records that Wrenmi Journal cannot control:", "shows": "Inside it."},
+            {"say": "system and application logs", "shows": "A list point."},
+            {"say": "app-launch history", "shows": "A list point."},
+            {"say": "terminal or shell history", "shows": "A list point."},
+            {"say": "temporary system information", "shows": "A list point."},
+            {"say": "backups or snapshots", "shows": "A list point."},
+            {"say": "records created by other applications", "shows": "A list point."},
+            {"say": "These records belong to your operating system or other software, so Wrenmi Journal cannot reliably find or remove them.", "shows": "Inside it."},
+            {"say": "Details for this computer", "shows": "A second fold-out, listing what this computer records (as in Running from removable media)."}
+          ]
+        },
+        {
+          "section": "Delete journal",
+          "texts": [
+            {"say": "Delete journal", "shows": "Heading of the last group, which is red; also read out by screen readers as its name."},
+            {"say": "Reset or delete this journal", "shows": "Sub-heading."},
+            {"say": "Reset this journal, erasing every entry, notebook, image, tag and setting, or delete it completely.", "shows": "Under it."},
+            {"say": "The container file is not touched.", "shows": "In bold."},
+            {"say": "This cannot be undone.", "shows": "In bold."},
+            {"say": "Reset or delete journal…", "shows": "Its button: opens the Reset or delete this journal page."}
+          ]
+        }
+      ]
+    }
+  ]
+}

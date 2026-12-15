@@ -1,0 +1,16 @@
+{
+  "en-US": {
+    "source": "dictionary-en@4.0.0",
+    "integrity": "sha512-3NHnE1uq33ZE/CIwaZ6gqxa4BnglHnxeAcTM0GJ7cmtRGcvX9InMK/IqLtYcUMFCUpUNgybH+DzkqdgAo3F1zg==",
+    "licence": "(MIT AND BSD), SCOWL en_US 2020.12.07",
+    "words": 123679,
+    "sha256": "fa606057e310e6b9f7973870e2b4b1385d23b08bab6f2d16e260b856fa96f919"
+  },
+  "en-GB": {
+    "source": "dictionary-en-gb@3.0.0",
+    "integrity": "sha512-gU/dwC9xGYPh/0CCcmGNXO8OwSgOySAqevcSXxADCsgUD+tr6OJ52u7XaC7No7dNssvdUSfVjkzcqLrRZq3kPA==",
+    "licence": "(MIT AND BSD), SCOWL en_GB-ise 2020.12.07",
+    "words": 123382,
+    "sha256": "0b26156718f87964a8ca78d241a0665d26be9bfc21fb9b895be007498cdd9eb5"
+  }
+}

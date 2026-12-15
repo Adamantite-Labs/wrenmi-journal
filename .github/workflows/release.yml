@@ -1,0 +1,118 @@
+name: Release
+
+# A version tag builds every package, checks it, and puts it in a draft release with SHA256SUMS.
+# Nothing here can sign: SHA256SUMS is signed offline and the draft published by hand.
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: package (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            package: package:linux
+            files: build/dist/*.AppImage
+          - os: ubuntu-24.04-arm
+            package: package:linux:arm64
+            files: build/dist/*.AppImage
+          - os: macos-latest
+            package: package:mac
+            files: build/dist/*.zip
+          - os: windows-latest
+            package: package:windows
+            files: build/dist/*.zip
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: The tag is the version in package.json
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Fetch the C libraries
+        shell: bash
+        run: npm run fetch:native
+
+      - name: Fetch the Electron binary
+        run: node node_modules/electron/install.js
+
+      - name: Xvfb
+        if: runner.os == 'Linux'
+        run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb)
+
+      - name: Build the package and try it
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum npm run build:check
+
+      - name: Build the package and try it
+        if: runner.os != 'Linux'
+        run: npm run build:check
+
+      - name: Build the release package
+        run: npm run ${{ matrix.package }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ matrix.os }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    name: draft release
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: package-*
+          path: dist
+          merge-multiple: true
+
+      - name: SHA256SUMS
+        run: |
+          node scripts/verify-release-address.mjs --release
+          node scripts/release-hashes.mjs dist
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          sed "s/{{VERSION}}/$version/g" .github/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+            --title "Wrenmi Journal $version" --notes-file notes.md \
+            dist/*.AppImage dist/*.zip dist/SHA256SUMS

@@ -1,0 +1,1614 @@
+{
+  "area": "Entries",
+  "screens": [
+    {
+      "screen": "An open entry",
+      "howToGetThere": "Press any entry in the sidebar",
+      "states": ["entry-everything", "entry-long", "entry-greek", "entry-long-title", "entry-no-spaces", "entry-deep", "entry-history", "entry-many-tags", "entry-lists", "entry-new"],
+      "sections": [
+        {
+          "section": "While it loads",
+          "texts": [
+            {"say": "Opening…", "shows": "For a moment while the entry opens."},
+            {"say": "Loading…", "shows": "In the writing area for a moment while it loads."}
+          ]
+        },
+        {
+          "section": "Top of the entry",
+          "texts": [
+            {"say": "Add icon", "shows": "Hover text and screen-reader name of the round button before the title, when the entry has no icon. “Change icon” when it has one."},
+            {"say": "Change icon", "shows": "The same button, when the entry has an icon."},
+            {"say": "Title", "shows": "Grey hint in the title box while it is empty; also read out by screen readers."},
+            {"say": "Remove thumbnail image", "shows": "On the small picture beside the title, when a picture has been made the entry’s thumbnail."}
+          ]
+        },
+        {
+          "section": "View buttons (top right)",
+          "texts": [
+            {"say": "View", "shows": "Read out by screen readers as the name of the two view buttons."},
+            {"say": "Aa", "shows": "The first view button: the normal view. Its hover text is “Normal view”."},
+            {"say": "Normal view", "shows": "Hover text on Aa."},
+            {"say": "M↓", "shows": "The second view button: the Markdown view. Its hover text is “Markdown view”."},
+            {"say": "Markdown view", "shows": "Hover text on M↓."},
+            {"say": "Editing", "shows": "Read out by screen readers as the name of the Edit and Reading buttons, at the far right."},
+            {"say": "Edit", "shows": "With a pencil. Pressed while entries can be changed. In a narrow window only the pencil shows."},
+            {"say": "Edit entries", "shows": "Hover text on Edit, followed by the reading shortcut, “(Ctrl+Shift+E)”."},
+            {"say": "Reading", "shows": "With a book. Pressed while reading mode is on. In a narrow window only the book shows."},
+            {"say": "Read without changing anything", "shows": "Hover text on Reading, followed by the reading shortcut."}
+          ]
+        },
+        {
+          "section": "Pin",
+          "texts": [
+            {"say": "Bookmark", "shows": "In the entry’s head, with a bookmark mark, when the entry is not bookmarked. Hover text: “Keep at the top of the sidebar”."},
+            {"say": "Due date", "shows": "Beside Pin, with a calendar, while the entry is not a to-do. Makes it one and opens the calendar: a month of days, “Add time” for an optional time, Clear and Done."},
+            {"say": "Bookmark in", "shows": "Read out by screen readers for the ▾ beside Bookmark, which lists the bookmark groups. Only when there are groups."},
+            {"say": "Bookmarked", "shows": "A badge with a filled bookmark once the entry is bookmarked outside any group. In a group, the badge is the group’s name, read out as “Bookmarked in [group]”."},
+            {"say": "Remove bookmark", "shows": "Beside the badge. Takes the bookmark off the entry."}
+          ]
+        },
+        {
+          "section": "Reading mode",
+          "texts": [
+            {"say": "Reading mode is on", "shows": "Title of the banner under the entry’s title, with a book, while reading mode is on."},
+            {"say": "Entries can be read but not changed until you switch back to editing.", "shows": "The banner’s second line."},
+            {"say": "Enable editing", "shows": "The banner’s button. Turns reading mode off."},
+            {"say": "Copy", "shows": "Right-click on the writing while reading, with Ctrl+C. Greyed until words are selected."},
+            {"say": "Select all", "shows": "Right-click on the writing while reading, with Ctrl+A."},
+            {"say": "Reading mode is on", "shows": "An orange notice at the bottom right when something that would change the journal is tried while reading, with “Switch to editing to change this.” and an “Enable editing” link."},
+            {"say": "Switch to editing to change this.", "shows": "The orange notice’s line."},
+            {"say": "Reading mode turned on", "shows": "A notice at the bottom right when the person turns reading mode on, by the switch or the key."},
+            {"say": "You can read and copy, and nothing in the journal can be changed. Press Edit or Ctrl+Shift+E to write again.", "shows": "That notice’s line, with the reading key as it is set; without “or …” when it has none."},
+            {"say": "Reading mode is off", "shows": "A notice when Settings is opened while reading: “Settings turns it off. Switch it on again from an entry.”"},
+            {"say": "Read-only: this version of Wrenmi Journal is out of date", "shows": "A journal a newer version changed, which this one may only read: the Reading mode banner in warning colours, with a warning triangle, in the Reading banner’s place at the top of an open entry, and under the Settings header, and never dismissed. Reading mode holds, with no Edit switch and no “Enable editing”."},
+            {"say": "A newer version changed this journal. You can read, search, download and export, but nothing can be changed. This is version 1.0.0; changing it needs version 1.2.0 or newer.", "shows": "That banner’s line, naming this version and one that may change it."},
+            {"say": "Update Wrenmi Journal to the latest version to change it. This is version 1.0.0.", "shows": "In place of the versions sentence when the newer version did not record which may change it."},
+            {"say": "Update Wrenmi Journal", "shows": "The banner’s button. Opens the download page in the browser."},
+            {"say": "This version of Wrenmi Journal is out of date", "shows": "A dialog over the journal, once, when a journal a newer version changed is unlocked with its password; not on a reload into a journal already open."},
+            {"say": "A newer version of Wrenmi Journal has changed this journal. This version cannot safely write to it, so it opens it for reading only. Nothing in it has been changed or lost.", "shows": "That dialog’s first line."},
+            {"say": "You can still: Read and search every entry · Open and download files · Export entries, notebooks or the whole journal", "shows": "That dialog: what still works, as a list."},
+            {"say": "Until you update, you cannot: Add, change, move or delete entries, notebooks or files · Import, or change settings or the password", "shows": "That dialog: what waits for an update, as a list."},
+            {"say": "This is version 1.0.0. Update to version 1.2.0 or newer to use it fully again.", "shows": "That dialog’s last line; “This is an older version of Wrenmi Journal.” when this one is not known, and “Update to the latest version …” when the newer version did not say which may change it."},
+            {"say": "Continue reading · Update Wrenmi Journal", "shows": "That dialog’s buttons. Continue reading has focus and closes it; Update Wrenmi Journal opens the download page in the browser and leaves the dialog open."},
+            {"say": "This journal is read-only", "shows": "A red notice at the bottom right when anything that would change a read-only journal is tried."},
+            {"say": "[Action] needs a newer version of Wrenmi Journal, which changed this journal. Update Wrenmi Journal to do this.", "shows": "That notice’s line. The action is said as: Adding an entry, Saving changes to an entry, Moving an entry, Restoring an entry, Deleting, Deleting an entry for good, Moving an entry to the trash, Moving to the trash, Restoring from the trash, Emptying the trash, Changing tags, Adding a notebook, Renaming a notebook, Moving a notebook, Removing a notebook, Restoring a notebook, Deleting a notebook, Changing a notebook, Adding a file, Changing a file, Changing bookmarks, Changing fields, Changing settings, Adding words to spellcheck, Importing, Changing the password, Making the journal bigger, Deleting the journal, Freeing up space, Choosing an icon, Making a linked entry, Ticking a to-do, Moving; and That change for anything else."},
+            {"say": "Settings turns it off. Switch it on again from an entry.", "shows": "That notice’s line."}
+          ]
+        },
+        {
+          "section": "Tags",
+          "texts": [
+            {"say": "Tags", "shows": "Label of the tags row under the title."},
+            {"say": "Tags on this entry", "shows": "Read out by screen readers as the name of the list of tags."},
+            {
+              "group": "Hint in the tag box",
+              "shows": "Grey hint in the box for typing a tag.",
+              "oneAtATime": [
+                {"say": "Add a tag", "shows": "When the entry has no tags."},
+                {"say": "Add another", "shows": "When it has some."}
+              ]
+            },
+            {"say": "Remove tag [tag]", "shows": "Read out by screen readers for the × on each tag."},
+            {"say": "From [file names]", "shows": "Hover text on a tag that comes from a file in the entry rather than from the entry itself; it is also shown beside the tag in lower case, after a comma."},
+            {"say": "Remove tag [tag] from [file names]", "shows": "Read out by screen readers for the × on such a tag."}
+          ]
+        },
+        {
+          "section": "Writing area: the toolbar",
+          "texts": [
+            {"say": "Formatting", "shows": "Read out by screen readers as the name of the toolbar above the writing."},
+            {"say": "Format", "shows": "First on the toolbar, a list mark and a ▾; read out as “Format: [style]”, the style of the line the cursor is in. Opens a menu: Normal text, Heading 1, Heading 2, Quote; Bulleted list, Numbered list, Checklist; Code block, Formula. The line’s style is ticked."},
+            {"say": "Bold", "shows": "Toolbar button (hover text and screen-reader name)."},
+            {"say": "Italic", "shows": "Toolbar button."},
+            {"say": "Table", "shows": "Toolbar button with a grid mark, after the rule and before Attach; read out as “Add a table”, or “Table options” with the cursor in a table."},
+            {"say": "Attach", "shows": "Toolbar button with a paperclip, after Table. Opens “Attach to this entry”: four tiles, Image, Audio and File, each opening the system’s file chooser, and Web page, which opens Add a web page."},
+            {"say": "Find in entry", "shows": "At the right of the toolbar, with a magnifier; read out as “Find in this entry”."},
+            {"say": "Entry text", "shows": "Read out by screen readers as the name of the writing area."},
+            {"say": "Reading", "shows": "Read out by screen readers as the name of the writing area while reading mode is on."},
+            {"say": "Entry text as Markdown", "shows": "Read out by screen readers as the name of the writing area in the Markdown view."}
+          ]
+        },
+        {
+          "section": "Foot of the entry",
+          "texts": [
+            {"say": "Created [date and time]", "shows": "Always, beside the tags. The date is underlined, and pressing it opens Editing an entry’s dates."},
+            {"say": "Last edited [date and time]", "shows": "Always, after it. Pressing the date opens the same panel."},
+            {"say": "Edit created date", "shows": "On hovering over the created date."},
+            {"say": "Edit last edited date", "shows": "On hovering over the last edited date."},
+            {
+              "group": "Save state",
+              "shows": "Under the dates, and nothing when everything is in the file. Read out by screen readers when it changes.",
+              "oneAtATime": [
+                {"say": "Saving…", "shows": "While saving."},
+                {"say": "Unsaved changes", "shows": "Briefly, between typing and the automatic save."},
+                {"say": "Unsaved changes: autosave is off", "shows": "When there are changes and saving while writing is turned off in Settings › Writing."},
+                {"say": "Not saved. Your writing is still on screen. Press Save to try again, or keep writing and it will try again by itself.", "shows": "In red when a save failed."}
+              ]
+            },
+            {"say": "Copy link", "shows": "Copies a link to this entry that can be pasted into another entry."},
+            {"say": "History", "shows": "Saves, then opens Earlier versions."},
+            {"say": "Export as…", "shows": "Opens the export formats. Reads “Exporting…” while an export runs."},
+            {"say": "Download attachments…", "shows": "Only when the entry holds files, pictures or recordings. Saves them all to a folder."},
+            {"say": "Save", "shows": "Saves now. Greyed out when there is nothing to save."},
+            {"say": "Close", "shows": "Closes the entry."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "The view could not be changed. Your writing is still here.", "shows": "When switching between the normal and Markdown views fails."},
+            {"say": "Nothing was saved.", "shows": "When a save fails as the entry is closed."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "A new entry with nowhere to go",
+      "howToGetThere": "Add New Journal Entry in a journal that has no notebook to hold it",
+      "states": [],
+      "sections": [
+        {
+          "section": "Message",
+          "texts": [
+            {"say": "Create a notebook to save this entry. Every entry is kept in a notebook, and this journal has none that can hold one.", "shows": "At the top of the entry."},
+            {"say": "Name for the new notebook", "shows": "Label above a box for a notebook name."},
+            {"say": "Notebook name", "shows": "Grey hint in that box."},
+            {"say": "Create notebook", "shows": "Makes the notebook, and the entry in it."},
+            {"say": "The entry is saved once there is a notebook for it, and your title comes with it.", "shows": "Under the button."},
+            {"say": "Title", "shows": "Grey hint in the title box."},
+            {"say": "You can write here once this entry has a notebook.", "shows": "In the writing area."},
+            {"say": "Not saved. Create a notebook first.", "shows": "When Save is pressed before there is a notebook."},
+            {"say": "Save", "shows": "Bottom, as on any entry."},
+            {"say": "Close", "shows": "Bottom, as on any entry."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Editing an entry’s dates",
+      "howToGetThere": "Either date, at the foot of an entry",
+      "states": ["edit-dates"],
+      "sections": [
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "The two dates",
+              "texts": [
+                {"say": "Created at", "shows": "Label of the first date and time."},
+                {"say": "Last edited at", "shows": "Label of the second."}
+              ]
+            }
+          ],
+          "texts": []
+        },
+        {
+          "section": "Explanation",
+          "texts": [
+            {"say": "Last edited changes to now the next time you write in this entry.", "shows": "Always, under the dates."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "An entry cannot have been last edited before it was created.", "shows": "When the second date is earlier than the first. Set dates is greyed out meanwhile."},
+            {"say": "That did not save. The dates are unchanged.", "shows": "When saving the dates fails."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Set dates", "shows": "Saves the dates."},
+            {"say": "Cancel", "shows": "Leaves them as they were."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Fields on an entry",
+      "howToGetThere": "Open an entry that has fields, e.g. Place, Weather, Mood",
+      "states": ["entry-fields", "add-field"],
+      "sections": [
+        {
+          "section": "The fields row",
+          "texts": [
+            {"say": "Fields", "shows": "Read out by screen readers as the name of the row of fields under the title."},
+            {"say": "[field name]: [value]", "shows": "Read out by screen readers for each field, e.g. “Weather: 11.0 °C, Rain”. “, not used in this notebook” is added when the field is switched off for the entry’s notebook."},
+            {"say": "[field name] · not used in this notebook", "shows": "Hover text on a field switched off for this notebook. Otherwise the hover text is the field’s name."},
+            {"say": "This field was deleted", "shows": "Hover text on a value whose field has been deleted."},
+            {"say": "Deleted field", "shows": "In place of the name of a deleted field; also the screen-reader name of its box."},
+            {"say": "+ Add field", "shows": "At the end of the row. Opens the list of fields to add."},
+            {"say": "Add a field", "shows": "Read out by screen readers as the name of that list."},
+            {"say": "No fields yet.", "shows": "In that list when the journal has no fields."},
+            {"say": "Every field has a value here.", "shows": "In that list when every field already has a value."},
+            {"say": "Manage fields…", "shows": "At the bottom of that list. Opens Settings › Fields."}
+          ]
+        },
+        {
+          "section": "Field types (as they are named everywhere)",
+          "texts": [
+            {"say": "Text", "shows": "A field type."},
+            {"say": "Number", "shows": "A field type."},
+            {"say": "Date", "shows": "A field type."},
+            {"say": "Yes / no", "shows": "A field type."},
+            {"say": "Choice from a list", "shows": "A field type."},
+            {"say": "Rating", "shows": "A field type."},
+            {"say": "Place", "shows": "A field type, and the name of the built-in place field."},
+            {"say": "Weather", "shows": "A field type, and the name of the built-in weather field."}
+          ]
+        },
+        {
+          "section": "Editing a value",
+          "choices": [
+            {
+              "choice": "Yes / no",
+              "texts": [
+                {"say": "Yes", "shows": "One of the two answers."},
+                {"say": "No", "shows": "The other."},
+                {"say": "Not [field name]", "shows": "How a “no” is shown on the row, e.g. “Not outdoors”."}
+              ]
+            },
+            {
+              "choice": "Rating",
+              "texts": [
+                {"say": "[number] of 5", "shows": "Read out by screen readers for each star."},
+                {"say": "Choose from 1 to 5.", "shows": "When a rating outside 1 to 5 is typed."}
+              ]
+            },
+            {
+              "choice": "Choice from a list",
+              "texts": [
+                {"say": "—", "shows": "The empty choice at the top of the list."},
+                {"say": "That is not a value this field holds.", "shows": "When the value is not one of the field’s choices."}
+              ]
+            },
+            {
+              "choice": "Place",
+              "texts": [
+                {"say": "Name", "shows": "Label of a place part."},
+                {"say": "Street", "shows": "Label of a place part."},
+                {"say": "Town or city", "shows": "Label of a place part."},
+                {"say": "Region", "shows": "Label of a place part."},
+                {"say": "Country", "shows": "Label of a place part."},
+                {"say": "Latitude", "shows": "Label of a place part."},
+                {"say": "Longitude", "shows": "Label of a place part."},
+                {"say": "[latitude], [longitude]", "shows": "How a place with only coordinates is shown."}
+              ]
+            },
+            {
+              "choice": "Weather",
+              "texts": [
+                {"say": "Conditions", "shows": "Label of a weather part."},
+                {"say": "Temperature (°C)", "shows": "Label of a weather part."},
+                {"say": "Humidity (%)", "shows": "Label of a weather part."},
+                {"say": "Wind (km/h)", "shows": "Label of a weather part."},
+                {"say": "Pressure (hPa)", "shows": "Label of a weather part."},
+                {"say": "Moon", "shows": "Label of a weather part."},
+                {"say": "[number] °C", "shows": "How the temperature is shown."},
+                {"say": "[number]% humidity", "shows": "How humidity is shown."},
+                {"say": "wind [number] km/h", "shows": "How wind is shown."},
+                {"say": "[number] hPa", "shows": "How pressure is shown."}
+              ]
+            }
+          ],
+          "texts": []
+        },
+        {
+          "section": "Buttons in the value box",
+          "texts": [
+            {"say": "Done", "shows": "Keeps the value."},
+            {"say": "Cancel", "shows": "Leaves it as it was."},
+            {"say": "Remove", "shows": "Removes the value from this entry."}
+          ]
+        },
+        {
+          "section": "A value whose field was deleted",
+          "texts": [
+            {"say": "This value’s field was deleted. The value is kept until you remove it.", "shows": "When such a value is pressed."},
+            {"say": "Close", "shows": "Closes the note."},
+            {"say": "Remove", "shows": "Removes the value."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "To-dos",
+      "howToGetThere": "Open an entry with a due date, e.g. Renew the passport",
+      "states": ["entry-todo-overdue", "entry-todo-done"],
+      "sections": [
+        {
+          "section": "The to-do strip under the title",
+          "texts": [
+            {"say": "To-do", "shows": "Read out by screen readers as the name of the strip."},
+            {"say": "Done", "shows": "Label of the tick box."},
+            {"say": "Due date", "shows": "The date chip before a date is set; “Due Thu 15 Oct” or “Due Thu 15 Oct, 18:30” once it is. Pressed, the calendar."},
+            {"say": "Remove due date", "shows": "Beside the date. Stops the entry being a to-do."},
+            {"say": "[year]-[month]-[day]", "shows": "How the due date is written in the box."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Pictures in an entry",
+      "howToGetThere": "Open an entry with pictures, e.g. Pictures of every shape",
+      "states": ["entry-pictures", "menu-picture"],
+      "sections": [
+        {
+          "section": "On the picture",
+          "texts": [
+            {"say": "Image", "shows": "Read out by screen readers as the name of the picture’s menu."},
+            {"say": "Width on the page", "shows": "Read out by screen readers for the handle that resizes a picture. Its value is read as “[number] pixels”, or “Full size”."},
+            {"say": "Image missing", "shows": "In place of a picture whose data is gone."},
+            {"say": "Choose an image…", "shows": "Under “Image missing”. Picks a replacement."},
+            {"say": "Remove it", "shows": "Under “Image missing”. Removes the empty picture."},
+            {"say": "[image]", "shows": "In place of a picture that cannot be shown."},
+            {"say": "Nothing here can read this format", "shows": "On a picture in a format Wrenmi Journal cannot show."},
+            {"say": "Could not read this file", "shows": "On a picture that could not be read."}
+          ]
+        },
+        {
+          "section": "The picture’s menu (right-click)",
+          "texts": [
+            {"say": "Copy link", "shows": "Copies a link to this file and this entry, to paste into another entry of this journal."},
+            {"say": "Make this the entry's thumbnail", "shows": "When this is not the thumbnail. Shows it beside the title and in the list."},
+            {"say": "Remove thumbnail image", "shows": "When it is the thumbnail."},
+            {"say": "Download image…", "shows": "Saves a copy, after asking."},
+            {"say": "View original source (online)", "shows": "Only for a picture that came from a web page. Opens its address."},
+            {"say": "Details…", "shows": "Only for a picture that carries embedded details. Opens them to read, change or remove."},
+            {"say": "Reduce size", "shows": "Heading of the size choices."},
+            {"say": "Permanently replaces the stored image with a smaller copy. How large it looks on the page does not change.", "shows": "Under “Reduce size”, when there is a choice to make."},
+            {"say": "Working out the savings…", "shows": "While the three choices are measured."},
+            {"say": "High quality", "shows": "First choice."},
+            {"say": "Balanced", "shows": "Second choice."},
+            {"say": "Maximum saving", "shows": "Third choice."},
+            {"say": "up to [number] px · [number]% quality", "shows": "After each choice’s name, following a ·: what it keeps."},
+            {"say": "[number]% smaller file · saves [size]", "shows": "Under each choice, once measured."},
+            {"say": "This image is already as small as these settings can make it.", "shows": "When no choice would make it smaller. A choice the picture is already stored at, or a gentler one, is not shown."},
+            {"say": "Already made smaller. Doing it again would lose quality and save almost nothing.", "shows": "Under the choices when one is dimmed."},
+            {"say": "This cannot be undone.", "shows": "At the end of the section, when there is a choice to make."}
+          ]
+        },
+        {
+          "section": "After reducing (notice)",
+          "texts": [
+            {"say": "Saved [size]", "shows": "When a picture was made smaller."},
+            {"say": "Could not change it", "shows": "When it failed."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "A picture's details",
+      "howToGetThere": "Right-click a photograph that carries details, then Details…; or Details… on its row in Settings › Storage › Files",
+      "states": ["image-details"],
+      "sections": [
+        {
+          "section": "The dialog",
+          "texts": [
+            {"say": "Details", "shows": "Title, with the file's name under it."},
+            {"say": "Description", "shows": "Group heading: descriptions, authors, comments."},
+            {"say": "Dates", "shows": "Group heading: when it was taken and changed."},
+            {"say": "Camera", "shows": "Group heading: the camera, lens and settings."},
+            {"say": "Location", "shows": "Group heading, and the name of the place it was taken."},
+            {"say": "Other", "shows": "Group heading: XMP, IPTC, the small preview picture, and details with no name."},
+            {"say": "Edit [detail]", "shows": "Read out by screen readers for the pencil beside a detail that can be changed."},
+            {"say": "Remove [detail]", "shows": "Read out by screen readers for the bin beside every detail."},
+            {"say": "Remove from the picture?", "shows": "After the bin is pressed, with Remove and Keep."},
+            {"say": "Year-month-day and time, like 2024-05-01 14:30", "shows": "Under a date being edited."},
+            {"say": "Latitude, longitude, like 51.4779, -0.0015", "shows": "Under a place being edited."},
+            {"say": "A number, or a fraction like 1/250", "shows": "Under a number being edited."},
+            {"say": "Changes are saved into the picture itself and cannot be undone.", "shows": "At the foot, until something is changed."},
+            {"say": "Saved.", "shows": "At the foot, after a change."},
+            {"say": "Removed.", "shows": "At the foot, after a removal."},
+            {"say": "That value is not one this detail can hold.", "shows": "When a value is refused; the field stays open."},
+            {"say": "This picture carries no details.", "shows": "When everything has been removed."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Recordings in an entry",
+      "howToGetThere": "Open an entry with recordings, e.g. Recordings",
+      "states": ["entry-recordings", "menu-audio", "reduce-size"],
+      "sections": [
+        {
+          "section": "Reduce size",
+          "texts": [
+            {"say": "Reduce size", "shows": "Title of the dialog opened from Edit › Reduce size…, on a picture or a recording; the file's name under it."},
+            {"say": "Permanently converts this recording to a smaller Opus copy and removes its tags. Some older Apple software does not play it.", "shows": "What it does, for a recording."},
+            {"say": "Permanently replaces the stored image with a smaller copy. How large it looks on the page does not change.", "shows": "What it does, for a picture."},
+            {"say": "Speech · mono, 32 kbps", "shows": "A choice for a recording; Music · stereo, 128 kbps beside it. For a picture, each preset with what it saves on this one."},
+            {"say": "Working out the savings…", "shows": "Under a picture's choices while they are measured."},
+            {"say": "This cannot be undone.", "shows": "Under the choices."},
+            {"say": "Cancel", "shows": "Closes it, changing nothing."}
+          ]
+        },
+        {
+          "section": "The player",
+          "texts": [
+            {"say": "Audio: [name]", "shows": "Read out by screen readers as the name of each player."},
+            {"say": "Play", "shows": "Hover text on the play button; “Pause” while playing. Read out as “Play [name]” / “Pause [name]”."},
+            {"say": "Pause", "shows": "Hover text while playing."},
+            {"say": "Play [name]", "shows": "Read out by screen readers. “Pause [name]” while playing."},
+            {"say": "Back to the start", "shows": "Hover text on the button that rewinds; read out as “Back to the start of [name]”."},
+            {"say": "Back to the start of [name]", "shows": "Read out by screen readers."},
+            {"say": "Repeat", "shows": "Hover text on the repeat button; “Repeat is on” when it is."},
+            {"say": "Repeat is on", "shows": "Hover text while repeat is on."},
+            {"say": "Repeat [name]", "shows": "Read out by screen readers."},
+            {"say": "Position in [name]", "shows": "Read out by screen readers for the progress bar, with the time, e.g. “0:12 of 1:30”."},
+            {"say": "More", "shows": "Hover text on the ⋯ button; read out as “More for [name]”."},
+            {"say": "More for [name]", "shows": "Read out by screen readers."},
+            {"say": "Audio name", "shows": "Read out by screen readers for the name while it is being renamed."},
+            {"say": "Main audio", "shows": "A label on the recording chosen as the entry’s main audio."},
+            {"say": "Play main audio, [name]", "shows": "Read out by screen readers for the small player beside the title. “Pause main audio, [name]” while playing."},
+            {"say": "Audio missing from this journal", "shows": "In place of a recording whose data is gone."},
+            {"say": "This file cannot be played here", "shows": "On a recording in a format that cannot play."},
+            {"say": "Making it smaller…", "shows": "While a recording is being reduced."}
+          ]
+        },
+        {
+          "section": "The recording’s menu (⋯)",
+          "texts": [
+            {"say": "Audio", "shows": "Read out by screen readers as the name of the menu."},
+            {"say": "Copy link", "shows": "Copies a link to this file and this entry, to paste into another entry of this journal."},
+            {"say": "Make main audio", "shows": "When it is not the main audio. Puts a player beside the title."},
+            {"say": "Remove as main audio", "shows": "When it is."},
+            {"say": "Download audio…", "shows": "Saves a copy, after asking."},
+            {"say": "Reduce size", "shows": "Heading of the size choices."},
+            {"say": "Speech · mono, 32 kbps", "shows": "First size choice."},
+            {"say": "Music · stereo, 128 kbps", "shows": "Second size choice."},
+            {"say": "Permanently converts this recording to a smaller Opus copy and removes its tags. Some older Apple software does not play it.", "shows": "Under the choices."},
+            {"say": "Rename…", "shows": "Renames the recording."},
+            {
+              "group": "Description",
+              "shows": "In the menu.",
+              "oneAtATime": [
+                {"say": "Add description…", "shows": "When it has no description."},
+                {"say": "Edit description…", "shows": "When it has one."}
+              ]
+            },
+            {
+              "group": "Tags",
+              "shows": "In the menu.",
+              "oneAtATime": [
+                {"say": "Add tags…", "shows": "When it has no tags."},
+                {"say": "Edit tags…", "shows": "When it has some."}
+              ]
+            },
+            {"say": "Remove from entry", "shows": "Last item."}
+          ]
+        },
+        {
+          "section": "After reducing (notice)",
+          "texts": [
+            {"say": "Saved [size]", "shows": "When it was made smaller."},
+            {"say": "Could not change it", "shows": "When it failed."},
+            {"say": "Longer than [number] minutes: left as it is", "shows": "When a recording is too long to reduce."},
+            {"say": "Could not read this recording", "shows": "When it could not be read."},
+            {"say": "Already as small as this makes it", "shows": "When reducing would save nothing."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Files in an entry",
+      "howToGetThere": "Open an entry with files, e.g. Files of every kind",
+      "states": ["entry-files", "menu-file"],
+      "sections": [
+        {
+          "section": "The file card",
+          "texts": [
+            {"say": "File: [name]", "shows": "Read out by screen readers as the name of each card."},
+            {"say": "File name", "shows": "Read out by screen readers for the name while renaming."},
+            {"say": "Preview [name]", "shows": "Hover text on the name of a file that can be previewed (a PDF)."},
+            {"say": "[letters]", "shows": "On the tile at the left, coloured by kind: the file’s extension, e.g. “PDF” or “XLSX”, and “?” for a file nothing says anything about. A globe on the tile for a page kept from the web."},
+            {"say": "From web", "shows": "A pill beside the name, for a page kept from the web."},
+            {"say": "[kind] · [size]", "shows": "Under the name, e.g. “PDF document · 1.2 MB”. After the site for a page kept from the web, e.g. “wikipedia.org ↗ | PDF document · 0.7 MB”; the site asks before it opens."},
+            {"say": "[description]", "shows": "Under that, when the file has one, then its tags."},
+            {"say": "Preview", "shows": "Hover text on the eye at the right, only on a PDF; read out as “Preview [name]”."},
+            {"say": "Download [kind]…", "shows": "Hover text on the arrow at the right, on every file; read out as “Download [kind]: [name]”. Asks first that the copy will not be encrypted."},
+            {"say": "[number] bytes", "shows": "How a size under a kilobyte is written, e.g. “128 bytes”; larger sizes are KB, MB or GB."},
+            {"say": "Missing from this journal", "shows": "Under the name when the file’s data is gone."},
+            {"say": "More", "shows": "Hover text on ⋯; read out as “More for [name]”."},
+            {"say": "Attachment", "shows": "In place of a file with no name."}
+          ]
+        },
+        {
+          "section": "The file’s menu (⋯)",
+          "texts": [
+            {"say": "File", "shows": "Read out by screen readers as the name of the menu."},
+            {"say": "Copy link", "shows": "Copies a link to this file and this entry, to paste into another entry of this journal."},
+            {"say": "Preview", "shows": "For a PDF. Opens it."},
+            {"say": "Choose pages…", "shows": "For a PDF. Keep only some pages."},
+            {"say": "Replace…", "shows": "Under Edit, on every file, picture and recording. Puts a file from the computer in this one's place."},
+            {"say": "Download [kind]…", "shows": "Saves a copy, after asking, e.g. “Download PDF…”, “Download file…”."},
+            {"say": "Rename…", "shows": "Renames the file."},
+            {
+              "group": "Description",
+              "shows": "In the menu.",
+              "oneAtATime": [
+                {"say": "Add description…", "shows": "When it has no description."},
+                {"say": "Edit description…", "shows": "When it has one."}
+              ]
+            },
+            {
+              "group": "Tags",
+              "shows": "In the menu.",
+              "oneAtATime": [
+                {"say": "Add tags…", "shows": "When it has no tags."},
+                {"say": "Edit tags…", "shows": "When it has some."}
+              ]
+            },
+            {"say": "Open web page…", "shows": "Only for a page kept from the web. Opens its address."},
+            {"say": "Copy web address", "shows": "Only for a page kept from the web."},
+            {"say": "Remove from entry", "shows": "Last item."}
+          ]
+        },
+        {
+          "section": "Kinds of file (as named on cards and in menus)",
+          "texts": [
+            {"say": "PDF document", "shows": "A kind."},
+            {"say": "Word document", "shows": "A kind."},
+            {"say": "OpenDocument text", "shows": "A kind."},
+            {"say": "Rich text document", "shows": "A kind."},
+            {"say": "Pages document", "shows": "A kind."},
+            {"say": "Excel spreadsheet", "shows": "A kind."},
+            {"say": "OpenDocument spreadsheet", "shows": "A kind."},
+            {"say": "CSV spreadsheet", "shows": "A kind."},
+            {"say": "Numbers spreadsheet", "shows": "A kind."},
+            {"say": "PowerPoint presentation", "shows": "A kind."},
+            {"say": "OpenDocument presentation", "shows": "A kind."},
+            {"say": "Keynote presentation", "shows": "A kind."},
+            {"say": "Text file", "shows": "A kind."},
+            {"say": "Markdown file", "shows": "A kind."},
+            {"say": "ZIP archive", "shows": "A kind."},
+            {"say": "7-Zip archive", "shows": "A kind."},
+            {"say": "RAR archive", "shows": "A kind."},
+            {"say": "Compressed archive", "shows": "A kind."},
+            {"say": "EPUB e-book", "shows": "A kind."},
+            {"say": "JSON file", "shows": "A kind."},
+            {"say": "XML file", "shows": "A kind."},
+            {"say": "Calendar file", "shows": "A kind."},
+            {"say": "Contact card", "shows": "A kind."},
+            {"say": "GPS track", "shows": "A kind."},
+            {"say": "Web page", "shows": "A kind."},
+            {"say": "SVG image", "shows": "A kind."},
+            {"say": "JPEG image", "shows": "A kind."},
+            {"say": "PNG image", "shows": "A kind."},
+            {"say": "WebP image", "shows": "A kind."},
+            {"say": "GIF image", "shows": "A kind."},
+            {"say": "HEIC image", "shows": "A kind."},
+            {"say": "AVIF image", "shows": "A kind."},
+            {"say": "TIFF image", "shows": "A kind."},
+            {"say": "BMP image", "shows": "A kind."},
+            {"say": "MP3 audio", "shows": "A kind."},
+            {"say": "WAV audio", "shows": "A kind."},
+            {"say": "FLAC audio", "shows": "A kind."},
+            {"say": "Ogg audio", "shows": "A kind."},
+            {"say": "WebM audio", "shows": "A kind."},
+            {"say": "MP4 video", "shows": "A kind."},
+            {"say": "QuickTime video", "shows": "A kind."},
+            {"say": "WebM video", "shows": "A kind."},
+            {"say": "AVI video", "shows": "A kind."},
+            {"say": "Matroska video", "shows": "A kind."},
+            {"say": "Image", "shows": "A general kind, when the exact one is not known."},
+            {"say": "Audio file", "shows": "A general kind."},
+            {"say": "Video file", "shows": "A general kind."},
+            {"say": "File", "shows": "A general kind."},
+            {"say": "text file", "shows": "The kind as used inside a sentence, e.g. “Download text file…”."},
+            {"say": "data file", "shows": "The same, inside a sentence."},
+            {"say": "web page", "shows": "The same, inside a sentence."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Replace",
+      "howToGetThere": "Edit › Replace… on a file, a picture or a recording, or in Settings › Files",
+      "states": ["replace-file"],
+      "sections": [
+        {
+          "section": "Box",
+          "texts": [
+            {"say": "Replace", "shows": "Title, beside a swap mark, with a close button at the right."},
+            {"say": "Puts a file from your computer in this one's place, everywhere it appears. Its name, description and tags stay.", "shows": "What it does."},
+            {"say": "Current file", "shows": "Left card: its tile, a rule, then its name in bold and three lines with small marks: its kind, its size, and Added [date] at [time]. Any line cut short shows in full on hover."},
+            {"say": "Choose file…", "shows": "Right card, dashed, until a file is chosen: opens the computer's file picker."},
+            {"say": "New file", "shows": "Right card once chosen, the same as the left, edged and labelled in the accent colour, with Modified [date] at [time]; an arrow in a circle between the two. Nothing is stored yet."},
+            {"say": "Choose another file…", "shows": "Under the new file, with a folder mark, to pick again."},
+            {"say": "This is a [kind], and [new file] is a [kind]. It will be called [name].", "shows": "In a box with a pencil mark under the cards, when the kind or the extension changes; each half only when it applies, the new name in bold orange."},
+            {"say": "Choose an image to replace an image.", "shows": "When something else was chosen for a picture; the same for a recording."},
+            {"say": "[name] could not be read. If it is a folder, choose a file inside it.", "shows": "In red, when a folder or an unreadable file was chosen; nothing is asked or stored."},
+            {"say": "[name] is [size]. Wrenmi Journal keeps files up to 30.0 MB.", "shows": "In red, as soon as a larger file is chosen; it is never read."},
+            {"say": "[name] is [size], and this journal has room for [size] right now. Free up space in Settings › Storage, or choose a smaller file.", "shows": "In red, as soon as a file this journal cannot take now is chosen."},
+            {"say": "Checking it fits…", "shows": "With a moving band, while its size is checked."},
+            {"say": "Reading the file…", "shows": "With a moving band, while it is read."},
+            {"say": "Storing it in the journal. A large file takes a moment.", "shows": "With a moving band, while it is stored; the buttons are greyed meanwhile."},
+            {"say": "The current file is deleted, and the new one takes its place everywhere it appears. This cannot be undone.", "shows": "Always, in a box with an i mark; the last sentence in bold."},
+            {"say": "Replace", "shows": "The emphasised button, with the swap mark, greyed until a file is chosen."},
+            {"say": "Cancel", "shows": "Closes it, changing nothing."}
+          ]
+        },
+        {
+          "section": "Toast, bottom right",
+          "texts": [
+            {"say": "File replaced", "shows": "Green, for 10 seconds; the file's name under it on one line, the whole name on hover."},
+            {"say": "Now holds [chosen file] ([size]), in [n] entries.", "shows": "Under the name; the count only when more than one entry shows it."},
+            {"say": "Renamed [new name]", "shows": "When the extension changed, or the new file has none."},
+            {"say": "File not replaced", "shows": "Red, until closed; the file's name and why under it. The dialog stays open to choose again."},
+            {"say": "It is too large for this journal.", "shows": "Why, when it does not fit."},
+            {"say": "This file is no longer in the journal.", "shows": "Why, when it was deleted meanwhile."},
+            {"say": "The journal is locked.", "shows": "Why, when it locked meanwhile."},
+            {"say": "The journal could not store it ([code]). Nothing was changed.", "shows": "Why, for any other refusal, with the server's code."},
+            {"say": "It could not be read. Nothing was changed.", "shows": "Why, when the file could not be read."},
+            {"say": "[name] is [size]. Wrenmi Journal keeps files up to 30.0 MB.", "shows": "Why, when a too-large file reached storing (Settings › Files, a missing picture)."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "A file’s description and tags",
+      "howToGetThere": "File menu › Add description… or Add tags…",
+      "states": ["file-details"],
+      "sections": [
+        {
+          "section": "Box",
+          "texts": [
+            {"say": "Web · [site]", "shows": "At the top, for a page kept from the web; the full address shows on hover."},
+            {"say": "Description", "shows": "Label of the description box, when adding a description."},
+            {"say": "Tags", "shows": "Label of the tags box, when adding tags."},
+            {"say": "Shown wherever this file is, in every entry that has it.", "shows": "Under the box."},
+            {"say": "Not saved. Try again.", "shows": "When saving fails."},
+            {"say": "Save", "shows": "Keeps it."},
+            {"say": "Cancel", "shows": "Leaves it as it was."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "A text file read where it is",
+      "howToGetThere": "Press a text file’s name in an entry, or Preview in its ⋯ menu",
+      "states": ["text-preview"],
+      "sections": [
+        {
+          "section": "Preview",
+          "texts": [
+            { "say": "Preview: [name]", "shows": "Read out by screen readers as the name of the preview." },
+            { "say": "Text of [name]", "shows": "Read out by screen readers for the file’s words." },
+            { "say": "Opening…", "shows": "While the file loads." },
+            {
+              "say": "This file is not text, so it is not shown. Download it to open it elsewhere.",
+              "shows": "When a file with a text name is not text. The second sentence only where it can be downloaded."
+            },
+            { "say": "This file could not be opened.", "shows": "When it cannot be read." },
+            { "say": "This file is missing from this journal.", "shows": "When the file is gone." },
+            {
+              "say": "Showing the first 1.0 MB of [size]. Download it to read the rest.",
+              "shows": "Over a file longer than that. The second sentence only where it can be downloaded."
+            },
+            {
+              "say": "Invisible: [name of the character] ([code])",
+              "shows": "Hover text on a mark standing for a character that cannot be seen, such as one that turns a line right to left."
+            }
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            { "say": "Formatted", "shows": "For a JSON file: laid out a level to a line, the default. For a Markdown file: drawn formatted." },
+            { "say": "As written", "shows": "Exactly as it is in the file. The default for a Markdown file." },
+            {
+              "say": "Shown formatted up to 256 KB",
+              "shows": "Hover text on Formatted, greyed, over a Markdown file longer than that."
+            },
+            { "say": "Show", "shows": "Read out by screen readers for Formatted and As written." },
+            { "say": "Make an entry", "shows": "For a Markdown file in an entry: a new entry in the same notebook, written from the file, and opened. The file stays." },
+            { "say": "Making…", "shows": "On that button while the entry is made." },
+            { "say": "A new entry from this file’s writing; the file stays", "shows": "Hover text on Make an entry." },
+            { "say": "The entry was made, but its writing could not be put in it.", "shows": "When the new entry could not be written." },
+            { "say": "Find", "shows": "Opens the find field. Ctrl+F does the same." },
+            { "say": "Copy all", "shows": "Copies every word shown." },
+            {
+              "group": "After Copy all",
+              "shows": "Under the buttons.",
+              "oneAtATime": [
+                { "say": "Copied.", "shows": "It was copied." },
+                { "say": "Nothing was copied.", "shows": "It could not be." }
+              ]
+            },
+            { "say": "Download [kind]…", "shows": "Download text file…, Download spreadsheet… and so on, by the file’s kind, as on its card. Saves a copy, after asking. Not in Settings, Files." },
+            { "say": "Close", "shows": "Closes the preview. Escape does the same." }
+          ]
+        },
+        {
+          "section": "A Markdown file formatted",
+          "texts": [
+            { "say": "Formatted [name]", "shows": "Read out by screen readers for the formatted words." },
+            { "say": "This file could not be shown formatted.", "shows": "When the file could not be read as Markdown." },
+            { "say": "Picture at [address]", "shows": "In place of a picture on the web, which is never fetched." },
+            { "say": "Picture: [name]", "shows": "In place of a picture the file names by an id; not shown." },
+            { "say": "Recording: [name]", "shows": "In place of a recording the file names." },
+            { "say": "File: [name]", "shows": "In place of a file the file names." },
+            { "say": "Link: [words]", "shows": "In place of a link into a journal, which is not followed." },
+            { "say": "Embedded entry", "shows": "In place of an entry shown inside, which is not opened." },
+            { "say": "Done", "shows": "Read out by screen readers for a ticked to-do." },
+            { "say": "Not done", "shows": "Read out by screen readers for an unticked to-do." },
+            { "say": "Kept as written", "shows": "Hover text on a part the converter keeps exactly as written, such as HTML." },
+            { "say": "Front matter", "shows": "Hover text on the box of the note’s front matter, at its top, as written." }
+          ]
+        },
+        {
+          "section": "Find",
+          "texts": [
+            { "say": "Find", "shows": "Placeholder in the find field." },
+            { "say": "Find in file", "shows": "Read out by screen readers for the find field." },
+            { "say": "[number] of [number]", "shows": "Which match, of how many; with a + after five thousand." },
+            { "say": "No matches", "shows": "When nothing matches." }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "A picture on its own",
+      "howToGetThere": "Click a picture in an entry",
+      "states": ["image-viewer"],
+      "sections": [
+        {
+          "section": "Viewer",
+          "texts": [
+            {"say": "[title]", "shows": "The picture's title, when it has one; also read out as the viewer's name."},
+            {"say": "Picture", "shows": "Read out by screen readers as the viewer's name when the picture has no title."},
+            {"say": "[description]", "shows": "The picture's description, when it has one."},
+            {
+              "group": "Size button",
+              "shows": "Only when the picture had to be shrunk to fit the window.",
+              "oneAtATime": [
+                {"say": "Actual size", "shows": "Shows it pixel for pixel."},
+                {"say": "Fit to window", "shows": "Shrinks it back to fit."}
+              ]
+            },
+            {"say": "Close", "shows": "Closes the viewer."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "A PDF open in its viewer",
+      "howToGetThere": "Press a PDF’s name in an entry",
+      "states": ["pdf-preview", "choose-pages"],
+      "sections": [
+        {
+          "section": "Viewer",
+          "texts": [
+            {"say": "Preview: [name]", "shows": "Read out by screen readers as the name of the viewer."},
+            {"say": "Zoom", "shows": "Read out by screen readers for the zoom buttons."},
+            {"say": "Zoom out", "shows": "Read out by screen readers for −."},
+            {"say": "Zoom in", "shows": "Read out by screen readers for +."},
+            {"say": "[number]%", "shows": "Between the zoom buttons."},
+            {"say": "Opening…", "shows": "While the PDF loads."},
+            {"say": "This file is not a PDF, so it is not shown. Download it to open it elsewhere.", "shows": "When the file is not really a PDF."},
+            {"say": "This file could not be shown. Download it to open it elsewhere.", "shows": "When it cannot be shown."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Choose pages…", "shows": "Starts choosing pages to leave out. Greyed in reading mode."},
+            {"say": "Switch to editing to choose pages", "shows": "Hover text on Choose pages… in reading mode."},
+            {"say": "Copy", "shows": "In the menu a right-click on the page opens, drawn by the system. Copies the selected words; greyed with none selected. Ctrl+C does the same."},
+            {"say": "Select all", "shows": "In that menu. Selects every word in the PDF. Ctrl+A does the same."},
+            {"say": "Download PDF…", "shows": "Saves a copy, after asking."},
+            {"say": "Close", "shows": "Closes the viewer."}
+          ]
+        },
+        {
+          "section": "Choosing pages",
+          "texts": [
+            {"say": "Click the pages to leave out.", "shows": "While choosing."},
+            {
+              "group": "Keep button",
+              "shows": "While choosing.",
+              "oneAtATime": [
+                {"say": "Keep selected pages", "shows": "Ready."},
+                {"say": "Keeping…", "shows": "While the new copy is made."}
+              ]
+            },
+            {"say": "Cancel", "shows": "Stops choosing."},
+            {"say": "Leave out at least one page, and keep at least one.", "shows": "When none or all are chosen."},
+            {"say": "There is not enough room in this journal to keep the new copy. Nothing was changed.", "shows": "When the journal is too full."},
+            {"say": "The pages could not be kept. Nothing was changed.", "shows": "When it fails."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Pictures from a web page",
+      "howToGetThere": "Paste text from a web page that has pictures into an entry",
+      "states": [],
+      "sections": [
+        {
+          "section": "On each picture",
+          "texts": [
+            {"say": "Picture not downloaded", "shows": "In place of a pasted picture that has not been downloaded."},
+            {"say": "Adding picture…", "shows": "While it downloads."},
+            {"say": "From [site]", "shows": "Under it: where it is from."},
+            {"say": "Picture at [address]", "shows": "Read out by screen readers."},
+            {"say": "Download", "shows": "Downloads it into the journal."},
+            {"say": "Remove", "shows": "Removes it."}
+          ]
+        },
+        {
+          "section": "Question: download the pictures?",
+          "texts": [
+            {"say": "Download pictures", "shows": "Read out by screen readers as the name of the question."},
+            {"say": "Download [number] pictures?", "shows": "Title, after pasting; “1 picture” for one."},
+            {"say": "Copied from [site] [address]", "shows": "Under the title, when the page is known."},
+            {"say": "Downloading contacts [sites] and [number] other sites, which see your internet address and the time.", "shows": "Always. “The pictures are at” when the page is not known; “that site” when there is one."},
+            {"say": "This journal has [size] free. Downloaded pictures are made smaller.", "shows": "Always."},
+            {"say": "Pictures that are not downloaded keep their web address, so you can download them later.", "shows": "Always."},
+            {"say": "Don't ask again", "shows": "A tick box."},
+            {"say": "Use this answer every time. You can change it in Settings, Attachments.", "shows": "Under the tick box."},
+            {"say": "Download", "shows": "Downloads them."},
+            {"say": "Don't download", "shows": "Keeps only their addresses."}
+          ]
+        },
+        {
+          "section": "Afterwards (notice)",
+          "texts": [
+            {"say": "[number] pictures added", "shows": "When all were added; with “[size] in all.” under it."},
+            {"say": "[size] in all.", "shows": "Under it."},
+            {"say": "[number] of [number] pictures added: not enough room", "shows": "When some did not fit."},
+            {"say": "[number] pictures would need about [size] more than this journal has. They keep their web address, so you can download them after making room.", "shows": "Under it."},
+            {"say": "[number] pictures could not be downloaded", "shows": "When some failed."},
+            {"say": "[number] pictures added ([size]). The rest keep their web address; press Download on one to try again.", "shows": "Under it."},
+            {"say": "[number] pictures not downloaded", "shows": "When none were downloaded."},
+            {"say": "This version of Wrenmi Journal cannot download pictures. Each keeps its web address.", "shows": "Under it, in a build that cannot download."},
+            {"say": "Each keeps its web address. Press Download on one when you want it.", "shows": "Under it, when they were not downloaded by choice."},
+            {"say": "Free up space…", "shows": "On the notice when there was not enough room."},
+            {"say": "Make the container bigger…", "shows": "On the notice when there was not enough room."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Adding a picture or recording: metadata",
+      "howToGetThere": "Attach › Image or Audio when Settings › Pictures is set to ask",
+      "states": [],
+      "sections": [
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "Metadata",
+              "texts": [
+                {"say": "Adding an image", "shows": "Read out by screen readers as the name of the question; “Adding audio” for a recording."},
+                {"say": "Metadata", "shows": "Heading of the first choice."},
+                {"say": "Keep metadata", "shows": "First option."},
+                {"say": "When and where it was made, and which device made it.", "shows": "Under “Keep metadata”, for a picture."},
+                {"say": "Its title and artist, and for a recording when and where it was made and on which device.", "shows": "Under “Keep metadata”, for audio."},
+                {"say": "Remove metadata", "shows": "Second option."},
+                {"say": "Only the image itself is stored.", "shows": "Under “Remove metadata”, for a picture; “Only the sound itself is stored.” for audio."},
+                {"say": "Only the sound itself is stored.", "shows": "For audio."}
+              ]
+            },
+            {
+              "choice": "Size (pictures only)",
+              "texts": [
+                {"say": "Size", "shows": "Heading of the second choice."},
+                {"say": "Optimise image", "shows": "First option."},
+                {"say": "Reduces its dimensions and file size.", "shows": "Under it."},
+                {"say": "Keep original quality", "shows": "Second option."},
+                {"say": "Keeps it at its original size and quality.", "shows": "Under it."}
+              ]
+            }
+          ],
+          "texts": []
+        },
+        {
+          "section": "Summary line",
+          "texts": [
+            {
+              "group": "What will happen",
+              "shows": "Above the buttons.",
+              "oneAtATime": [
+                {"say": "Metadata kept, and reduced in size.", "shows": "Keep and optimise."},
+                {"say": "Metadata kept, at its original size.", "shows": "Keep and original."},
+                {"say": "Metadata removed, and reduced in size.", "shows": "Remove and optimise."},
+                {"say": "Metadata removed, at its original size.", "shows": "Remove and original."},
+                {"say": "Metadata kept, at its original size. Reducing the size rewrites the file, and its metadata does not survive that.", "shows": "When keeping metadata forces the original size."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Add image", "shows": "Adds it; “Add audio” for a recording."},
+            {"say": "Add audio", "shows": "For a recording."},
+            {"say": "Cancel", "shows": "Does not add it."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Image too large",
+      "howToGetThere": "Add a picture bigger than one write can carry",
+      "states": [],
+      "sections": [
+        {
+          "section": "Message",
+          "texts": [
+            {"say": "Image too large", "shows": "Title; also read out by screen readers."},
+            {"say": "This image is [size]. This journal can take [size] in one go, so it is about [size] too big.", "shows": "Always."},
+            {"say": "This image is bigger than the most a journal can add at once. Deleting entries will not make room for it.", "shows": "Always."},
+            {"say": "Storing a smaller version will very likely fit.", "shows": "When a smaller version is possible."},
+            {"say": "This image cannot be made any smaller here. A larger container will hold it.", "shows": "When it is not."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Store a smaller version", "shows": "When possible."},
+            {"say": "Don't add this image", "shows": "When possible."},
+            {"say": "Close", "shows": "When not possible."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Messages about added files",
+      "howToGetThere": "Floating notices after a picture, recording or file is added or downloaded",
+      "states": [],
+      "sections": [
+        {
+          "section": "Adding",
+          "texts": [
+            {"say": "[name] added", "shows": "When a file was added."},
+            {"say": "Its details were removed. Comments and tracked changes stay in the document.", "shows": "Under it, for an office document whose details were removed."},
+            {"say": "Its location and camera details are still in it.", "shows": "Under “[name] added”, for a picture whose location Image metadata said to remove but that could not be removed from its format, such as HEIC."},
+            {"say": "[name] not added", "shows": "When it did not fit."},
+            {"say": "It is about [size] more than this journal can take in one write.", "shows": "Under it."},
+            {"say": "Free up space…", "shows": "On the notice when it did not fit."},
+            {"say": "Make the container bigger…", "shows": "On the notice when it did not fit."}
+          ]
+        },
+        {
+          "section": "Downloading",
+          "texts": [
+            {"say": "Downloaded", "shows": "After a download."},
+            {"say": "[number] files downloaded", "shows": "After Download attachments."},
+            {"say": "Could not download", "shows": "When it failed."}
+          ]
+        },
+        {
+          "section": "Removing details from an office file",
+          "texts": [
+            {"say": "Nothing left to remove", "shows": "When the file has no details left to remove."},
+            {"say": "This file could not be read", "shows": "When it cannot be read."},
+            {"say": "Already as small as this makes it", "shows": "When reducing would save nothing."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Download without encryption?",
+      "howToGetThere": "Download image…, Download audio…, Download [kind]… or Download attachments…",
+      "states": [],
+      "sections": [
+        {
+          "section": "Question",
+          "texts": [
+            {"say": "Download without encryption?", "shows": "Title."},
+            {"say": "“[name]” will be downloaded as a copy that is not encrypted. Anyone who has the copy can open it.", "shows": "For one file."},
+            {"say": "[number] files will be downloaded, not encrypted, into a new folder. Anyone who has them can open them.", "shows": "For Download attachments; “1 file” for one."},
+            {"say": "Don't show this again", "shows": "A tick box."},
+            {"say": "You can turn it back on in Settings, Privacy.", "shows": "Under it."},
+            {"say": "Download", "shows": "Downloads."},
+            {"say": "Cancel", "shows": "Does not."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Export as…",
+      "howToGetThere": "Export as…, at the foot of an entry",
+      "states": ["export-as-menu", "export-document-question"],
+      "sections": [
+        {
+          "section": "Menu",
+          "texts": [
+            {"say": "Export as", "shows": "Read out by screen readers as the name of the menu."},
+            {"say": "OpenDocument (.odt)", "shows": "A format."},
+            {"say": "Word (.docx)", "shows": "A format."},
+            {"say": "Web page (.html)", "shows": "A format."},
+            {"say": "Document only", "shows": "In the small menu beside each format."},
+            {"say": "With attachments (ZIP)", "shows": "Second item, with the number of files, e.g. “· 3 files”."},
+            {"say": "[number] files", "shows": "After “With attachments (ZIP)”, following a ·; “1 file” for one."}
+          ]
+        },
+        {
+          "section": "Question: export without encryption?",
+          "texts": [
+            {"say": "Export without encryption?", "shows": "Title, before every export unless turned off."},
+            {"say": "This entry will be saved as [a format] that is not encrypted. Anyone who has the file can read it.", "shows": "For the document only, e.g. “a Word document”."},
+            {"say": "This entry will be saved as [a format], with its [number] attachments, in a ZIP that is not encrypted. Anyone who has the file can open and read all of it.", "shows": "With attachments."},
+            {"say": "an OpenDocument file", "shows": "The format in those sentences."},
+            {"say": "a Word document", "shows": "The format in those sentences."},
+            {"say": "a web page", "shows": "The format in those sentences."},
+            {"say": "Don't show this again", "shows": "A tick box."},
+            {"say": "You can turn it back on in Settings, Privacy.", "shows": "Under it."},
+            {"say": "Export", "shows": "Exports."},
+            {"say": "Cancel", "shows": "Does not."}
+          ]
+        },
+        {
+          "section": "Afterwards (notice)",
+          "texts": [
+            {"say": "Exported as [a format]", "shows": "When done."},
+            {"say": "Exported as [a format], with [number] attachments", "shows": "When done with attachments; “1 attachment” for one."},
+            {"say": "Could not export as [a format]", "shows": "When it failed."},
+            {"say": "The document could not be written. Nothing was saved.", "shows": "Under it."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Earlier versions",
+      "howToGetThere": "History, at the foot of an entry",
+      "states": ["history"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Earlier versions", "shows": "Title; also read out by screen readers."},
+            {"say": "Reading mode is on. You can look at versions but not restore or remove them. Switch to editing in the entry to change them.", "shows": "An orange bar under the title while reading mode is on. Restore and Forget are greyed with it."},
+            {"say": "Kept before each time you wrote in this entry: the last 20, or every one from the last 30 days.", "shows": "Under the title."},
+            {"say": "No earlier versions of this entry are kept.", "shows": "When there are none."}
+          ]
+        },
+        {
+          "section": "The list",
+          "texts": [
+            {"say": "Versions", "shows": "Read out by screen readers as the name of the list."},
+            {"say": "[reason] · [size]", "shows": "Each version: why it was kept, and its size."},
+            {"say": "Before you wrote", "shows": "A reason."},
+            {"say": "Before a restore", "shows": "A reason."},
+            {"say": "Before an import replaced it", "shows": "A reason."},
+            {"say": "Before a Markdown edit", "shows": "A reason."},
+            {"say": "Changed after it: [what]", "shows": "Under each version: what changed after it, e.g. “the words, the icon, Mood: happy → busy”."},
+            {"say": "the words", "shows": "In that line."},
+            {"say": "the icon", "shows": "In that line."},
+            {"say": "[field]: [before] → [after]", "shows": "In that line, for a field. “a field no longer in this journal” when the field is gone."},
+            {"say": "Nothing you can see changed after it", "shows": "Instead, when nothing visible changed."},
+            {"say": "Untitled", "shows": "In place of a missing title."}
+          ]
+        },
+        {
+          "section": "Comparing",
+          "texts": [
+            {"say": "This version beside the entry now", "shows": "Read out by screen readers for the comparison."},
+            {"say": "This version", "shows": "Heading of the left side."},
+            {"say": "Now", "shows": "Heading of the right side."},
+            {"say": "Reading…", "shows": "While a version loads."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Restore this version", "shows": "Puts the chosen version back."},
+            {"say": "What the entry says now is kept as a version too, so a restore can be undone.", "shows": "Beside it."},
+            {"say": "Forget this version", "shows": "Deletes the chosen version. Asks first."},
+            {"say": "Forget all earlier versions", "shows": "Deletes them all. Asks first."},
+            {"say": "Close", "shows": "Closes."}
+          ]
+        },
+        {
+          "section": "Forgetting, asked in place",
+          "texts": [
+            {"say": "Forget this version? The entry and its other versions stay as they are. This cannot be undone.", "shows": "After Forget this version."},
+            {"say": "Forget every earlier version of this entry? The entry stays as it is now. This cannot be undone.", "shows": "After Forget all earlier versions."},
+            {"say": "Forget it", "shows": "Confirms one; “Forget them” for all."},
+            {"say": "Forget them", "shows": "Confirms all."},
+            {"say": "Keep it", "shows": "Cancels one; “Keep them” for all."},
+            {"say": "Keep them", "shows": "Cancels all."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "The earlier versions could not be read.", "shows": "When the list cannot load."},
+            {"say": "That version could not be read.", "shows": "When one version cannot load."},
+            {"say": "The version could not be put back. The entry is as it was.", "shows": "When a restore fails."},
+            {"say": "That version could not be forgotten.", "shows": "When forgetting one fails."},
+            {"say": "The earlier versions could not be forgotten.", "shows": "When forgetting all fails."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Markdown view and reading view",
+      "howToGetThere": "M↓ at the top of an entry, or the book button",
+      "states": ["markdown-view", "reading-view"],
+      "sections": [
+        {
+          "section": "Text",
+          "texts": [
+            {"say": "Entry text as Markdown", "shows": "Read out by screen readers as the name of the writing area in the Markdown view. The rest of the screen is the entry as usual."},
+            {"say": "Reading mode is on", "shows": "In the reading view, the banner under the title."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Links and embedded entries",
+      "howToGetThere": "Open an entry with links or embeds, e.g. Embedded entries",
+      "states": ["entry-embeds", "menu-entry-link", "entry-imported"],
+      "sections": [
+        {
+          "section": "A link to an entry, a notebook or a file",
+          "texts": [
+            {"say": "[title], link to an entry", "shows": "Read out by screen readers for a link to an entry."},
+            {"say": "[name], link to a notebook", "shows": "Read out by screen readers for a link to a notebook."},
+            {"say": "[name], link to a file", "shows": "Read out by screen readers for a link to a file, with the file’s icon and its current name. Pressing it opens the entry it was copied from at the file, which glows once; or the file’s preview, when that entry no longer shows it."},
+            {"say": "[title], not written yet", "shows": "Read out for a link to an entry that does not exist yet."},
+            {"say": "Not written yet — Ctrl+click to write “[title]” beside this entry", "shows": "Hover text on such a link."},
+            {"say": "Linked entry", "shows": "Hover text while the link is looked up; “Linked notebook”, “Linked file”."},
+            {"say": "This entry could not be looked up just now", "shows": "Hover text when it cannot be looked up; “notebook” or “file”."},
+            {"say": "Missing entry", "shows": "Hover text on a link whose target is gone; “Missing notebook”, “Missing file”."},
+            {"say": "This entry was deleted, or the link came from a different journal", "shows": "Under it; “file” for a file."},
+            {"say": "[title] (in the trash)", "shows": "On a link whose target is in the trash."},
+            {"say": "In the trash: [where]", "shows": "Hover text on it."},
+            {"say": "[where] › [section]", "shows": "Hover text on a link to a section of an entry."},
+            {"say": "[where] — that section is no longer there; opens at the top", "shows": "Hover text when the section is gone."},
+            {"say": "Untitled section", "shows": "In place of a section with no heading words."},
+            {"say": "Untitled", "shows": "In place of a missing title."}
+          ]
+        },
+        {
+          "section": "A link waiting for an import",
+          "texts": [
+            {"say": "[app] entry not imported yet", "shows": "Hover text on a link to something from Day One or another app that has not been imported; “[app] journal not imported yet” for a journal."},
+            {"say": "[address] — right-click to import it or copy the address", "shows": "Under it."},
+            {"say": "Link not imported yet", "shows": "Read out by screen readers as the name of its menu."},
+            {"say": "Import from [app]…", "shows": "In its menu. Opens Settings › Import."},
+            {"say": "Copy [app] address", "shows": "In its menu."},
+            {"say": "Keep as [app] address", "shows": "In its menu. Turns the link back into plain address text."}
+          ]
+        },
+        {
+          "section": "Note about links waiting for an import",
+          "texts": [
+            {"say": "Links not imported yet", "shows": "Read out by screen readers as the name of the note."},
+            {"say": "[number] links here point to [app] entries not imported yet.", "shows": "In bold, under the title of an imported entry whose links lead to things not imported. “1 link here points to” for one."},
+            {"say": "Import them to connect these links. Until then, the addresses are kept here to copy.", "shows": "After it. “this link”, “the address is” for one."},
+            {"say": "An entry", "shows": "Beside each address: what it points to. “A journal” for a journal."},
+            {"say": "Copy", "shows": "Beside each address. Reads “Copied” after."},
+            {"say": "Copied", "shows": "After copying."},
+            {"say": "Import from [app]…", "shows": "Under the list. Opens Settings › Import."},
+            {"say": "Day One", "shows": "The app named in these notes for links from Day One."}
+          ]
+        },
+        {
+          "section": "An embedded entry",
+          "texts": [
+            {"say": "Embedded entry: [title]", "shows": "Read out by screen readers as the name of the box."},
+            {"say": "Embedded entry", "shows": "In place of the title when there is none."},
+            {"say": "From [title]", "shows": "At the top of the box."},
+            {"say": "Open to edit", "shows": "Opens the embedded entry."},
+            {"say": "Text of [title]", "shows": "Read out by screen readers as the name of its writing."},
+            {"say": "This entry is in the trash, so its writing is not shown.", "shows": "When it is in the trash."},
+            {"say": "The entry shown here was deleted, or the embed came from a different journal.", "shows": "When it is gone."},
+            {"say": "Its writing could not be read just now.", "shows": "When it cannot be read."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Formulas",
+      "howToGetThere": "Open an entry with maths, e.g. Maths",
+      "states": ["entry-maths"],
+      "sections": [
+        {
+          "section": "A formula",
+          "texts": [
+            {"say": "Formula: [formula], press to change", "shows": "Read out by screen readers for each formula."},
+            {"say": "Empty formula, press to change", "shows": "For an empty one."},
+            {"say": "Press to change the formula", "shows": "Hover text on a formula."},
+            {"say": "This formula could not be read.", "shows": "On a formula with a mistake in it."}
+          ]
+        },
+        {
+          "section": "Changing a formula",
+          "texts": [
+            {"say": "Formula", "shows": "Label of the box."},
+            {"say": "Formula, as TeX", "shows": "Read out by screen readers for the box."},
+            {"say": "Ctrl+Enter to keep, Escape to leave it as it was.", "shows": "Under the box, for a formula on its own line."},
+            {"say": "Enter to keep, Escape to leave it as it was.", "shows": "Under the box, for a formula in a sentence."},
+            {"say": "A formula block cannot hold $$.", "shows": "When $$ is typed in a block."},
+            {"say": "A formula in a sentence cannot hold $, a line break, or a space at either end.", "shows": "When one of those is typed."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "The bar over selected words",
+      "howToGetThere": "Select words in an entry",
+      "states": ["selection-bar"],
+      "sections": [
+        {
+          "section": "Formatting buttons",
+          "texts": [
+            {"say": "Selected text", "shows": "Read out by screen readers as the name of the bar."},
+            {"say": "Bold (Ctrl+B)", "shows": "Hover text. Each button shows its key, if it has one."},
+            {"say": "Italic (Ctrl+I)", "shows": "Hover text."},
+            {"say": "Underline (Ctrl+U)", "shows": "Hover text."},
+            {"say": "Highlight", "shows": "Hover text. Pressed, highlights in yellow; hovered, shows five colour swatches under it."},
+            {"say": "Highlight colours", "shows": "Read out by screen readers for the swatches under H: Yellow, Green, Blue, Pink, Orange, each its name as hover text. The colour in use is ringed; pressing it again takes the highlight off."},
+            {"say": "Link (Ctrl+K)", "shows": "Hover text on the link button; read out as “Link”."},
+            {"say": "Select words within one paragraph to make them a link", "shows": "Hover text on the link button when the selection crosses paragraphs."},
+            {"say": "H1", "shows": "Heading button; read out as “Heading 1”."},
+            {"say": "H2", "shows": "Heading button; read out as “Heading 2”."},
+            {"say": "H3", "shows": "Heading button; read out as “Heading 3”."},
+            {"say": "Heading 1 (Ctrl+Alt+1)", "shows": "Hover text on H1."},
+            {"say": "Heading 2 (Ctrl+Alt+2)", "shows": "Hover text on H2."},
+            {"say": "Heading 3 (Ctrl+Alt+3)", "shows": "Hover text on H3."}
+          ]
+        },
+        {
+          "section": "When the selection is a web link",
+          "texts": [
+            {"say": "Link", "shows": "Read out by screen readers as the name of the bar."},
+            {"say": "Open", "shows": "Opens the link."},
+            {"say": "Edit", "shows": "Edits it."},
+            {"say": "Copy address", "shows": "Copies the address."},
+            {"say": "Remove link", "shows": "Keeps the words, removes the link."}
+          ]
+        },
+        {
+          "section": "Making or editing a link",
+          "texts": [
+            {"say": "Add link", "shows": "Title of the window, with a link mark before it and a close × after; “Edit link” for a link already there."},
+            {"say": "Link to", "shows": "Read out by screen readers for the two kinds; “Goes to” when editing."},
+            {"say": "Journal link", "shows": "First kind, a card with a notebook mark and a radio at its end."},
+            {"say": "An entry, a section, a notebook or a file", "shows": "Under it. A link to a file opens on that file: its icon, its name and its kind, Attachment when the kind is not known."},
+            {"say": "Web link", "shows": "Second kind, with an outward arrow."},
+            {"say": "A website address (URL)", "shows": "Under it."},
+            {"say": "Title", "shows": "Name of the first field, with a pencil; its box is read out as “Words the link shows” and its grey hint is what the link would show."},
+            {"say": "URL", "shows": "Name of the address field for a web link; the box is read out as “Web address”."},
+            {"say": "https://", "shows": "Grey hint in the address box."},
+            {"say": "Open this address", "shows": "Button beside it, through the ask-before-opening setting."},
+            {"say": "Copy this address", "shows": "The button after it."},
+            {"say": "Links to", "shows": "Name of the target field for a journal link."},
+            {"say": "Entry or notebook to link to", "shows": "Read out by screen readers for the search box."},
+            {"say": "Type a title", "shows": "Grey hint in that box."},
+            {"say": "Entries and notebooks", "shows": "Read out by screen readers for the results."},
+            {"say": "Type a title to look for.", "shows": "Before anything is typed."},
+            {"say": "Nothing called “[words]”.", "shows": "When nothing matches."},
+            {"say": "Change where it goes: [title]", "shows": "Read out for the chosen target, drawn like a dropdown with its notebook and a chevron."},
+            {"say": "Section", "shows": "A dropdown under it, only for an entry with headings; read out as “Section to link to”."},
+            {"say": "Default: start of the entry", "shows": "Its first choice, then each heading, indented by level."},
+            {"say": "Untitled section", "shows": "In place of a section without words."},
+            {"say": "Untitled", "shows": "In place of a missing title."},
+            {"say": "Choose an entry or a notebook in this journal.", "shows": "On Save with nothing chosen."},
+            {"say": "Cancel", "shows": "Bottom right, then Save."},
+            {"say": "Save", "shows": "Makes or changes the link; nothing changes before it."},
+            {"say": "A link’s words cannot hold [ ] or a line break.", "shows": "When the words contain those."},
+            {"say": "A web address looks like example.org or https://example.org.", "shows": "When the address is not one."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Adding a table, and a table’s options",
+      "howToGetThere": "Table on the toolbar: outside a table it adds one, inside one it opens its options",
+      "states": ["table-add", "table-options"],
+      "sections": [
+        {
+          "section": "Add a table",
+          "texts": [
+            {"say": "Add a table", "shows": "The panel Table opens outside a table: an eight-by-eight grid whose first row is drawn as the header, the size pointed at, and two number fields."},
+            {"say": "4 × 3", "shows": "Under the grid: the columns and rows pointed at, or typed."},
+            {"say": "Columns · Rows · Add table", "shows": "The panel’s two number fields and its button. Columns from 1 to 12, rows from 1 to 50; a size outside them is held to them."},
+            {"say": "The first row is the header.", "shows": "The panel’s last line, quiet."}
+          ]
+        },
+        {
+          "section": "Table options",
+          "texts": [
+            {"say": "Table", "shows": "The menu Table options opens, with the cursor in a table."},
+            {"say": "Add row above · Add row below · Add column left · Add column right", "shows": "That menu’s first group."},
+            {"say": "Align column left · Align column centre · Align column right", "shows": "Its second group; the column’s alignment ticked, and pressed again to clear it."},
+            {"say": "Delete row · Delete column · Delete table", "shows": "Its last group. Delete row is not offered in a table of one row, nor Delete column in one of one column."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Notes on selected words",
+      "howToGetThere": "Select words in an entry, then Add note on the bar over them",
+      "states": ["note-add", "entry-notes"],
+      "sections": [
+        {
+          "section": "Writing a note",
+          "texts": [
+            {"say": "Add note", "shows": "The bar's button over selected words, a speech bubble, and the box's title and its button. Changing a note, the title is Note and its number, and the button Save."},
+            {"say": "Select words in the text to add a note", "shows": "The button's hint where no words are selected, or the selection is in code."},
+            {"say": "Bold · Italic · Bulleted list · Numbered list · Link", "shows": "The box's own formatting, read out by screen readers; drawn as B, I, a bullet, 1. and a link mark."},
+            {"say": "Select words in the note to make them a link", "shows": "Link’s hint where no words in the note are selected. Link opens the same Add link box as in the writing, over the note: a web link, or one to an entry, a section or a notebook."},
+            {"say": "A note holds words and links only. Add pictures and files to the entry itself.", "shows": "Under the note after a picture or file was pasted or dropped into it, which was refused."},
+            {"say": "Tags · Tags on this note", "shows": "Under the note: its tags, chosen from the journal’s as on the entry. Each is put on the entry too; the second is read out by screen readers."},
+            {"say": "Cancel", "shows": "Closes the box, adding nothing."}
+          ]
+        },
+        {
+          "section": "The notes at the foot of the entry",
+          "texts": [
+            {"say": "[1]", "shows": "After the selected words, raised: the note's number, which goes to the note. Its hover is the note's words; read out as Note and its number."},
+            {"say": "Notes", "shows": "The heading over the list, with each note's number and words."},
+            {"say": "↑", "shows": "Before each note: back to its number in the text. Read out as Back to note 1 in the text."},
+            {"say": "Edit · Delete", "shows": "After each note, on hover or focus. Not while reading."},
+            {"say": "Tags on note 1", "shows": "Read out by screen readers for a note’s tags, drawn as small chips under its words."},
+            {"say": "From a note · From 2 notes", "shows": "Hover text on an entry’s tag that a note gave it, drawn with a dashed edge. Read out as from a note."},
+            {"say": "On text since removed", "shows": "Over a note whose number was deleted from the text; it is kept, after the others, until deleted."},
+            {"say": "Delete note 1? · The note and its number in the text are removed. · The note is removed.", "shows": "The question before a note is deleted; the second sentence for a note still in the text, the third for one whose number was removed."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "The writing area’s own menu",
+      "howToGetThere": "Right-click in the writing",
+      "states": ["menu-editor"],
+      "sections": [
+        {
+          "section": "Menu items",
+          "texts": [
+            {"say": "Writing", "shows": "Read out by screen readers as the name of the menu."},
+            {"say": "No spelling suggestions", "shows": "First, on a misspelt word with no suggestions. Otherwise the suggestions are listed."},
+            {"say": "Add “[word]” to dictionary", "shows": "On a misspelt word."},
+            {"say": "Cut Ctrl+X", "shows": "Always."},
+            {"say": "Copy Ctrl+C", "shows": "Always."},
+            {"say": "Paste Ctrl+V", "shows": "Always."},
+            {"say": "Highlight", "shows": "On selected words, after Underline. Opens a row of five colour swatches (Yellow, Green, Blue, Pink, Orange); the one in use is ringed, and choosing it again takes the highlight off."},
+            {"say": "More styles", "shows": "On selected words, after Highlight. Opens a submenu with Strikethrough, Superscript (Ctrl+.), Subscript (Ctrl+,), Code, and Formula, which draws the selected words as maths."},
+            {"say": "Open link", "shows": "On a link."},
+            {"say": "Edit link… Ctrl+K", "shows": "On a link."},
+            {"say": "Copy link", "shows": "On a link to an entry."},
+            {"say": "Copy address", "shows": "On a web link."},
+            {"say": "Remove link", "shows": "On a link."},
+            {"say": "Link… Ctrl+K", "shows": "On selected words that are not a link."},
+            {"say": "Attach", "shows": "Last, after a line. Opens a submenu: Image…, Audio…, File…, and Web page… where pages can be kept; each opens what the toolbar’s Attach does, and the file goes where the cursor is."},
+            {"say": "Read again", "shows": "On a link to an entry, to look it up again."},
+            {"say": "Copy link to this section", "shows": "On a heading."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Suggestions while typing",
+      "howToGetThere": "Type [[ in the writing, or type in the tag box",
+      "states": ["link-suggest", "tag-suggest"],
+      "sections": [
+        {
+          "section": "After [[ (links)",
+          "texts": [
+            {"say": "Entries and notebooks to link to", "shows": "Read out by screen readers as the name of the list. “Entries to embed” after ![[; “Sections to link to” after #."},
+            {"say": "Type a title to look for.", "shows": "Before anything is typed."},
+            {"say": "No entry called “[words]”.", "shows": "When embedding and nothing matches."},
+            {"say": "Nothing called “[words]” yet. Type ]] to link to it anyway; Ctrl+click the link to write it.", "shows": "When linking and nothing matches."},
+            {"say": "[title], section", "shows": "Each section, read out by screen readers."},
+            {"say": "No entry called “[title]” to link into.", "shows": "After # when the entry does not exist."},
+            {"say": "That entry has no headings. A heading is a section a link can go to.", "shows": "After # when it has no sections."},
+            {"say": "No section with “[words]” in it.", "shows": "After # when no section matches."},
+            {"say": "Untitled", "shows": "In place of a missing title."}
+          ]
+        },
+        {
+          "section": "In the tag box",
+          "texts": [
+            {"say": "Tags you have used before", "shows": "Read out by screen readers as the name of the list of suggestions."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Find in this entry",
+      "howToGetThere": "Ctrl+F with an entry open",
+      "states": ["find-in-entry"],
+      "sections": [
+        {
+          "section": "Find bar",
+          "texts": [
+            {"say": "Find in this entry", "shows": "Label, grey hint and screen-reader name of the box."},
+            {"say": "[number] of [number]", "shows": "Beside the box: which match is shown."},
+            {"say": "No matches", "shows": "When nothing matches."},
+            {"say": "Previous match", "shows": "Read out by screen readers for ↑; hover text “Previous (Shift+Enter)”."},
+            {"say": "Previous (Shift+Enter)", "shows": "Hover text."},
+            {"say": "Next match", "shows": "Read out by screen readers for ↓; hover text “Next (Enter)”."},
+            {"say": "Next (Enter)", "shows": "Hover text."},
+            {"say": "Close find", "shows": "Read out by screen readers for ×; hover text “Close (Esc)”."},
+            {"say": "Close (Esc)", "shows": "Hover text."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Choosing an icon",
+      "howToGetThere": "The icon button before an entry’s title, or Add icon… in a sidebar menu",
+      "states": ["icon-picker"],
+      "sections": [
+        {
+          "section": "Picker",
+          "texts": [
+            {"say": "Icon for “[name]”", "shows": "Read out by screen readers as the name of the picker."},
+            {"say": "Icon libraries", "shows": "Read out by screen readers for the tabs."},
+            {"say": "Emoji", "shows": "First tab."},
+            {"say": "Lucide", "shows": "Second tab: a set of line icons."},
+            {"say": "Phosphor", "shows": "Third tab: another set of icons."},
+            {"say": "Search", "shows": "Grey hint in the search box; read out as “Search [library]”."},
+            {"say": "Search [library]", "shows": "Read out by screen readers."},
+            {"say": "Remove icon", "shows": "When the thing already has an icon."},
+            {"say": "Skin tone", "shows": "Read out by screen readers for the skin-tone choices on the Emoji tab."},
+            {"say": "[tone] skin tone", "shows": "Each tone: Default, Light, Medium-light, Medium, Medium-dark, Dark."},
+            {"say": "Default", "shows": "A tone."},
+            {"say": "Light", "shows": "A tone."},
+            {"say": "Medium-light", "shows": "A tone."},
+            {"say": "Medium", "shows": "A tone."},
+            {"say": "Medium-dark", "shows": "A tone."},
+            {"say": "Dark", "shows": "A tone."},
+            {"say": "Recently used", "shows": "Heading of the icons used lately."},
+            {"say": "Loading…", "shows": "While icons load."},
+            {"say": "No emoji called “[words]”.", "shows": "When no emoji matches."},
+            {"say": "No icon called “[words]”.", "shows": "When no icon matches."},
+            {"say": "[number] more — type to find one.", "shows": "At the end of a long list."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Add a web page",
+      "howToGetThere": "Attach › Web page in the toolbar",
+      "states": ["add-web-page"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Add a web page", "shows": "Title."},
+            {"say": "Saves this page as a PDF on this entry, as it looks today, using the site's print layout where it has one.", "shows": "Under the title."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "Address",
+              "texts": [
+                {"say": "Address", "shows": "Label of the box."},
+                {"say": "https://", "shows": "Grey hint in it."}
+              ]
+            },
+            {
+              "choice": "Pages",
+              "texts": [
+                {"say": "Choose which pages to keep", "shows": "A tick box."},
+                {"say": "Leave out a page of header, or the ads and footer at the end.", "shows": "Under it."}
+              ]
+            }
+          ],
+          "texts": []
+        },
+        {
+          "section": "Privacy",
+          "texts": [
+            {"say": "[site], and the sites it keeps its pictures and fonts on, will see your internet address and the time. Nothing is sent from your browser or this journal, and nothing on the page is run.", "shows": "Under the address. “The site” until an address is typed."},
+            {"say": "Pages built by JavaScript, and pages behind a login or a cookie notice, cannot be kept this way.", "shows": "Under that."}
+          ]
+        },
+        {
+          "section": "While working",
+          "texts": [
+            {"say": "Fetching the page and making the PDF…", "shows": "After Add page."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "Only web addresses that start with https:// can be added — not this computer or your own network.", "shows": "For an address that is not https or is local."},
+            {"say": "The site did not answer, or answered with an error. Check the address and try again.", "shows": "When the site errors."},
+            {"say": "The site took too long to answer. Try again later.", "shows": "On a time-out."},
+            {"say": "The page is too large to keep.", "shows": "When too large."},
+            {"say": "That address is a file, not a web page. Download it, then use Attach › File.", "shows": "When the address is a file."},
+            {"say": "The site did not answer with a page.", "shows": "When something else came back."},
+            {"say": "This page needs JavaScript, which Wrenmi Journal never runs, so it could not be kept. Save it as a PDF from your browser and use Attach › File.", "shows": "For a JavaScript-built page."},
+            {"say": "This page needs you to sign in or subscribe, and Wrenmi Journal never sends your cookies. Save it as a PDF from your browser, signed in, and use Attach › File.", "shows": "For a page behind a login."},
+            {"say": "A cookie notice came back instead of the page. Save it as a PDF from your browser and use Attach › File.", "shows": "For a cookie wall."},
+            {"say": "The page could not be made into a PDF.", "shows": "When making the PDF fails."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Add page", "shows": "Fetches and keeps it."},
+            {"say": "Cancel", "shows": "Closes."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Open this link?",
+      "howToGetThere": "Press a web link in an entry",
+      "states": ["link-question"],
+      "sections": [
+        {
+          "section": "Question",
+          "texts": [
+            {"say": "Open this link?", "shows": "Title."},
+            {"say": "This link leaves Wrenmi Journal and opens in your browser.", "shows": "Under it, with the address."},
+            {"say": "Don't ask again", "shows": "A tick box."},
+            {"say": "You can turn this back on in Settings, Privacy.", "shows": "Under it."},
+            {"say": "Open link", "shows": "Opens it."},
+            {"say": "Cancel", "shows": "Does not."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Move",
+      "howToGetThere": "Move to another notebook on an entry, Move to… on a row's menu, or a selection's menu",
+      "states": ["move-dialog"],
+      "sections": [
+        {
+          "section": "What is moving",
+          "texts": [
+            {"say": "Move “Name”", "shows": "Title, for one thing; Move 3 notebooks, Move 2 journal entries or Move 4 things for several, with a chip for each."},
+            {"say": "and 2 more", "shows": "After four chips."}
+          ]
+        },
+        {
+          "section": "Where to",
+          "texts": [
+            {"say": "Search notebooks…", "shows": "The search, above the notebooks."},
+            {"say": "Top level", "shows": "First, when only notebooks are moving."},
+            {"say": "Being moved", "shows": "Beside a notebook that is moving, which cannot be chosen."},
+            {"say": "Inside a notebook being moved", "shows": "Beside a notebook inside one that is moving."},
+            {"say": "Already here", "shows": "Beside the notebook everything is already in."},
+            {"say": "Too many levels deep", "shows": "Beside a notebook the move would take past ten levels."},
+            {"say": "No notebook is called that.", "shows": "When the search finds nothing."},
+            {"say": "New notebook…", "shows": "Makes a notebook at the top and moves there."}
+          ]
+        },
+        {
+          "section": "After the move",
+          "texts": [
+            {"say": "After the move: Name", "shows": "The chosen place's trail."},
+            {"say": "New", "shows": "Beside each thing that is coming."},
+            {"say": "and 3 more already there", "shows": "After six rows."},
+            {"say": "Nothing else is here yet.", "shows": "When the place is empty."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Cancel", "shows": "Closes, moving nothing."},
+            {"say": "Move to Name", "shows": "Moves; just Move, disabled, until a place is chosen."},
+            {"say": "Moved “Name” to Name", "shows": "The toast after, with Undo, which puts everything back."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Link copied, clipboard to be cleared",
+      "howToGetThere": "Copy link on an entry",
+      "states": ["clipboard-notice"],
+      "sections": [
+        {
+          "section": "Notice",
+          "texts": [
+            {"say": "Link to the entry copied. Paste it into any entry in this journal.", "shows": "At the foot of the entry after Copy link. The clipboard is emptied again after a while."},
+            {"say": "Dismiss", "shows": "Read out by screen readers for the ×."}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+:root {
+  color-scheme: light dark;
+  --back: #e9e7e2;
+  --ink: #3b3a36;
+  --accent: #2f6fdb;
+  --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --back: #1b1c1f;
+    --ink: #c9c7c0;
+  }
+}
+html,
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--ink);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+#pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding: 24px 16px 40px;
+}
+.page {
+  position: relative;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.28);
+}
+.page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  user-select: none;
+}
+.page {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+}
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  z-index: 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+  -webkit-user-drag: none;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent {
+  display: contents;
+}
+.textLayer ::selection {
+  background: rgb(0 90 255 / 0.3);
+  color: transparent;
+}
+.textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  user-select: none;
+}
+.pdf-link {
+  z-index: 2;
+}
+#said {
+  margin: 48px auto;
+  max-width: 32em;
+  text-align: center;
+}
+
+.pdf-link {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+}
+.pdf-link:hover,
+.pdf-link:focus-visible {
+  background: rgb(255 214 0 / 0.25);
+  outline: 1px solid rgb(180 140 0 / 0.6);
+}
+
+body.choosing #pages {
+  display: grid;
+  width: auto;
+  grid-template-columns: repeat(auto-fill, minmax(var(--thumb, 200px), 1fr));
+  justify-items: center;
+  align-items: start;
+  gap: 28px 20px;
+  padding: 24px;
+}
+body.choosing .page {
+  cursor: pointer;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  transition: opacity 120ms ease;
+}
+body.choosing .page:hover {
+  outline-width: 3px;
+}
+body.choosing .page:focus-visible {
+  outline: 3px solid var(--ink);
+}
+body.choosing .pdf-link {
+  pointer-events: none;
+}
+.tick {
+  display: none;
+}
+body.choosing .tick {
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  right: -12px;
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+body.choosing .tick::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--on-accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+body.choosing .page.dropped {
+  outline: 2px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+  box-shadow: none;
+}
+body.choosing .page.dropped canvas {
+  opacity: 0.25;
+}
+body.choosing .page.dropped .tick {
+  background: var(--back);
+  border: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  box-shadow: none;
+}
+body.choosing .page.dropped .tick::after {
+  display: none;
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "text": "anchor",
+    "why": "An icon’s name from the icon library, shown on hover in the icon picker; not Wrenmi Journal’s wording."
+  },
+  {
+    "text": "busy",
+    "why": "A mood value in the sample journal."
+  },
+  {
+    "text": "Tiles",
+    "why": "A picture’s name in the sample journal."
+  },
+  {
+    "text": "Recordings",
+    "why": "An entry title in the sample journal."
+  },
+  {
+    "text": "image/png",
+    "why": "A technical file type, shown in brackets in About this attachment; not wording."
+  },
+  {
+    "text": "title of the journal goes here (with image)",
+    "why": "An entry title in the sample Day One import."
+  },
+  {
+    "text": "body of the journal here blah blah some more more more and more text goes here maybe images as well who knows etc",
+    "why": "Entry text in the sample Day One import."
+  },
+  {
+    "text": "body of another title here. url of a journal entry that is not imported! url of a journal that is not imported!",
+    "why": "Entry text in the sample Day One import."
+  },
+  {
+    "text": "Food entry that has some links internal link to another journal entry therapy journal full: therapy journal entry:",
+    "why": "Entry text in the sample Day One import."
+  }
+]

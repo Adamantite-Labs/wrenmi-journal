@@ -1,0 +1,88 @@
+input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'])),
+select,
+textarea {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    border-color var(--ease-fast) var(--easing),
+    box-shadow var(--ease-fast) var(--easing);
+}
+
+textarea {
+  padding: 12px 16px;
+}
+
+select {
+  --chevron-ink: var(--text-quiet);
+  --chevron-at: 16px;
+  appearance: none;
+  padding-right: 48px;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1.5px), var(--chevron-ink) calc(50% - 0.75px), var(--chevron-ink) calc(50% + 0.75px), transparent calc(50% + 1.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 1.5px), var(--chevron-ink) calc(50% - 0.75px), var(--chevron-ink) calc(50% + 0.75px), transparent calc(50% + 1.5px));
+  background-position:
+    right calc(var(--chevron-at) + 6px) center,
+    right var(--chevron-at) center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+select:where(:hover:not(:disabled)) {
+  --chevron-ink: var(--text);
+}
+
+select:where(:disabled) {
+  --chevron-ink: var(--text-faint);
+}
+
+.import-review .import-changed select {
+  --chevron-at: 10px;
+  padding-right: 32px;
+}
+
+input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'])):where(:not(:placeholder-shown)),
+textarea:where(:not(:placeholder-shown)) {
+  border-color: var(--text-faint);
+}
+
+input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'])):where(:hover:not(:disabled)),
+select:where(:hover:not(:disabled)),
+textarea:where(:hover:not(:disabled)) {
+  border-color: var(--accent);
+}
+
+input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'])):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+  border-radius: var(--radius);
+}
+
+label:has(> :is(input, textarea, select):focus) > :is(span, .field-label):first-child,
+label:has(> .password-field > input:focus) > :is(span, .field-label):first-child {
+  color: var(--accent-text);
+}
+
+input[aria-invalid='true'],
+input[aria-invalid='true']:hover:not(:disabled),
+input[aria-invalid='true']:focus,
+textarea[aria-invalid='true'],
+textarea[aria-invalid='true']:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-quiet);
+}
+
+input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'])):where(:disabled),
+select:where(:disabled),
+textarea:where(:disabled) {
+  border-color: transparent;
+  background-color: var(--sunken);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}

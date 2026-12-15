@@ -1,0 +1,259 @@
+:root {
+  --mark-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 4.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16l-5.5-4-5.5 4Z'/%3E%3C/svg%3E");
+  --mark-book: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.5A1.5 1.5 0 0 1 4.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4.5A1.5 1.5 0 0 1 3 15.5Z'/%3E%3Cpath d='M21 5.5A1.5 1.5 0 0 0 19.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 0 1.5-1.5Z'/%3E%3C/svg%3E");
+  --mark-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.1V4.5a1 1 0 0 1 1-1h7.6a1 1 0 0 1 .7.3l7.7 7.7a1 1 0 0 1 0 1.4l-7.6 7.6a1 1 0 0 1-1.4 0l-7.7-7.7a1 1 0 0 1-.3-.7Z'/%3E%3Ccircle cx='8' cy='8' r='1.3'/%3E%3C/svg%3E");
+  --mark-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5Z'/%3E%3Cpath d='M13.5 3.5v5h5'/%3E%3C/svg%3E");
+}
+
+.sidebar > :is(.pinned-shelf, .shelf, .sidebar-foot) {
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-4);
+}
+
+.sidebar > .shelf[data-shelf='trash'] {
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-foot .usage {
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar :is(.pinned-shelf, [data-shelf='notebooks']) > .shelf-head .shelf-name::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: calc(var(--s-3) - var(--s-5));
+  background: currentColor;
+  mask: var(--mark-pin) center / contain no-repeat;
+}
+
+.sidebar [data-shelf='notebooks'] > .shelf-head .shelf-name::before {
+  mask-image: var(--mark-book);
+}
+
+.sidebar .tree-book .tree-label {
+  font-weight: var(--weight-medium);
+}
+
+.sidebar .tree-count {
+  margin-right: var(--s-2);
+  padding: 0 var(--s-3);
+  border-radius: var(--radius-full);
+  background: var(--pane-door);
+  color: var(--text-quiet);
+  font-size: var(--text-xs);
+  line-height: 22px;
+}
+
+.sidebar .tree-entry.compact > button:first-child::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  background: var(--text-faint);
+  mask: var(--mark-file) center / contain no-repeat;
+}
+
+.sidebar .tree-entry.compact .entry-text {
+  padding-left: 0;
+}
+
+.sidebar-foot .row .way-out:not(.emphasis) {
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--text);
+
+  &:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background: var(--pane-door);
+    color: var(--text);
+    filter: none;
+  }
+}
+
+.sidebar .tree :is(.tree-entry, .tree-book) button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus);
+  border-radius: var(--radius);
+}
+
+.sidebar .tree-entry.compact:hover {
+  border-top-color: transparent;
+  border-radius: var(--radius);
+}
+
+.sidebar .tree-entry.compact:hover + .tree-entry.compact {
+  border-top-color: transparent;
+}
+
+.sidebar-foot .row {
+  flex-wrap: nowrap;
+  gap: var(--s-2);
+}
+
+.sidebar-foot .row .way-out {
+  --btn-pad: 8px;
+  --btn-pad-icon: 8px;
+  --btn-icon: 18px;
+  --btn-gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.sidebar > :is(.due-shelf, .pinned-shelf, [data-shelf='notebooks']) {
+  margin-top: calc(var(--s-3) - var(--s-7));
+  padding-top: var(--s-3);
+}
+
+.sidebar > :is(.due-shelf, .pinned-shelf) .pinned {
+  margin-bottom: 0;
+}
+
+.sidebar .make-row .new-entry {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.sidebar .make-row .new-entry:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--surface);
+  filter: brightness(1.08);
+}
+
+.sidebar .make-row .new-notebook {
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--text);
+}
+
+.sidebar .make-row .new-notebook:hover:not(:disabled) {
+  background: var(--pane-door);
+  color: var(--text);
+  filter: none;
+}
+
+.sidebar > .search-opener + :is(.due-shelf, .pinned-shelf, .shelf) {
+  margin-top: 0;
+}
+
+.settings-rail .settings-foot .row button.way-out:not(.emphasis) {
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--text);
+}
+
+.settings-rail .settings-foot .row button.way-out.emphasis {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.settings-rail .settings-foot .row button.way-out:not(.emphasis):hover:not(:disabled) {
+  background: var(--pane-door);
+  color: var(--text);
+}
+
+.settings-rail .settings-foot .row button.way-out.emphasis:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--surface);
+  filter: brightness(1.08);
+}
+
+.sidebar .tree li {
+  --shallow: clamp(0, 3 - var(--depth, 0), 1);
+}
+
+.sidebar .tree :is(.tree-book, .tree-entry > button:first-child) {
+  padding-left: calc(var(--s-2) * var(--shallow));
+}
+
+.sidebar .tree-book {
+  background: var(--pane-door);
+}
+
+.sidebar .tree-book:hover {
+  background: color-mix(in srgb, var(--text) 6%, var(--pane-door));
+}
+
+.sidebar .tree > li + li {
+  margin-top: var(--s-2);
+}
+
+.sidebar .tree-children {
+  --rail-gap: calc(5px + 7px * var(--shallow));
+  margin-left: calc(var(--s-2) * var(--shallow) + 10px);
+  padding-top: var(--s-1);
+  padding-left: var(--rail-gap);
+}
+
+.sidebar .tree-children > li {
+  --elbow: 20px;
+  position: relative;
+}
+
+.sidebar .tree-children > li.tree-entry {
+  --elbow: 50%;
+}
+
+.sidebar .tree-children > li::before,
+.sidebar .tree-children > li::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--rail-gap));
+  pointer-events: none;
+}
+
+.sidebar .tree-children > li:not(:last-child)::before {
+  top: 0;
+  bottom: calc(-1 * var(--s-1));
+  border-left: 1px solid var(--line-strong);
+}
+
+.sidebar .tree-children > li::after {
+  top: calc(-1 * var(--s-1));
+  height: calc(var(--elbow) + var(--s-1));
+  width: calc(var(--rail-gap) - 2px);
+  border-left: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  border-bottom-left-radius: 6px;
+}
+
+.sidebar .tree-book {
+  position: relative;
+}
+
+.sidebar .tree-book .tree-name {
+  gap: var(--s-3);
+  padding-right: var(--s-2);
+}
+
+.sidebar .tree-book .tree-count {
+  margin-right: 0;
+  background: color-mix(in srgb, var(--text) 9%, var(--pane-door));
+}
+
+.sidebar .tree-book .tree-more {
+  position: absolute;
+  top: 50%;
+  right: var(--s-3);
+  translate: 0 -50%;
+}
+
+.sidebar .tree-book:is(:hover, :focus-within) .tree-count,
+.sidebar .tree-book:has(.tree-more[aria-expanded='true']) .tree-count {
+  visibility: hidden;
+}
+
+.sidebar .tree .tree-book button.tree-name:focus-visible {
+  box-shadow: none;
+}
+
+.sidebar .tree-book:has(> .tree-name:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}

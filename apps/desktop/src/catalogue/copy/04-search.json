@@ -1,0 +1,123 @@
+{
+  "area": "Search",
+  "screens": [
+    {
+      "screen": "Search everything",
+      "howToGetThere": "Search in the sidebar, or Ctrl+F (press it again inside an entry)",
+      "states": ["search-empty", "search-results", "search-nothing"],
+      "sections": [
+        {
+          "section": "Search box",
+          "texts": [
+            {"say": "Search", "shows": "Read out by screen readers as the name of the window and of the box."},
+            {"say": "Search titles and text", "shows": "Grey hint in the box until something is typed."},
+            {"say": "Clear", "shows": "Beside the box once something is typed. Empties it."},
+            {"say": "Clear the search", "shows": "Read out by screen readers for Clear."},
+            {"say": "Esc to close", "shows": "At the right of the box: the key that closes search (written as the key, then “to close”)."},
+            {"say": "Close search", "shows": "Read out by screen readers for the × in the corner."}
+          ]
+        },
+        {
+          "section": "Filters",
+          "choices": [
+            {
+              "choice": "Notebook",
+              "texts": [
+                {"say": "Filters", "shows": "Read out by screen readers as the name of the row of filter buttons under the box."},
+                {"say": "Notebook", "shows": "The first filter button, until a notebook is chosen; then the notebook’s name."},
+                {"say": "All notebooks", "shows": "First choice in its list."},
+                {"say": "Clear the notebook filter", "shows": "Read out by screen readers for the × on the button once a notebook is chosen."}
+              ]
+            },
+            {
+              "choice": "Tags",
+              "texts": [
+                {"say": "Tags", "shows": "Filter button, until tags are chosen; then their names, separated by commas."},
+                {"say": "No tags yet.", "shows": "In its list when the journal has no tags."},
+                {"say": "Entries with all of these.", "shows": "At the top of its list: several tags narrow the results."},
+                {"say": "Clear the tags filter", "shows": "Read out by screen readers for the × once tags are chosen."}
+              ]
+            },
+            {
+              "choice": "Date",
+              "texts": [
+                {"say": "Date", "shows": "Filter button, until a date is chosen."},
+                {"say": "Created: [when]", "shows": "On the button once a date is chosen, e.g. “Created: last 7 days”. “Edited: …” when filtering by last edit."},
+                {"say": "Edited: [when]", "shows": "The same, by last edit."},
+                {"say": "Which date", "shows": "Read out by screen readers for the two choices at the top of its list."},
+                {"say": "Created", "shows": "First of those choices."},
+                {"say": "Last edited", "shows": "Second."},
+                {"say": "Any time", "shows": "A range choice."},
+                {"say": "Today", "shows": "A range choice."},
+                {"say": "Last 7 days", "shows": "A range choice."},
+                {"say": "Last 30 days", "shows": "A range choice."},
+                {"say": "This year", "shows": "A range choice."},
+                {"say": "Choose dates…", "shows": "A range choice. Shows From and To."},
+                {"say": "From", "shows": "Label of the first date, after Choose dates…."},
+                {"say": "To", "shows": "Label of the second date."},
+                {"say": "Clear the date filter", "shows": "Read out by screen readers for the × once a date is chosen."}
+              ]
+            },
+            {
+              "choice": "Attachments",
+              "texts": [
+                {"say": "Attachments", "shows": "Filter button, until kinds are chosen; then their names, e.g. “Pictures, Audio”."},
+                {"say": "Pictures", "shows": "A choice."},
+                {"say": "Audio", "shows": "A choice."},
+                {"say": "Files", "shows": "A choice."},
+                {"say": "Entries with any of these.", "shows": "At the top of its list: several kinds widen the results."},
+                {"say": "Clear the attachments filter", "shows": "Read out by screen readers for the × once kinds are chosen."}
+              ]
+            },
+            {
+              "choice": "Fields",
+              "texts": [
+                {"say": "Fields", "shows": "Filter button, until a field is chosen. Read out by screen readers as the name of its list."},
+                {"say": "Field", "shows": "On the button when one field with no value is chosen."},
+                {"say": "[field]: [value]", "shows": "On the button once a field and value are chosen, e.g. “Mood: happy”, “Outdoors: yes”, “Rating: ★★★”."},
+                {"say": "Entries with all of these.", "shows": "At the top of its list."},
+                {"say": "[field] value", "shows": "Read out by screen readers for each field’s value box."},
+                {"say": "Any value", "shows": "First choice for a field, and grey hint in a typed value box."},
+                {"say": "Yes", "shows": "For a yes/no field."},
+                {"say": "No", "shows": "For a yes/no field."},
+                {"say": "Clear the fields filter", "shows": "Read out by screen readers for the × once a field is chosen."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Before typing",
+          "texts": [
+            {"say": "Type to search titles and text. Use “quotes” for an exact phrase, or a filter to list entries without typing.", "shows": "When the box is empty and no filter is set."}
+          ]
+        },
+        {
+          "section": "Results",
+          "texts": [
+            {"say": "Results", "shows": "Read out by screen readers as the name of the results."},
+            {"say": "Go to", "shows": "Heading of notebooks and tags whose names match what was typed; also read out by screen readers."},
+            {"say": "Notebook", "shows": "Under a matching notebook."},
+            {"say": "Tag", "shows": "Under a matching tag."},
+            {"say": "Show in sidebar", "shows": "On a matching notebook: shows it in the sidebar."},
+            {"say": "Open entry · Show entries", "shows": "On a matching tag. Open entry for a tag on one entry: opens it, shown in its place in the sidebar. Show entries for a tag on more: narrows the search to that tag, its entries listed as results. The sidebar is not filtered from here; a tag’s right-click on an entry does that."},
+            {"say": "In a note:", "shows": "Before a result’s snippet when the words found are in one of the entry’s notes rather than its writing."},
+            {"say": "Entries", "shows": "Read out by screen readers as the name of the entry results."},
+            {"say": "Entries [number] entries", "shows": "Heading of the entry results, with how many, e.g. “Entries 17 entries”; “1 entry” for one. After a filter alone (nothing typed), “, newest first” is added."},
+            {"say": "[number] entries, newest first", "shows": "The count when only filters are set."},
+            {"say": "Untitled", "shows": "In place of a missing title."},
+            {"say": "[month] [day], [year]", "shows": "On each result, with a • between it and where it is."},
+            {"say": "Show more — [number] entries left", "shows": "At the end, when there are more results."}
+          ]
+        },
+        {
+          "section": "Nothing found",
+          "texts": [
+            {"say": "No entries match.", "shows": "When nothing matches."},
+            {"say": "No entries match. Remove a filter to see more.", "shows": "The same, when a filter is set."},
+            {"say": "Search could not run just now.", "shows": "When search fails."}
+          ]
+        }
+      ]
+    }
+  ]
+}

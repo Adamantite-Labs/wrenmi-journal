@@ -1,0 +1,76 @@
+.ingest-prompt {
+  padding: 36px 40px 32px;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent),
+    var(--shadow-lg);
+  --text-base: 15px;
+  --text-md: 15px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@media (width <= 480px) {
+  .ingest-prompt {
+    padding: 28px 24px 24px;
+  }
+}
+
+.ingest-prompt button {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+:is([role='dialog'], [role='alertdialog']).ingest-prompt :is(h1, h2, .confirm-title) {
+  margin: 0 0 var(--s-3);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.ingest-prompt > p {
+  margin: 0 0 var(--s-4);
+}
+
+.ingest-prompt > .row:last-child {
+  margin-top: var(--s-6);
+}
+
+.password-confirm {
+  width: min(440px, 100%);
+}
+
+.password-confirm.danger {
+  width: min(480px, 100%);
+}
+
+.password-confirm.import-review {
+  width: min(720px, 100%);
+}
+
+.password-confirm-head {
+  margin-bottom: var(--s-6);
+}
+
+.password-confirm-mark {
+  margin-bottom: var(--s-5);
+}
+
+.password-confirm-head .hint {
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.password-confirm label {
+  gap: var(--s-3);
+}
+
+.password-confirm .password-confirm-actions {
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+}
+
+.password-confirm-actions button {
+  min-height: 44px;
+}

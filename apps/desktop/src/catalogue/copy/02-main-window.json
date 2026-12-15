@@ -1,0 +1,698 @@
+{
+  "area": "The main window and sidebar",
+  "screens": [
+    {
+      "screen": "Sidebar",
+      "howToGetThere": "Unlock a journal. The sidebar is on the left of every screen while a journal is open.",
+      "states": ["journal-catalogue-start", "journal-new", "journal-nearly-empty", "journal-empty"],
+      "sections": [
+        {
+          "section": "Top",
+          "texts": [
+            {"say": "Search", "shows": "Always, first in the sidebar. Opens Search. Its keyboard shortcut is read out by screen readers."},
+            {"say": "Sidebar width", "shows": "Read out by screen readers for the handle between the sidebar and the entry, which can be dragged."}
+          ]
+        },
+        {
+          "section": "Pinned",
+          "texts": [
+            {"say": "Bookmarks", "shows": "Heading of the bookmarks section, with a bookmark mark. Only once something is bookmarked."},
+            {"say": "New group", "shows": "Hover text on the + beside “Pinned”. Starts a new pin group."},
+            {"say": "Add a group", "shows": "Read out by screen readers for that + button."},
+            {"say": "Name for the new group", "shows": "Read out by screen readers for the name box that appears."},
+            {"say": "Group name", "shows": "Grey hint in that name box until something is typed."},
+            {"say": "New name for [group name]", "shows": "Read out by screen readers for the box that appears when a group is renamed."},
+            {"say": "Untitled", "shows": "In place of the name of a pinned entry that has no title."},
+            {"say": "Unnamed notebook", "shows": "In place of the name of a pinned notebook that has no name."},
+            {"say": "[title], entry", "shows": "Read out by screen readers for each pinned entry, so they know what it is."},
+            {"say": "[name], notebook", "shows": "Read out by screen readers for each pinned notebook."}
+          ]
+        },
+        {
+          "section": "Notebooks",
+          "texts": [
+            {
+              "group": "Heading",
+              "shows": "Heading of the main section.",
+              "oneAtATime": [
+                {"say": "Notebooks", "shows": "Normally."},
+                {"say": "Library", "shows": "While the trash is open; pressing it goes back to the notebooks."}
+              ]
+            },
+            {"say": "New notebook", "shows": "Hover text on the + beside “Notebooks”. Not shown while the trash is open."},
+            {"say": "Add a notebook at the top level", "shows": "Read out by screen readers for that + button."},
+            {"say": "Add new notebook", "shows": "The single item in the menu from right-clicking the “Notebooks” heading."},
+            {"say": "Name for the new notebook", "shows": "Read out by screen readers for the name box that appears when a notebook is being made."},
+            {"say": "Notebook name", "shows": "Grey hint in that name box."},
+            {"say": "Notebooks and entries", "shows": "Read out by screen readers as the name of the list."},
+            {"say": "Nothing here yet.", "shows": "In the list when the journal has nothing in it."},
+            {"say": "Expand [notebook name]", "shows": "Read out by screen readers for the arrow beside a closed notebook. “Collapse [notebook name]” when it is open."},
+            {"say": "Actions for [notebook name]", "shows": "Read out by screen readers for the ⋯ button on a notebook. Its hover text is “Actions”."},
+            {"say": "Actions", "shows": "Hover text on the ⋯ button on a notebook or a trashed item."},
+            {"say": "New name for [notebook name]", "shows": "Read out by screen readers for the box that appears when a notebook is renamed."},
+            {"say": "Uncategorised, things with nowhere else to go", "shows": "The notebook that catches entries whose notebook was removed. The second part is read out by screen readers only."},
+            {"say": "[number] entries", "shows": "Beside a notebook: how many entries sit directly in it, e.g. “17 entries”."},
+            {"say": "1 entry", "shows": "The same, for one entry."}
+          ]
+        },
+        {
+          "section": "Entries in the list",
+          "texts": [
+            {"say": "Entries", "shows": "Read out by screen readers as the name of the entry list when it is shown flat, filtered by a tag."},
+            {"say": "Untitled", "shows": "In place of the title of an entry that has none."},
+            {"say": "[weekday, date],", "shows": "Above the first entry of each day, when sorted by date, e.g. “Monday, 14 September 2025,”."},
+            {"say": "[month] [day], [year]", "shows": "Under an entry’s title: its date, e.g. “Sep 14, 2025”, followed by a • and the start of its text."},
+            {"say": "From a file in this entry", "shows": "Hover text on a tag that came from a file attached to the entry rather than from the entry itself."},
+            {"say": "Move to trash", "shows": "Hover text on the × that appears on an entry row."},
+            {"say": "Move [title] to trash", "shows": "Read out by screen readers for that ×. “Untitled” if it has no title."},
+            {"say": "No matches.", "shows": "When a tag filter matches no entries."}
+          ]
+        },
+        {
+          "section": "Sorting",
+          "texts": [
+            {"say": "Sort entries: [order]", "shows": "Hover text and screen-reader name of the sort button above the notebooks, with the current order, e.g. “Sort entries: created, newest first”."}
+          ]
+        },
+        {
+          "section": "Bottom",
+          "texts": [
+            {"say": "Entry", "shows": "Under the list, with a +, beside “Notebook”. Read out as “Add New Journal Entry”."},
+            {"say": "Notebook", "shows": "Beside “Entry”, with a +. Read out as “Add New Notebook”. Absent where the tree can go no deeper."},
+            {"say": "Trash", "shows": "Always, bottom left. Opens the trash."},
+            {"say": "Lock", "shows": "Always, between Trash and Settings. Locks the journal and goes back to the door."},
+            {"say": "Settings", "shows": "Always, bottom right. Opens Settings."}
+          ]
+        },
+        {
+          "section": "How full the journal is (bottom of the sidebar)",
+          "texts": [
+            {"say": "Journal capacity", "shows": "Always, over a thin bar. Pressing it opens Settings › Storage."},
+            {"say": "[number]% full", "shows": "Beside “Journal capacity”."},
+            {"say": "This journal is [number]% full, with room for about [number] more entries.", "shows": "Read out by screen readers, and on hovering; shown under the bar once the journal is nearly full."},
+            {"say": "This journal is [number] per cent full", "shows": "Read out by screen readers for the bar."},
+            {"say": "This journal is full. Make the container bigger to save more.", "shows": "Instead, once the journal is completely full."},
+            {"say": "Make the container bigger", "shows": "Only when the journal is full, under that line."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Nearly-full bar",
+      "howToGetThere": "Appears across the top of the window when the journal is close to its limit. The automated run does not fill a journal, so there is no picture.",
+      "states": ["room-bar"],
+      "sections": [
+        {
+          "section": "Message",
+          "texts": [
+            {"say": "How full this journal is", "shows": "Read out by screen readers as the name of the bar."},
+            {
+              "group": "How full",
+              "shows": "First line of the bar, with a second line under it.",
+              "oneAtATime": [
+                {"say": "This journal is [number]% full.", "shows": "When it is getting full. Second line: “It needs more room to keep growing.”"},
+                {"say": "This journal is nearly full: [number]%.", "shows": "When it is very nearly full; “now” is added after “is” when it has just become so. Second line: “Make room soon, or new entries and files will be refused.”"},
+                {"say": "This journal is full.", "shows": "When nothing more fits. Second line: “Nothing more can be added to it until it has more room.”"}
+              ]
+            },
+            {"say": "It needs more room to keep growing.", "shows": "Second line, when getting full."},
+            {"say": "Make room soon, or new entries and files will be refused.", "shows": "Second line, when nearly full."},
+            {"say": "Nothing more can be added to it until it has more room.", "shows": "Second line, when full."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Free up space…", "shows": "Always on the bar. Opens Free up space."},
+            {"say": "Make the container bigger…", "shows": "Always on the bar. Opens Make the container bigger."},
+            {"say": "Dismiss until it is fuller", "shows": "Hover text and screen-reader name of the × that hides the bar until the journal is fuller."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Nothing open",
+      "howToGetThere": "Unlock a journal without opening an entry, or close the open entry.",
+      "states": ["privacy-cover"],
+      "sections": [
+        {
+          "section": "Main area",
+          "texts": [
+            {"say": "Nothing open", "shows": "In the middle of the window when no entry is open."},
+            {"say": "Choose an entry from the list, or start a new one.", "shows": "Under it, normally."},
+            {"say": "Choose an entry to see what is in it, restore it, or delete it for good.", "shows": "Instead, while the trash is open."},
+            {"say": "Start an entry", "shows": "Under the line, except in the trash. Starts a new entry."}
+          ]
+        },
+        {
+          "section": "Privacy cover",
+          "texts": [
+            {"say": "(no text)", "shows": "When the window loses focus and “Hide journal when I switch apps” is on, a plain cover hides the entry. It has no words of its own; the picture shows it."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Sidebar menus: a notebook",
+      "howToGetThere": "The ⋯ button on a notebook, or right-click it",
+      "states": ["menu-notebook"],
+      "sections": [
+        {
+          "section": "Menu items, in order",
+          "texts": [
+            {"say": "[notebook name]", "shows": "Read out by screen readers as the name of the menu."},
+            {"say": "New", "shows": "First item. Opens a submenu: “Journal entry here”, which starts an entry in this notebook, and “Notebook inside”, which makes a notebook inside this one (not at the tenth level). Not on the Uncategorised notebook."},
+            {"say": "Rename", "shows": "Not for the Uncategorised notebook."},
+            {"say": "Bookmark", "shows": "When the notebook is not bookmarked and there are no bookmark groups. With groups it opens a submenu: “Not in a group”, then each group. “Remove bookmark” when it is bookmarked."},
+            {"say": "More", "shows": "Opens a submenu: “Add icon…” (“Change icon…” when it has one), “Copy link to notebook”, “Export this notebook…” and “Unpack notebook”, which moves everything in it up a level and removes the notebook, asking first."},
+            {"say": "Delete notebook", "shows": "Last item, after a line, in red. Moves the notebook and all it holds to the trash. Asks first."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Sidebar menus: an entry",
+      "howToGetThere": "Right-click an entry in the sidebar",
+      "states": [],
+      "sections": [
+        {
+          "section": "Menu items, in order",
+          "texts": [
+            {"say": "Untitled", "shows": "Read out by screen readers as the name of the menu when the entry has no title; otherwise its title."},
+            {"say": "Copy link to entry", "shows": "Copies a link that can be pasted into any entry."},
+            {"say": "Change icon…", "shows": "When the entry has an icon. “Add icon…” when it has none."},
+            {"say": "Bookmark", "shows": "When the entry is not bookmarked. “Remove bookmark” when it is."},
+            {"say": "Move to trash", "shows": "Last item."}
+          ]
+        },
+        {
+          "section": "Several entries selected",
+          "texts": [
+            {"say": "Move [number] things to another notebook", "shows": "When several entries or notebooks are selected and right-clicked. The count names what is selected, e.g. “2 journal entries”, “3 notebooks” or “5 things” when mixed."},
+            {"say": "Move [number] things to the trash", "shows": "Same menu, second item."},
+            {"say": "[number] journal entries", "shows": "In those two items, when only entries are selected; “1 journal entry” for one."},
+            {"say": "[number] notebooks", "shows": "In those two items, when only notebooks are selected."},
+            {"say": "Move to another notebook", "shows": "Read out by screen readers as the name of the list of notebooks to move them to."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Sidebar menus: sort order",
+      "howToGetThere": "The sort button above the notebooks",
+      "states": ["menu-sort"],
+      "sections": [
+        {
+          "section": "Menu",
+          "texts": [
+            {"say": "Sort entries by", "shows": "Read out by screen readers as the name of the menu."},
+            {
+              "group": "Orders",
+              "shows": "The six choices; the current one is ticked.",
+              "oneAtATime": [
+                {"say": "Created, newest first", "shows": "The default."},
+                {"say": "Created, oldest first", "shows": "A choice."},
+                {"say": "Last edited, newest first", "shows": "A choice."},
+                {"say": "Last edited, oldest first", "shows": "A choice."},
+                {"say": "Name, A to Z", "shows": "A choice."},
+                {"say": "Name, Z to A", "shows": "A choice."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Sidebar menus: a pin",
+      "howToGetThere": "Right-click a pinned entry or notebook",
+      "states": ["menu-pin"],
+      "sections": [
+        {
+          "section": "Menu items",
+          "texts": [
+            {"say": "Move up", "shows": "Moves the pin up one place."},
+            {"say": "Move down", "shows": "Moves the pin down one place."},
+            {"say": "Move to group", "shows": "Opens a list of pin groups, ending with “Out of the group” when it is in one."},
+            {"say": "Out of the group", "shows": "In that list, when the pin is in a group."},
+            {"say": "Change colour to", "shows": "For a pin outside a group. Opens the colours."},
+            {"say": "Change group colour to", "shows": "Instead, for a pin inside a group: the colour belongs to the group."},
+            {"say": "Remove bookmark", "shows": "Last item. Removes the bookmark; the entry or notebook stays."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Sidebar menus: a pin group",
+      "howToGetThere": "Right-click a pin group’s name",
+      "states": ["menu-pin-group"],
+      "sections": [
+        {
+          "section": "Menu items",
+          "texts": [
+            {"say": "New group", "shows": "First item."},
+            {"say": "Rename", "shows": "Renames the group in place."},
+            {"say": "Move up", "shows": "Moves the group up."},
+            {"say": "Move down", "shows": "Moves the group down."},
+            {"say": "Change colour to", "shows": "Opens the colours."},
+            {"say": "Add icon…", "shows": "When the group has no icon. “Change icon…” when it has one."},
+            {"say": "Delete group", "shows": "Last item. Removes the group; its pins stay, outside any group."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "A tag's menu",
+      "howToGetThere": "Right-click a tag on an entry, or the “Tagged …” bar over a filtered list",
+      "states": ["menu-tag"],
+      "sections": [
+        {
+          "section": "Menu items",
+          "texts": [
+            {"say": "Remove from this entry", "shows": "For the entry's own tag."},
+            {"say": "Remove from [files]", "shows": "Instead, for a tag the entry has from a file in it (the paperclip): it comes off the file, wherever the file is shown."},
+            {"say": "Also tag this entry", "shows": "For a tag from a file: makes it the entry's own as well."},
+            {"say": "Show entries with this tag", "shows": "Lists them in the sidebar."},
+            {"say": "Manage tags…", "shows": "Opens Settings › Tags, found to this tag."},
+            {"say": "Manage this tag…", "shows": "The only item on the “Tagged …” bar's menu. Opens Settings › Tags, found to it."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Colours",
+      "howToGetThere": "Any “Change colour to” in a sidebar menu",
+      "states": [],
+      "sections": [
+        {
+          "section": "Colour names",
+          "texts": [
+            {"say": "No colour", "shows": "First choice."},
+            {"say": "Cinnabar", "shows": "A red. Each colour is shown as a swatch with its name."},
+            {"say": "Jaffa", "shows": "An orange."},
+            {"say": "Saffron", "shows": "A yellow."},
+            {"say": "Fern", "shows": "A green."},
+            {"say": "Cornflower Blue", "shows": "A blue."},
+            {"say": "Amethyst", "shows": "A purple."},
+            {"say": "Brilliant Rose", "shows": "A pink."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Unpack a notebook?",
+      "howToGetThere": "Notebook menu › More › Unpack notebook",
+      "states": [],
+      "sections": [
+        {
+          "section": "Question",
+          "texts": [
+            {"say": "Unpack “[notebook name]”?", "shows": "Title. Also read out by screen readers as “Unpack [notebook name]”."},
+            {"say": "Everything in it moves up one level, and the notebook itself goes away. Nothing is deleted.", "shows": "Always, under the title."},
+            {
+              "group": "Where things go",
+              "shows": "Under that, one of these.",
+              "oneAtATime": [
+                {"say": "It is empty.", "shows": "When there is nothing in it."},
+                {"say": "[number] notebooks and [number] entries move into “[parent notebook]”.", "shows": "When it sits inside another notebook. Singular forms (“1 notebook”, “1 entry”, “moves”) when there is one."},
+                {"say": "[number] notebooks move to the top level.", "shows": "When it is at the top level and holds notebooks."},
+                {"say": "[number] entries that sit directly in it go to “Uncategorised”.", "shows": "When it is at the top level and holds entries; “1 entry that sits … goes” for one."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Unpack", "shows": "Does it."},
+            {"say": "Cancel", "shows": "Closes without changing anything."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Delete a notebook?",
+      "howToGetThere": "Notebook menu › Delete notebook, or select several things and press Delete",
+      "states": [],
+      "sections": [
+        {
+          "section": "Question",
+          "texts": [
+            {
+              "group": "Title",
+              "shows": "Also read out by screen readers.",
+              "oneAtATime": [
+                {"say": "Delete “[notebook name]”?", "shows": "For one notebook."},
+                {"say": "Move these to the trash?", "shows": "For several things selected together."}
+              ]
+            },
+            {"say": "[number] journal entries and [number] notebooks inside it go to the trash, and come back together if you restore it.", "shows": "For one notebook: what goes with it. “1 journal entry”, “1 notebook” for one."},
+            {"say": "[number] journal entries and [number] notebooks go to the trash.", "shows": "For several things: the total."},
+            {"say": "([number] journal entries)", "shows": "Beside each notebook in the list of what is being deleted."},
+            {"say": "And [number] journal entries you selected, each on its own.", "shows": "When single entries were selected as well as notebooks."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Delete", "shows": "Moves it all to the trash."},
+            {"say": "Keep", "shows": "Closes without changing anything."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Delete a tag?",
+      "howToGetThere": "Tag menu › Delete tag",
+      "states": [],
+      "sections": [
+        {
+          "section": "Question",
+          "texts": [
+            {"say": "Delete the tag “[tag]”?", "shows": "Title. Read out by screen readers as “Delete the tag [tag]”."},
+            {
+              "group": "Where it is",
+              "shows": "First line under the title.",
+              "oneAtATime": [
+                {"say": "It is on [number] journal entries.", "shows": "When only entries outside the trash have it."},
+                {"say": "It is on [number] journal entries in the trash.", "shows": "When only trashed entries have it."},
+                {"say": "It is on [number] journal entries, and [number] more in the trash.", "shows": "When both do."}
+              ]
+            },
+            {"say": "It will be removed from all of them. The entries themselves are kept.", "shows": "Always."},
+            {"say": "This cannot be undone.", "shows": "Always."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Cancel", "shows": "Closes without changing anything."},
+            {"say": "Delete tag", "shows": "Removes the tag from every entry."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Trash",
+      "howToGetThere": "Trash, at the bottom of the sidebar",
+      "states": ["trash", "menu-trash"],
+      "sections": [
+        {
+          "section": "Explanation (top of the trash)",
+          "texts": [
+            {"say": "Moving an entry here does not delete it. It still takes up room, and anyone who can open this journal can still read it. Only delete forever destroys it.", "shows": "Always, at the top of the trash list. “delete forever” is in bold."},
+            {"say": "Delete forever destroys the writing but leaves a note that something was once there. Neither reaches a copy of this container that already exists somewhere else.", "shows": "Always, under it."}
+          ]
+        },
+        {
+          "section": "The list",
+          "texts": [
+            {"say": "Entries in the trash", "shows": "Read out by screen readers as the name of the list."},
+            {"say": "Trash is empty.", "shows": "When there is nothing in the trash."},
+            {"say": "Restore", "shows": "Hover text on the ↩ button on each item."},
+            {"say": "Restore [title]", "shows": "Read out by screen readers for ↩ on an entry. “Restore [notebook name] and everything in it” on a notebook."},
+            {"say": "Delete forever", "shows": "Hover text on the ⌫ button on each item."},
+            {"say": "Delete [title] forever", "shows": "Read out by screen readers for ⌫ on an entry. “Delete [notebook name] and everything in it forever” on a notebook."},
+            {"say": "Actions for [title]", "shows": "Read out by screen readers for the ⋯ button on each item."},
+            {"say": "[title], not in the trash", "shows": "Read out by screen readers for a notebook shown only because something inside it is in the trash."},
+            {"say": "Untitled", "shows": "In place of a missing title."}
+          ]
+        },
+        {
+          "section": "Menu on an item",
+          "texts": [
+            {"say": "Restore", "shows": "On an entry. Brings it back where it was."},
+            {"say": "Restore, with everything in it", "shows": "On a notebook, instead."},
+            {"say": "Delete forever", "shows": "Second item. Asks first."}
+          ]
+        },
+        {
+          "section": "Delete forever, asked in place",
+          "texts": [
+            {"say": "Delete “[title]” forever? This cannot be undone.", "shows": "In place of the item, after Delete forever. “and everything in it” is added for a notebook."},
+            {"say": "Delete forever", "shows": "Confirms."},
+            {"say": "Keep", "shows": "Cancels."}
+          ]
+        },
+        {
+          "section": "Empty trash",
+          "texts": [
+            {"say": "Empty trash", "shows": "At the foot of the trash, while it has anything in it."},
+            {"say": "Delete [number] entries and [number] notebooks for good? This cannot be undone.", "shows": "In place of the button after pressing it. Only the kinds present are named; “1 entry”, “1 notebook” for one."},
+            {"say": "Delete forever", "shows": "Confirms."},
+            {"say": "Keep", "shows": "Cancels."}
+          ]
+        },
+        {
+          "section": "Afterwards (notice)",
+          "texts": [
+            {"say": "Deleted [number] entries and [number] notebooks for good.", "shows": "After emptying the trash."},
+            {"say": "The trash was already empty.", "shows": "If it turned out to be empty."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Progress window",
+      "howToGetThere": "Shown over the window during work that must not be interrupted: moving to and restoring from the trash, deleting forever, making the container bigger, exports and imports.",
+      "states": [],
+      "sections": [
+        {
+          "section": "Titles, by task",
+          "texts": [
+            {"say": "Moving to the trash", "shows": "While moving many things to the trash."},
+            {"say": "Restoring from the trash", "shows": "While restoring."},
+            {"say": "Bringing back “[title]” and everything that was deleted with it.", "shows": "Under “Restoring from the trash”."},
+            {"say": "If it is interrupted, nothing is restored and everything stays in the trash.", "shows": "Under that, while restoring."},
+            {"say": "Deleting forever", "shows": "While deleting forever."},
+            {"say": "Emptying the trash", "shows": "While emptying the trash."}
+          ]
+        },
+        {
+          "section": "Progress",
+          "texts": [
+            {"say": "Progress", "shows": "Read out by screen readers as the name of the progress bar."},
+            {"say": "[number] of [number]", "shows": "Beside the bar when the work can be counted."},
+            {"say": "Step [number] of [number]: [step]", "shows": "Read out by screen readers when the work goes in steps."},
+            {"say": "(in progress)", "shows": "After the step that is under way, in a list of steps."}
+          ]
+        },
+        {
+          "section": "Warning",
+          "texts": [
+            {"say": "Keep Wrenmi Journal open until this finishes.", "shows": "Always, in bold."},
+            {"say": "Keep your computer awake, too.", "shows": "Always, followed by a sentence about what happens if it is stopped, which depends on the task."},
+            {"say": "Stopping it part-way is the one way this could go wrong, so let it finish.", "shows": "When the task has no sentence of its own about being stopped."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Messages from the sidebar",
+      "howToGetThere": "Floating notices at the bottom of the window after something in the sidebar fails or finishes.",
+      "states": [],
+      "sections": [
+        {
+          "section": "Moving notebooks",
+          "texts": [
+            {"say": "Notebooks go [number] levels deep, and that would make one more.", "shows": "When a notebook is dragged where it would be too deep."},
+            {"say": "A notebook cannot be put inside itself, or inside one of its own notebooks.", "shows": "When a notebook is dragged into itself."},
+            {"say": "Every entry lives in a notebook, so move what is in this one somewhere else first.", "shows": "When the last notebook holding entries would be removed."},
+            {"say": "That notebook can’t be renamed or deleted, but you can edit what is in it.", "shows": "When someone tries to rename Uncategorised or make something in it."},
+            {"say": "That notebook is no longer there. The list has been refreshed.", "shows": "When the notebook disappeared meanwhile."},
+            {"say": "That move did not go through.", "shows": "When a move fails for any other reason."},
+            {"say": "“[title]” could not be made just now.", "shows": "When making a notebook or entry fails."}
+          ]
+        },
+        {
+          "section": "Links",
+          "texts": [
+            {"say": "Link to the entry copied. Paste it into any entry in this journal.", "shows": "After Copy link. “notebook” instead of “entry” for a notebook. The clipboard is cleared again later."},
+            {"say": "The link could not be copied.", "shows": "When copying fails."},
+            {"say": "That entry is not in this journal. It was deleted, or the link came from another one.", "shows": "When a link to an entry or notebook (“That notebook …”) is followed but it is gone."},
+            {"say": "Link to the file copied. Paste it into any entry in this journal.", "shows": "After Copy link on a picture, a recording or a file in an entry."},
+            {"say": "That file is not in this journal.", "shows": "When a link to a file is followed but the file is gone."},
+            {"say": "That file cannot be shown here. Find it in Settings › Storage › Files.", "shows": "When a link to a file is followed, the entry no longer shows it, and it is a kind the preview cannot show."},
+            {"say": "That link could not be followed just now.", "shows": "When following a link fails for another reason."}
+          ]
+        },
+        {
+          "section": "Pins",
+          "texts": [
+            {"say": "There is a group of that name already.", "shows": "When a group name is taken."},
+            {"say": "That is as many groups as there can be.", "shows": "At the limit of pin groups."},
+            {"say": "That is as many as can be bookmarked. Remove one first.", "shows": "At the limit of bookmarks."},
+            {"say": "That could not be done just now.", "shows": "When a pin action fails."},
+            {"say": "That could not be taken out of the bookmarks just now.", "shows": "When removing a bookmark fails."}
+          ]
+        },
+        {
+          "section": "Tags, icons and colours",
+          "texts": [
+            {"say": "The colour could not be changed. Nothing was changed.", "shows": "When changing a colour fails."},
+            {"say": "The icon could not be changed. Nothing was changed.", "shows": "When changing an icon fails."},
+            {"say": "The tag could not be deleted. Nothing was changed.", "shows": "When deleting a tag fails."},
+            {"say": "A tag cannot contain a comma, so it was not renamed.", "shows": "When a tag is renamed to something with a comma."},
+            {"say": "The tag could not be renamed. Nothing was changed.", "shows": "When renaming a tag fails."}
+          ]
+        },
+        {
+          "section": "Closing a notice",
+          "texts": [
+            {"say": "Dismiss", "shows": "Read out by screen readers and shown on hover, for the × on any notice."},
+            {"say": "×", "shows": "The close button on a notice."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Due",
+      "howToGetThere": "The to-do reminder under the sidebar › Show them",
+      "states": ["due-list"],
+      "sections": [
+        {
+          "section": "Reminder (top of the sidebar)",
+          "texts": [
+            {"say": "Due", "shows": "Heading of the to-do section in the sidebar, there only while some to-do is not done."},
+            {
+              "group": "What is due",
+              "shows": "Under “Due”.",
+              "oneAtATime": [
+                {"say": "[number] to-dos are due today.", "shows": "When some are due today and none overdue; “1 to-do is due today.” for one."},
+                {"say": "[number] to-dos are overdue.", "shows": "When some are overdue and none due today; “1 to-do is overdue.” for one."},
+                {"say": "[number] [to-do is / to-dos are] due today, and [number] [is / are] overdue.", "shows": "When both, e.g. “1 to-do is due today, and 1 is overdue.”"}
+              ]
+            },
+            {"say": "Show them", "shows": "Opens the Due list."},
+            {"say": "Not now", "shows": "Hides the reminder until tomorrow."},
+            {"say": "Put the reminder away until tomorrow", "shows": "Read out by screen readers for “Not now”."}
+          ]
+        },
+        {
+          "section": "The list",
+          "texts": [
+            {"say": "Overdue", "shows": "Heading of the first group, when any to-do is past its date."},
+            {"say": "Today", "shows": "Heading, for to-dos due today."},
+            {"say": "This week", "shows": "Heading, for to-dos due in the next seven days."},
+            {"say": "Later", "shows": "Heading, for to-dos due after that."},
+            {"say": "No date", "shows": "Heading, for to-dos without a due date."},
+            {"say": "Done: [title]", "shows": "Read out by screen readers for the tick box beside each to-do."},
+            {"say": "Untitled", "shows": "In place of a missing title."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Keyboard shortcuts",
+      "howToGetThere": "Ctrl+/ (or ⌘/ on a Mac)",
+      "states": ["shortcuts"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Keyboard shortcuts", "shows": "Title; also read out by screen readers."},
+            {"say": "Press [keys] to open or close this list.", "shows": "Under the title, with the keys for this list."}
+          ]
+        },
+        {
+          "section": "Shortcuts you can change",
+          "texts": [
+            {"say": "Locking and the app", "shows": "Group heading."},
+            {"say": "Lock the journal.", "shows": "In that group. Its name in Settings is “Lock”."},
+            {"say": "Close Wrenmi Journal.", "shows": "In that group. Name: “Quit Wrenmi Journal”."},
+            {"say": "Open Settings.", "shows": "In that group. Name: “Open settings”."},
+            {"say": "Moving between entries", "shows": "Group heading."},
+            {"say": "Search. In an open entry, finds in that entry; press again to search everything.", "shows": "In that group. Name: “Search”."},
+            {"say": "Go to the entry above in the list.", "shows": "In that group. Name: “Previous entry”."},
+            {"say": "Go to the entry below in the list.", "shows": "In that group. Name: “Next entry”."},
+            {"say": "Writing", "shows": "Group heading."},
+            {"say": "Start a new entry.", "shows": "In that group. Name: “New entry”."},
+            {"say": "Make a new notebook.", "shows": "In that group. Name: “New notebook”."},
+            {"say": "Switch between editing and reading. While reading, no entry can be changed.", "shows": "In that group. Name: “Reading mode”."},
+            {"say": "Help", "shows": "Group heading."},
+            {"say": "Show this list of keys.", "shows": "In that group. Name: “Show keyboard shortcuts”."},
+            {"say": "No key", "shows": "In place of the keys for a shortcut that has none set."}
+          ]
+        },
+        {
+          "section": "Shortcut names (also used in Settings › Appearance › Look & feel › Shortcuts)",
+          "texts": [
+            {"say": "Lock", "shows": "Name of a shortcut."},
+            {"say": "Quit Wrenmi Journal", "shows": "Name of a shortcut."},
+            {"say": "Search", "shows": "Name of a shortcut."},
+            {"say": "Previous entry", "shows": "Name of a shortcut."},
+            {"say": "Next entry", "shows": "Name of a shortcut."},
+            {"say": "Open settings", "shows": "Name of a shortcut."},
+            {"say": "New entry", "shows": "Name of a shortcut."},
+            {"say": "New notebook", "shows": "Name of a shortcut."},
+            {"say": "Reading mode", "shows": "Name of a shortcut."},
+            {"say": "Show keyboard shortcuts", "shows": "Name of a shortcut."}
+          ]
+        },
+        {
+          "section": "Always (cannot be changed)",
+          "texts": [
+            {"say": "Always", "shows": "Heading of the fixed keys; also read out by screen readers."},
+            {"say": "Move between the sidebar and the entry", "shows": "A fixed key (F6)."},
+            {"say": "Move along the sidebar, a menu or the toolbar", "shows": "A fixed key (arrows)."},
+            {"say": "Open a notebook in the sidebar, or close it", "shows": "A fixed key (right and left arrows)."},
+            {"say": "Open the entry and write in it", "shows": "A fixed key (Enter)."},
+            {"say": "Move the entry to the trash, from the sidebar", "shows": "A fixed key (Ctrl+Delete)."},
+            {"say": "Tick or untick the to-do the cursor is in", "shows": "A fixed key (Ctrl+Enter)."},
+            {"say": "Tick or untick a box that has focus (Space does too)", "shows": "A fixed key (Enter)."},
+            {"say": "Open the menu of what has focus", "shows": "A fixed key (Shift+F10)."},
+            {"say": "Close a dialog, the photo viewer or a menu, or leave Settings", "shows": "A fixed key (Esc)."},
+            {"say": "Bold", "shows": "A fixed key (Ctrl+B)."},
+            {"say": "Italic", "shows": "A fixed key (Ctrl+I)."},
+            {"say": "Underline", "shows": "A fixed key (Ctrl+U)."},
+            {"say": "Superscript, x²", "shows": "A fixed key (Ctrl+.)."},
+            {"say": "Subscript, x₂", "shows": "A fixed key (Ctrl+,)."},
+            {"say": "Make the selected words a link", "shows": "A fixed key (Ctrl+K)."},
+            {"say": "Undo", "shows": "A fixed key (Ctrl+Z)."},
+            {"say": "Redo", "shows": "A fixed key (Ctrl+Shift+Z)."},
+            {"say": "Heading 1", "shows": "A fixed key (Ctrl+Alt+1)."},
+            {"say": "Heading 2", "shows": "A fixed key (Ctrl+Alt+2)."},
+            {"say": "Heading 3", "shows": "A fixed key (Ctrl+Alt+3)."},
+            {"say": "Bulleted list", "shows": "A fixed key (Ctrl+Shift+8)."},
+            {"say": "Numbered list", "shows": "A fixed key (Ctrl+Shift+7)."}
+          ]
+        },
+        {
+          "section": "Key names",
+          "texts": [
+            {"say": "Ctrl", "shows": "How keys are written, e.g. “Ctrl+K”. On a Mac the symbols ⌘ ⌥ ⇧ are used instead. Also: Alt, Shift, Esc, Page Up, Page Down."},
+            {"say": "Alt", "shows": "A key name."},
+            {"say": "Shift", "shows": "A key name."},
+            {"say": "Esc", "shows": "A key name."},
+            {"say": "Page Up", "shows": "A key name."},
+            {"say": "Page Down", "shows": "A key name."},
+            {"say": "F6", "shows": "A key, as written in the list."},
+            {"say": "Shift+F10", "shows": "A key combination, as written in the list."},
+            {"say": "Home", "shows": "A key name."}
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Change shortcuts", "shows": "Opens Settings › Appearance › Look & feel › Shortcuts."},
+            {"say": "Done", "shows": "Closes the list."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "An entry that failed to open",
+      "howToGetThere": "Only when something goes wrong inside the app while showing an entry. The automated run cannot cause it, so there is no picture.",
+      "states": ["error-boundary"],
+      "sections": [
+        {
+          "section": "Message",
+          "texts": [
+            {"say": "This entry could not be opened.", "shows": "Title, in the entry’s place."},
+            {"say": "The rest of your journal is unaffected. Choose another entry, or lock the journal. Nothing has been changed or deleted.", "shows": "Under the title."},
+            {"say": "If it keeps happening to the same entry, it is that entry rather than your journal.", "shows": "Under that."}
+          ]
+        }
+      ]
+    }
+  ]
+}

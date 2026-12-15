@@ -1,0 +1,635 @@
+{
+  "area": "Settings: dialogs and pages opened from Settings",
+  "screens": [
+    {
+      "screen": "Recovery words, shown once",
+      "howToGetThere": "Settings › Keys & recovery › Make recovery words; adding a journal's first key with Make recovery words chosen; after a recovery, Make new recovery words; and after creating a container with Make recovery words ticked",
+      "states": ["recovery-words"],
+      "sections": [
+        {
+          "section": "The words",
+          "texts": [
+            {"say": "Your recovery words", "shows": "Title; “Recovery words for Journal [number]” after creating a container of several."},
+            {"say": "Write these down now, in order. They are not shown again, and Wrenmi Journal does not keep them.", "shows": "Under the title, as a warning."},
+            {"say": "[number] [word]", "shows": "24 tiles, numbered, the words selectable."},
+            {"say": "Keep them somewhere safe, away from this computer: whoever has them can open this journal, and learns that it exists.", "shows": "Under the tiles."},
+            {
+              "group": "Copy",
+              "shows": "A button under that.",
+              "oneAtATime": [
+                {"say": "Copy all", "shows": "Ready."},
+                {"say": "Copied ✓", "shows": "Once copied, with “Copied. Clipboard clears in 30 seconds.” beside it."},
+                {"say": "Could not copy. Select the words instead.", "shows": "Beside it, in red, when the copy failed."}
+              ]
+            },
+            {"say": "Cancel", "shows": "Beside Next, wherever the words are not written yet (Settings, after a recovery): leaves, writing nothing. Escape does the same. With a first key it reads Choose another way, back to If this key is lost with the key still ready, and a ✕ in the corner leaves the adding altogether. Not after creating a container."},
+            {"say": "Next", "shows": "Goes to the check."}
+          ]
+        },
+        {
+          "section": "The check",
+          "texts": [
+            {"say": "To check you have them, type these three words.", "shows": "In place of the words."},
+            {"say": "Word [number]", "shows": "Three fields, chosen at random, in order."},
+            {"say": "That is not word [number].", "shows": "In red, when one is wrong; “Those are not words [numbers].” for more."},
+            {"say": "Back to the words", "shows": "Button."},
+            {"say": "Done", "shows": "Button; finishes only when the three are right. Next in Settings, which then asks for the password to keep them (Keep the words, or Replace the words); Add key with a first key."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Setting up a security key",
+      "howToGetThere": "Settings › Keys & recovery, Add a security key; and creating a container with a journal that requires the key",
+      "states": ["key-setup"],
+      "sections": [
+        {
+          "section": "Steps",
+          "texts": [
+            {"say": "Add a security key", "shows": "Title in Settings; Set up your security key when creating a container."},
+            {"say": "Step 1 of 4", "shows": "Over each step; the count leaves out the PIN step for a key without one."},
+            {"say": "Found your Token2 key. Keep it plugged in.", "shows": "First step; No security key found. with Try again when none is."},
+            {"say": "Your Token2 key has a PIN. Enter it to set the key up; you will enter it each time the key opens the journal.", "shows": "Second step, only for a key with a PIN, with the Security key PIN field."},
+            {"say": "Setting up the key. It blinks twice: touch it each time.", "shows": "Third step in Settings; Checking the key. Touch it when it blinks. when creating a container."},
+            {"say": "The key did not accept that PIN.", "shows": "At the third step when the PIN is wrong, with Try again and Back."},
+            {"say": "The key is ready. Confirm with your journal password to add it.", "shows": "The password window that follows, in Settings only."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Password window (before a big change)",
+      "howToGetThere": "Shown before a backup, a transfer file, an export, making the container bigger and destroying a journal",
+      "states": ["export-password"],
+      "sections": [
+        {
+          "section": "Window",
+          "texts": [
+            {
+              "group": "Title",
+              "shows": "Depends on what asked for it.",
+              "oneAtATime": [
+                {"say": "Save backup", "shows": "Before a backup."},
+                {"say": "Create transfer file", "shows": "Before a transfer file."},
+                {"say": "Export your data", "shows": "Before an export."},
+                {"say": "Increase container size", "shows": "Before making the container bigger."}
+              ]
+            },
+            {
+              "group": "Line under the title",
+              "shows": "Depends on what asked for it.",
+              "oneAtATime": [
+                {"say": "Confirm to continue saving your backup.", "shows": "Backup."},
+                {"say": "Confirm to continue creating your transfer file.", "shows": "Transfer file."},
+                {"say": "Confirm to continue exporting your data.", "shows": "Export."},
+                {"say": "Enter this journal's password to increase the container to about [size].", "shows": "Making bigger."}
+              ]
+            },
+            {"say": "Journal password", "shows": "Label of the box."},
+            {"say": "Enter this journal's password", "shows": "Grey hint in the box."},
+            {"say": "Cancel", "shows": "Closes."},
+            {
+              "group": "Confirm button",
+              "shows": "Greyed out until a password is typed. Shows its busy word while checking.",
+              "oneAtATime": [
+                {"say": "Save backup", "shows": "Backup; “Checking…” while busy."},
+                {"say": "Create file", "shows": "Transfer file; “Creating…” while busy."},
+                {"say": "Export", "shows": "Export; “Exporting…” while busy."},
+                {"say": "Increase size", "shows": "Making bigger; “Checking…” while busy."}
+              ]
+            },
+            {"say": "Checking…", "shows": "Busy word."},
+            {"say": "Creating…", "shows": "Busy word."},
+            {"say": "Exporting…", "shows": "Busy word."},
+            {"say": "Deleting…", "shows": "Busy word."}
+          ]
+        },
+        {
+          "section": "Place card lines used by backups and exports",
+          "texts": [
+            {"say": "Backup copy, [size]", "shows": "On the backup’s place card."},
+            {"say": "Encrypted transfer file, about [size]", "shows": "On the transfer file’s place card."},
+            {"say": "Protected ZIP file, about [size]", "shows": "On an export’s place card, for a ZIP with a passphrase; “ZIP file, about [size]” without."},
+            {"say": "ZIP file, about [size]", "shows": "Without a passphrase."},
+            {"say": "[format] files, about [size]", "shows": "For an export to a folder."},
+            {"say": "Name available · [size] free on this disk", "shows": "When the place is fine."},
+            {"say": "Ready to save", "shows": "When the place is fine."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Exporting your data",
+      "howToGetThere": "Settings › Export, after the password",
+      "states": ["export-progress", "export-done", "export-notebook"],
+      "sections": [
+        {
+          "section": "Progress (window)",
+          "texts": [
+            {"say": "Exporting your data", "shows": "Title."},
+            {"say": "Checking your password.", "shows": "First, under the title."},
+            {"say": "Making each [format]… [number] of [number] entries", "shows": "While documents are made, e.g. “Making each PDF… 39 of 192 entries”."},
+            {"say": "Writing your journal as [format] to [the ZIP file / the folder].", "shows": "For JSON and Markdown."},
+            {"say": "Writing [the ZIP file / the folder].", "shows": "Last."},
+            {"say": "Checking your password", "shows": "A step."},
+            {"say": "Making each [format]", "shows": "A step."},
+            {"say": "Writing the ZIP file", "shows": "A step; “Writing the folder” for a folder."},
+            {"say": "Exporting", "shows": "The single step for JSON and Markdown."},
+            {"say": "✓", "shows": "Beside a step that is done."},
+            {"say": "Stopping it part-way leaves the export unfinished; your journal is not changed.", "shows": "At the foot."}
+          ]
+        },
+        {
+          "section": "Afterwards (on the card)",
+          "texts": [
+            {"say": "Written: [number] files, [number] KB, locked with your passphrase.", "shows": "After a protected ZIP; “1 file” for one."},
+            {"say": "Written: [number] files, [number] KB, readable by anyone.", "shows": "After an unprotected export."},
+            {"say": "Written: [number] files, [number] KB, encrypted.", "shows": "After a transfer file."},
+            {"say": "[number] links to entries outside the notebook are written as words.", "shows": "After exporting one notebook, when it linked outside itself; “1 link … is” for one."}
+          ]
+        },
+        {
+          "section": "Exporting one notebook (window)",
+          "texts": [
+            {"say": "Export [notebook]", "shows": "Title; also read out by screen readers."},
+            {"say": "The notebook, every notebook inside it, and their entries. Nothing from beside it goes with them.", "shows": "Under the title. Below are the same two cards as on Export, worded for the notebook."},
+            {"say": "Close", "shows": "Closes."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Free up space",
+      "howToGetThere": "Settings › Storage › Free up space…",
+      "states": ["free-up-space"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Free up space in this journal", "shows": "Title, beside a square with a stack of discs; read out by screen readers as “Free up space”."},
+            {"say": "Make large files smaller, and clear what this journal no longer needs.", "shows": "Under the title."},
+            {"say": "Close", "shows": "A round × at the top right, read out as Close; not while working."},
+            {"say": "Reading what this journal holds…", "shows": "While it measures."}
+          ]
+        },
+        {
+          "section": "Before and after",
+          "texts": [
+            {"say": "Now", "shows": "Label of the first bar, in a green panel with a drive picture on its left."},
+            {"say": "[number]% full · room for about [number] more entries", "shows": "Beside it."},
+            {"say": "Now [number] per cent full", "shows": "Read out by screen readers."},
+            {"say": "After", "shows": "Label of the second bar: the estimate."},
+            {"say": "about [number]% full · room for about [number] more entries", "shows": "Beside it; a range like “5–6 %” when uncertain."},
+            {"say": "After, about [number] to [number] per cent full", "shows": "Read out by screen readers."},
+            {"say": "Below the warning line, at [number]%.", "shows": "When the result would end below the warning line."},
+            {
+              "group": "Estimate",
+              "shows": "Above the choices.",
+              "oneAtATime": [
+                {"say": "Nothing chosen to free yet", "shows": "When nothing is chosen."},
+                {"say": "Frees [about size]", "shows": "Otherwise, at the panel's right behind a rule, with a leaf: “Frees about” small, the figure large, e.g. “Frees about 4.4–5.2 MB”."}
+              ]
+            },
+            {"say": "A rough guide from typical files. Each file is measured as it is done, and one that would not get smaller is left, so the real figure can be lower.", "shows": "Under the panel, after a round i."},
+            {"say": "about [number]–[number] MB", "shows": "How a range is written; “about [number] MB” or “under 0.1 MB” too."},
+            {"say": "about [number] MB", "shows": "A single figure."},
+            {"say": "under 0.1 MB", "shows": "A tiny figure."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "Images",
+              "texts": [
+                {"say": "Images", "shows": "Heading, with a picture; what could be freed beside it in a pill, e.g. “about 4.6–5.4 MB”. The choices are tiles, four to a row."},
+                {"say": "Leave as they are", "shows": "First choice."},
+                {"say": "High quality", "shows": "A choice; also Balanced and Maximum saving."},
+                {"say": "up to [number] px · [number]% quality", "shows": "Under each of those."},
+                {"say": "No picture is changed.", "shows": "When Leave is chosen."},
+                {"say": "[number] pictures ([size]) to make smaller.", "shows": "Otherwise; the second part when some are; “1 picture” for one."},
+                {"say": "[number] already this small.", "shows": "Added after that line when some pictures are already at the chosen size."},
+                {"say": "Making a picture smaller also removes its details, such as where and when it was taken. [number] of these pictures may still have them.", "shows": "When pictures with details would change; “pictures still has” for one."}
+              ]
+            },
+            {
+              "choice": "Audio",
+              "texts": [
+                {"say": "Audio", "shows": "Heading, with a note; what could be freed beside it in a pill. Two tiles."},
+                {"say": "Leave as it is", "shows": "First choice."},
+                {"say": "Music quality", "shows": "Second choice."},
+                {"say": "stereo, 128 kbps", "shows": "Under it."},
+                {"say": "No recording is changed. Speech quality is chosen one recording at a time, from its menu.", "shows": "When Leave is chosen."},
+                {"say": "[number] recordings ([size]) to make smaller, without their tags.", "shows": "Otherwise; “1 recording” for one."}
+              ]
+            },
+            {
+              "choice": "Everything else",
+              "texts": [
+                {"say": "Everything else", "shows": "Heading, with layers. Three tiles with square tick boxes."},
+                {"say": "Choose any", "shows": "A pill beside the heading."},
+                {"say": "Store files more compactly", "shows": "A tick box."},
+                {"say": "frees about [size], and no file is changed", "shows": "Under it; “already done” when there is nothing to do."},
+                {"say": "already done", "shows": "When there is nothing to compact."},
+                {"say": "Clear all history", "shows": "A tick box."},
+                {"say": "frees [size]", "shows": "Under it."},
+                {"say": "no earlier versions kept", "shows": "Under it instead, greyed out, when there are none."},
+                {"say": "Empty the trash", "shows": "A tick box."},
+                {"say": "[number] entries, frees at least [size]", "shows": "Under it; “1 entry” for one."},
+                {"say": "already empty", "shows": "Under it instead, greyed out, when the trash is empty."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Before freeing",
+          "texts": [
+            {"say": "Files are measured as each is done, and nothing is changed that would not get smaller. Files such as PDFs are left as they are. This cannot be undone.", "shows": "In a framed box above the buttons, after a round i."},
+            {"say": "Cancel", "shows": "Closes."},
+            {"say": "Free up space", "shows": "Starts; red, with sparkles, at the right."}
+          ]
+        },
+        {
+          "section": "While working",
+          "texts": [
+            {"say": "Making files smaller: [number] of [number]…", "shows": "While working."},
+            {"say": "Stopping keeps what is already done and leaves the rest as it is.", "shows": "Under it."},
+            {"say": "Stop", "shows": "Stops."}
+          ]
+        },
+        {
+          "section": "Afterwards",
+          "texts": [
+            {"say": "Was", "shows": "Label of the first bar; read out as “Was [number] per cent full”."},
+            {"say": "[number]% full", "shows": "Beside it."},
+            {"say": "Was [number] per cent full", "shows": "Read out by screen readers."},
+            {"say": "Freed about [size].", "shows": "First line of the result, followed by what was done:"},
+            {"say": "[number] files stored more compactly, unchanged.", "shows": "When so; “1 file” for one."},
+            {"say": "[number] files made smaller, saving [size].", "shows": "When so."},
+            {"say": "History cleared, [size].", "shows": "When so."},
+            {"say": "[number] entries deleted from the trash.", "shows": "When so; “1 entry” for one."},
+            {"say": "[number] already as small as they get.", "shows": "When so."},
+            {"say": "[number] could not be read, or were too long, and were left alone.", "shows": "When so."},
+            {"say": "[number] could not be changed.", "shows": "When so."},
+            {"say": "Stopped: the rest is as it was.", "shows": "After Stop."},
+            {"say": "Nothing was changed.", "shows": "When nothing changed."},
+            {"say": "Done", "shows": "Closes."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Files",
+      "howToGetThere": "Settings › Storage › Files, or Manage attachments…",
+      "states": ["settings-files", "manage-attachments", "manage-attachments-more", "file-preview"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Files", "shows": "Title."},
+            {"say": "Manage files already stored in this journal.", "shows": "Under it."},
+            {"say": "Loading…", "shows": "While it loads."},
+            {"say": "Could not read what this journal holds.", "shows": "When it cannot load."},
+            {"say": "[number] attachments in this journal", "shows": "The count; “1 attachment” for one."},
+            {"say": "No attachments in this journal.", "shows": "When there are none."}
+          ]
+        },
+        {
+          "section": "Missing images",
+          "texts": [
+            {"say": "One image is missing", "shows": "Heading, when an entry refers to a picture the journal does not have; “[number] images are missing” for several."},
+            {"say": "[number] images are missing", "shows": "For several."},
+            {"say": "These entries refer to images this journal does not have. It usually means an import ran out of room, or the images were deleted from the export folder before it was brought in. The writing is all here; only the images are not.", "shows": "Under it."},
+            {"say": "Open an entry to put an image back or clear the gap. If an import ran out of room, making room and bringing the same export in again will collect them without duplicating anything.", "shows": "Under it."},
+            {"say": "an untitled entry", "shows": "In place of a missing title in that list."},
+            {"say": "Choose an image…", "shows": "Beside each, to supply it."}
+          ]
+        },
+        {
+          "section": "Find, filter, sort",
+          "texts": [
+            {"say": "Find", "shows": "Label of the search box."},
+            {"say": "Name, description or tag", "shows": "Grey hint in it."},
+            {"say": "Find attachments by name", "shows": "Read out by screen readers."},
+            {"say": "Filter", "shows": "Label of the kind filter."},
+            {"say": "All attachments", "shows": "A filter."},
+            {"say": "Images", "shows": "A filter."},
+            {"say": "Audio", "shows": "A filter."},
+            {"say": "Files", "shows": "A filter."},
+            {"say": "Web pages", "shows": "A filter."},
+            {"say": "Documents", "shows": "A filter."},
+            {"say": "Spreadsheets", "shows": "A filter."},
+            {"say": "Presentations", "shows": "A filter."},
+            {"say": "Archives", "shows": "A filter."},
+            {"say": "Other files", "shows": "A filter."},
+            {"say": "Not used in any entry", "shows": "A filter."},
+            {"say": "Tag", "shows": "Label of the tag filter."},
+            {"say": "Filter attachments by tag", "shows": "Read out by screen readers."},
+            {"say": "Any tag", "shows": "First choice."},
+            {"say": "Sort", "shows": "Label of the order."},
+            {"say": "Largest first", "shows": "An order."},
+            {"say": "Newest first", "shows": "An order."},
+            {"say": "Oldest first", "shows": "An order."}
+          ]
+        },
+        {
+          "section": "The list",
+          "texts": [
+            {"say": "Select this page", "shows": "Ticks the page."},
+            {"say": "Select all [number]", "shows": "Ticks everything shown."},
+            {"say": "Nothing matches.", "shows": "When the filters match nothing."},
+            {"say": "[number]–[number] of [number]", "shows": "Which rows are on this page."},
+            {"say": "[kind] · [date] · used in [number] [entry / entries]", "shows": "Under each file’s name; “not used in any entry” when so; “1 entry” for one."},
+            {"say": "not used in any entry", "shows": "In that line."},
+            {"say": "used in [number] [entry / entries]", "shows": "In that line, when it is used."},
+            {"say": "Attachment name", "shows": "Read out by screen readers for the name while renaming."},
+            {"say": "More info", "shows": "Beside each; read out as “More info about this attachment”."},
+            {"say": "More info about this attachment", "shows": "Read out by screen readers."},
+            {"say": "Actions for this file", "shows": "Read out by screen readers for ⋯."},
+            {"say": "⋯", "shows": "The actions button."},
+            {"say": "Changes to this attachment cannot be undone.", "shows": "At the top of its menu."},
+            {"say": "Preview", "shows": "First in its menu, for a picture, a recording or a PDF; opens it to look at or listen to."},
+            {"say": "Copy link", "shows": "In its menu, for every file: a link to paste into an entry."},
+            {"say": "Link to the file copied. Paste it into any entry in this journal.", "shows": "Over the list, after Copy link."},
+            {"say": "Replace…", "shows": "In its menu, for every file; a picture by a picture and a recording by a recording."},
+            {"say": "Reduce size", "shows": "In its menu, for a picture or recording; opens the size choices."},
+            {"say": "Pages", "shows": "Read out by screen readers for the page buttons."},
+            {"say": "Previous", "shows": "Page button."},
+            {"say": "Page [number] of [number]", "shows": "Between them."},
+            {"say": "Next", "shows": "Page button."}
+          ]
+        },
+        {
+          "section": "Acting on several",
+          "texts": [
+            {"say": "Select files to act on several at once.", "shows": "Until something is ticked."},
+            {"say": "[number] selected", "shows": "Once something is ticked."},
+            {"say": "· up to [size] can be freed", "shows": "Beside it."},
+            {"say": "Reduce size ▾", "shows": "Opens the size choices; read out as “Reduce size”."},
+            {"say": "Remove metadata", "shows": "Removes details from the ticked files."},
+            {"say": "Delete", "shows": "Deletes the ticked files."},
+            {"say": "Clear selection", "shows": "Unticks."},
+            {"say": "These changes cannot be undone. Deleting removes the attachment from any entries using it. Reducing size or removing metadata permanently replaces the stored copy.", "shows": "Under the buttons."},
+            {"say": "[doing] [number] of [number]…", "shows": "While working, e.g. “Deleting 3 of 10…”."},
+            {"say": "Deleting", "shows": "In that line."},
+            {"say": "Removing metadata from", "shows": "In that line."},
+            {"say": "Reducing the size of", "shows": "In that line."}
+          ]
+        },
+        {
+          "section": "Delete this attachment? (question)",
+          "texts": [
+            {"say": "Delete this attachment?", "shows": "Title; also read out by screen readers."},
+            {"say": "[size] · [kind] · used in [number] entries", "shows": "Under it."},
+            {"say": "It will be removed from those entries.", "shows": "When it is used; “that entry” for one."},
+            {"say": "This cannot be undone.", "shows": "Always."},
+            {"say": "Cancel", "shows": "Keeps it."},
+            {"say": "Delete attachment", "shows": "Deletes it."}
+          ]
+        },
+        {
+          "section": "About this attachment (window)",
+          "texts": [
+            {"say": "About this attachment", "shows": "Title; also read out by screen readers."},
+            {"say": "File type", "shows": "A row: the kind and its technical type, e.g. “PNG image (image/png)”."},
+            {"say": "Size", "shows": "A row."},
+            {"say": "Added", "shows": "A row."},
+            {"say": "Used in", "shows": "Heading of the list of entries."},
+            {"say": "Not used in any entry.", "shows": "When none."},
+            {"say": "Could not read which entries use it.", "shows": "When it cannot load."},
+            {"say": "· in the trash", "shows": "After an entry in the trash."},
+            {"say": "Close", "shows": "Closes."}
+          ]
+        },
+        {
+          "section": "Preview (window)",
+          "texts": [
+            {"say": "Preview: [name]", "shows": "Read out by screen readers as the name of the window; the file’s name is its title."},
+            {"say": "Close", "shows": "Closes it, as Escape does."},
+            {"say": "Opening…", "shows": "While a picture is read."},
+            {"say": "This picture is missing from this journal.", "shows": "When its bytes are gone."},
+            {"say": "Play", "shows": "For a recording; “Pause” while it plays."},
+            {"say": "Pause", "shows": "While it plays."},
+            {"say": "Position", "shows": "Read out by screen readers for the slider under a recording."},
+            {"say": "[time] / [time]", "shows": "Beside it: how far in, and how long."},
+            {"say": "This recording is missing from this journal.", "shows": "When its bytes are gone."},
+            {"say": "This recording cannot be played here.", "shows": "When its format cannot be played."},
+            {"say": "This file cannot be shown here.", "shows": "Not reached from the menu, which offers Preview only for what it can show."}
+          ]
+        },
+        {
+          "section": "Results",
+          "texts": [
+            {"say": "[size] freed.", "shows": "After deleting."},
+            {"say": "Removed from [number] entries.", "shows": "After it."},
+            {"say": "Stopped after [number] of [number]. The rest are untouched. Select them and try again.", "shows": "When stopped."},
+            {"say": "[number] could not be removed and were left whole.", "shows": "When some could not."},
+            {"say": "Metadata removed from [number] files ([size]).", "shows": "After removing metadata."},
+            {"say": "Updated [number] entries.", "shows": "After it."},
+            {"say": "Comments and tracked changes stay in the documents.", "shows": "When office documents were cleaned."},
+            {"say": "[number] had none to remove.", "shows": "When so."},
+            {"say": "[number] could not be read, so they still carry whatever they came with.", "shows": "When so; “it still carries” for one."},
+            {"say": "[number] attachments reduced in size, saving [size].", "shows": "After reducing."},
+            {"say": "[number] were already as small as they get.", "shows": "When so."},
+            {"say": "[number] could not be read, so they were left alone.", "shows": "When so."},
+            {"say": "[number] are longer than [number] minutes, so they were left alone.", "shows": "For long recordings."},
+            {"say": "[number] could not be changed.", "shows": "When so."},
+            {"say": "Nothing was changed.", "shows": "When nothing changed."},
+            {"say": "Replaced.", "shows": "After replacing a picture."},
+            {"say": "Replaced, in [number] entries.", "shows": "The same, when used in entries."},
+            {"say": "That image could not be stored.", "shows": "When replacing fails."},
+            {"say": "Could not rename this attachment.", "shows": "When renaming fails."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Settings › Fields: adding or editing a field",
+      "howToGetThere": "Settings › Fields › Add field, or Edit",
+      "states": ["field-editor"],
+      "sections": [
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "The field",
+              "texts": [
+                {"say": "New field", "shows": "Read out by screen readers when adding; “Edit [field]” when editing."},
+                {"say": "Edit [field]", "shows": "When editing."},
+                {"say": "Name", "shows": "Label."},
+                {"say": "Type", "shows": "Label of the type list (Text, Number, Date, Yes / no, Choice from a list, Rating…)."},
+                {"say": "Choices, one per line", "shows": "Only for Choice from a list."}
+              ]
+            },
+            {
+              "choice": "On an entry",
+              "texts": [
+                {"say": "On an entry", "shows": "Heading: how the field is drawn on an entry."},
+                {"say": "Show the name", "shows": "A tick box. When ticked, an entry shows “Mood: calm” instead of “calm”."},
+                {"say": "Shows [example]", "shows": "Under it: how a value will look, with the icon and name if chosen."},
+                {"say": "Icon", "shows": "Label of the icon choice."},
+                {"say": "Choose…", "shows": "When there is no icon. Opens the icon picker; read out as “Choose an icon”."},
+                {"say": "Change the icon", "shows": "Read out by screen readers for the icon once one is chosen."},
+                {"say": "No icon", "shows": "Beside a chosen icon. Takes it away."}
+              ]
+            },
+            {
+              "choice": "Offered in",
+              "texts": [
+                {"say": "Offered in", "shows": "Heading."},
+                {"say": "Every notebook", "shows": "First choice."},
+                {"say": "Chosen notebooks, and the notebooks inside them", "shows": "Second choice; shows the notebooks to tick."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Add field", "shows": "When adding."},
+            {"say": "Save", "shows": "When editing."},
+            {"say": "Cancel", "shows": "Closes."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Make the container bigger",
+      "howToGetThere": "Settings › Storage › Make the container bigger…",
+      "states": ["make-bigger"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Make the container bigger", "shows": "Title."},
+            {"say": "Give every journal in this container more room. It can be made larger, never smaller.", "shows": "Under it."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "New size",
+              "texts": [
+                {"say": "New container size", "shows": "Label of the slider."},
+                {"say": "Now, [size]", "shows": "At the start of the slider."},
+                {"say": "Move the slider to choose a larger size.", "shows": "Until a larger size is chosen."},
+                {"say": "About [size]", "shows": "Heading of the summary once a size is chosen."},
+                {"say": "This journal: [size] → [size], room for about [number] more written entries or [number] more photos", "shows": "First line."},
+                {"say": "Any other journal in it: the same increase", "shows": "Second line."},
+                {"say": "File on disk: about [size] → about [size]", "shows": "Third line."},
+                {"say": "Free space needed: about [size]", "shows": "Fourth line."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Before",
+          "texts": [
+            {"say": "It takes a few minutes. If it stops part-way, the container stays as it was. When it finishes, this journal locks and opens again with your password.", "shows": "Above the buttons."},
+            {"say": "Increase size…", "shows": "Opens the password window."},
+            {"say": "Cancel", "shows": "Closes."}
+          ]
+        },
+        {
+          "section": "Progress (window)",
+          "texts": [
+            {"say": "Increasing the container size", "shows": "Title."},
+            {"say": "Wrenmi Journal is building a larger container and moving every journal into it. This can take a few minutes.", "shows": "Under it."},
+            {"say": "Building the larger container", "shows": "The step."},
+            {"say": "The larger container is built beside the one you have and only replaces it once it is complete, so if something stops it anyway, your container is left as it was.", "shows": "At the foot."}
+          ]
+        },
+        {
+          "section": "Afterwards (notice on the door)",
+          "texts": [
+            {"say": "Container size increased", "shows": "Title."},
+            {"say": "The container is now [size], and each journal in it holds about [size].", "shows": "Under it."},
+            {"say": "The container as it was is kept beside it, with “.previous” on the end of its name.", "shows": "Added when the previous container is kept."},
+            {"say": "Container size not changed", "shows": "Title when it failed."},
+            {"say": "Nothing was changed, and your journal is locked. Unlock it with your password.", "shows": "Under it."},
+            {"say": "This drive is formatted as FAT32, which cannot hold a file larger than 4 GB.", "shows": "Before that, when the drive is FAT32."},
+            {"say": "This drive is formatted as exFAT or FAT32, as most USB sticks are. On Windows, that format cannot swap in the bigger container file while another program has it open: another copy of Wrenmi Journal, or a backup, sync or antivirus program reading it. Close that program and try again, or move the container to a drive formatted as NTFS, which does not have this limit.", "shows": "Before that, on Windows, when another program had the container open on such a drive."},
+            {"say": "That password did not open this journal.", "shows": "When the password is wrong."},
+            {"say": "The password could not be checked. Try again.", "shows": "When it cannot be checked."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Reset or delete this journal",
+      "howToGetThere": "Settings › Advanced › Maintenance › Delete journal › Reset or delete journal… — a page of its own, not listed in the rail",
+      "states": ["destroy-journal", "erase-journal"],
+      "sections": [
+        {
+          "section": "Page",
+          "texts": [
+            {"say": "Reset or delete this journal", "shows": "The page's title, under Maintenance in the crumbs."},
+            {"say": "Reset this journal, or delete it completely.", "shows": "Under the title."},
+            {"say": "What to do with this journal", "shows": "Read out by screen readers as the name of the two choices."},
+            {"say": "Reset this journal", "shows": "The first of two cards side by side, chosen when the page opens: a circling-arrows mark in a tile at its top left, its radio at the top right, the name, and its line. The chosen card is drawn red."},
+            {"say": "All entries, notebooks, images, tags and settings are erased, but the journal remains and opens with the same password.", "shows": "Its line."},
+            {"say": "Delete this journal completely", "shows": "The second card, with a bin mark; drawn red when chosen."},
+            {"say": "The journal and its password are gone for good, and the password will open nothing afterwards.", "shows": "Its line."},
+            {"say": "This cannot be undone.", "shows": "In red, in bold."},
+            {"say": "Cancel", "shows": "Back to Maintenance, with nothing done; in the accent colour, first of the two buttons."},
+            {"say": "Reset journal…", "shows": "The button in red while Reset is chosen; “Delete journal…” while Delete completely is chosen. Opens the password modal."}
+          ]
+        },
+        {
+          "section": "The password modal, in red",
+          "texts": [
+            {"say": "Reset this journal", "shows": "Its title; “Delete this journal completely” for the other choice."},
+            {"say": "Everything in this journal will be permanently erased. It stays, empty.", "shows": "Under it, the first sentence in bold, in red; for a delete, “This journal and its password will be gone for good. The password will open nothing.”"},
+            {"say": "Journal password", "shows": "Label of the password box."},
+            {"say": "Type RESET JOURNAL to confirm", "shows": "Label of the box that must hold those words exactly; “Type DELETE JOURNAL to confirm” for a delete. The one does not open the other."},
+            {"say": "Reset journal", "shows": "Confirms, in red, greyed until the password and the words are typed; “Delete journal” for a delete. “Resetting…” or “Deleting…” while busy."},
+            {"say": "Cancel", "shows": "Closes the modal, back on the page."}
+          ]
+        },
+        {
+          "section": "Progress and afterwards",
+          "texts": [
+            {"say": "Resetting this journal", "shows": "Title of the progress window; “Deleting this journal” for a delete."},
+            {"say": "Wrenmi Journal is erasing everything in this journal and leaving it empty.", "shows": "Under it; for a delete, “Wrenmi Journal is deleting this journal and its password.”"},
+            {"say": "Erasing entries, notebooks, images and settings", "shows": "The step; for a delete, “Erasing the journal”."},
+            {"say": "Journal reset", "shows": "Notice title on the door afterwards; “Journal deleted” after a delete."},
+            {"say": "This journal is empty. It opens with the same password as before.", "shows": "Under “Journal reset”."},
+            {"say": "This journal and its password are gone. The password no longer opens anything.", "shows": "Under “Journal deleted”."},
+            {"say": "Nothing was erased. Check the password and try again.", "shows": "In the modal when the password is wrong; the password box is emptied."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Remove Wrenmi Journal data from this computer?",
+      "howToGetThere": "Settings › Advanced › Maintenance › This computer › Remove local Wrenmi Journal data…",
+      "states": ["leave-machine"],
+      "sections": [
+        {
+          "section": "Question",
+          "texts": [
+            {"say": "Remove Wrenmi Journal data from this computer?", "shows": "Title; also read out by screen readers."},
+            {"say": "This removes Wrenmi Journal’s local application data from this computer and then closes the application.", "shows": "Under it."},
+            {"say": "Your container is not deleted or changed.", "shows": "Under it."},
+            {"say": "Only the Wrenmi Journal data listed here is removed. Wrenmi Journal cannot remove anything listed below it.", "shows": "Above the list of what is removed."},
+            {"say": "Wrenmi Journal will close when finished. If you open it again, new local app data will be created. Use this when you no longer want Wrenmi Journal’s local app data left on this computer.", "shows": "Under the list."},
+            {
+              "group": "What happens to the folder",
+              "shows": "Under that.",
+              "oneAtATime": [
+                {"say": "Wrenmi Journal’s own folder on this machine is deleted as it closes.", "shows": "Normally."},
+                {"say": "This is a development build, whose folder is shared with other unpackaged Electron applications, so its named files are removed and the folder itself is left alone.", "shows": "In a development build."}
+              ]
+            },
+            {"say": "Wrenmi Journal closes when this finishes. The folder cannot be removed while it is in use.", "shows": "Under that."},
+            {"say": "If you want this every time, do not leave the record to be removed: run Wrenmi Journal portably, so it is never written.", "shows": "At the end."},
+            {"say": "Cancel", "shows": "Closes."},
+            {"say": "Remove and close Wrenmi Journal", "shows": "Confirms; “Removing…” while working."},
+            {"say": "Removing…", "shows": "While working."}
+          ]
+        }
+      ]
+    }
+  ]
+}

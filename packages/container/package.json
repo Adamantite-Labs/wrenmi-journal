@@ -1,0 +1,69 @@
+{
+  "name": "@wrenmi/container",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Container format, slot addressing and the SQLite VFS addon.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./lock": {
+      "source": "./src/lock.ts",
+      "types": "./dist/lock.d.ts",
+      "default": "./dist/lock.js"
+    },
+    "./core-dumps": {
+      "source": "./src/core-dumps.ts",
+      "types": "./dist/core-dumps.d.ts",
+      "default": "./dist/core-dumps.js"
+    },
+    "./clipboard": {
+      "source": "./src/clipboard.ts",
+      "types": "./dist/clipboard.d.ts",
+      "default": "./dist/clipboard.js"
+    },
+    "./exit-removal": {
+      "source": "./src/exit-removal.ts",
+      "types": "./dist/exit-removal.d.ts",
+      "default": "./dist/exit-removal.js"
+    },
+    "./testing": {
+      "source": "./src/fido2.testing.ts",
+      "types": "./dist/fido2.testing.d.ts",
+      "default": "./dist/fido2.testing.js"
+    },
+    "./key-access": {
+      "source": "./src/key-access.ts",
+      "types": "./dist/key-access.d.ts",
+      "default": "./dist/key-access.js"
+    },
+    "./secure-memory": {
+      "source": "./src/secure-memory.ts",
+      "types": "./dist/secure-memory.d.ts",
+      "default": "./dist/secure-memory.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "build:addon": "bash ../../scripts/build-fido-deps.sh && node ../../scripts/build-addon.mjs && node ../../scripts/verify-addon-imports.mjs",
+    "calibrate": "node scripts/calibrate.mjs",
+    "cli": "node ../../packages/container/dist/cli.js"
+  },
+  "dependencies": {
+    "@wrenmi/core": "*",
+    "@noble/ciphers": "2.4.0"
+  },
+  "bin": {
+    "wrenmi-container": "./dist/cli.js"
+  }
+}

@@ -1,0 +1,663 @@
+{
+  "area": "First run and unlocking",
+  "screens": [
+    {
+      "screen": "The door: choosing a file",
+      "howToGetThere": "Start Wrenmi Journal. This is the first thing anyone sees, new or returning.",
+      "states": ["door-no-file"],
+      "sections": [
+        {
+          "section": "While the app starts",
+          "texts": [
+            {"say": "Starting…", "shows": "For a moment while Wrenmi Journal starts, before the door appears."}
+          ]
+        },
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Wrenmi", "shows": "Always, large, at the top of the door."},
+            {"say": "Your data. Under your control.", "shows": "Always, under the name. A claim about where the data is: on this computer, not on a server."},
+            {"say": "Open your journal", "shows": "Not visible here: read out by screen readers, so they know what this screen is for. Becomes the visible heading once a file is chosen."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "Open a container that already exists",
+              "texts": [
+                {"say": "Open an existing container…", "shows": "Always. The first of two large tiles. Opens the system’s file chooser."}
+              ]
+            },
+            {
+              "choice": "Make a new container",
+              "texts": [
+                {"say": "Create a new container…", "shows": "Always. The second tile. Starts the three-step setup."}
+              ]
+            },
+            {
+              "choice": "Typing a path (rare)",
+              "texts": [
+                {"say": "Container", "shows": "Only in a build that cannot open the system’s file chooser. Label above a box where the file’s path is typed instead."},
+                {"say": "path to your container", "shows": "Grey hint inside that box until something is typed."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Foot of the left rail",
+          "texts": [
+            {"say": "Nothing is open", "shows": "Always on the door, at the bottom of the left rail. The state of the app, the only status this screen can truthfully report."},
+            {"say": "Wrenmi Journal · v[version]", "shows": "Always, at the foot of the door and of every setup page. Which version this is, e.g. “Wrenmi Journal · v1.0.0”."}
+          ]
+        },
+        {
+          "section": "Check for updates, at the foot of the page",
+          "texts": [
+            {"say": "Check for updates", "shows": "Always. Asks GitHub which version is the latest. Becomes Checking… while it waits."},
+            {"group": "The answer", "shows": "After pressing it.", "oneAtATime": [
+              {"say": "You have the latest version.", "shows": "Nothing newer is out."},
+              {"say": "Version [version] is available. You have [version].", "shows": "A newer version is out."},
+              {"say": "Could not check.", "shows": "GitHub did not answer, or its answer was not a version."}
+            ]},
+            {"say": "Open download page", "shows": "With a newer version, or when it could not check. Opens the browser."},
+            {"say": "Copy link", "shows": "Beside it. Copies the page’s address."},
+            {"group": "After Copy link", "shows": "Beside the button.", "oneAtATime": [
+              {"say": "Link copied.", "shows": "The address is on the clipboard."},
+              {"say": "Could not copy.", "shows": "The clipboard could not be written."}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "The door: opening with a security key",
+      "howToGetThere": "On the door, tick Use a security key, type a password and press Open.",
+      "states": ["door-security-key"],
+      "sections": [
+        {
+          "section": "Window",
+          "texts": [
+            {"say": "Open with your security key", "shows": "Title."},
+            {"say": "Plug your security key into a USB port.", "shows": "First step; Found your Token2 key. Keep it plugged in. once it is found."},
+            {"say": "No security key found.", "shows": "With Try again, when none is plugged in."},
+            {"say": "Enter your security key’s PIN: the one you set on the key, not your password.", "shows": "Second step, only for a key with a PIN."},
+            {"say": "When it blinks: Touch the button on your Token2 key.", "shows": "Last step; in bold while the key waits. The words fit the key in hand."},
+            {"say": "Security key PIN", "shows": "Field, with: The PIN you set on the security key itself, not your password."},
+            {"say": "Continue", "shows": "Button, with Cancel."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "The door: password",
+      "howToGetThere": "On the door, Choose a file and pick a container. Also what is seen after locking.",
+      "states": ["door-file-chosen", "door-wrong-password", "door-locked"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Open your journal", "shows": "Always once a file is chosen. Title above the password."}
+          ]
+        },
+        {
+          "section": "The chosen file",
+          "texts": [
+            {"say": "Choose a different file", "shows": "Always, above the file name. Goes back to the two tiles and forgets the file."},
+            {"say": "[file name]", "shows": "Always. The container’s file name only, never the folder it is in."},
+            {"say": "Wrenmi Journal will close at [time] if it stays locked.", "shows": "Only after Wrenmi Journal locked itself and is set to quit if it stays locked (Settings › Password & locking). Says when it will close."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "Password",
+              "texts": [
+                {"say": "Password", "shows": "Always. Label above the password box."},
+                {
+                  "group": "Eye button in the password box",
+                  "shows": "Read out by screen readers and shown on hover. Says what pressing it will do.",
+                  "oneAtATime": [
+                    {"say": "Show password", "shows": "While the password is hidden, which is how it always starts."},
+                    {"say": "Hide password", "shows": "While the password is visible."}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Button",
+          "texts": [
+            {
+              "group": "Open button",
+              "shows": "Always. Greyed out until a password is typed.",
+              "oneAtATime": [
+                {"say": "Open", "shows": "Ready to try the password."},
+                {"say": "Opening…", "shows": "While the password is being checked."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "While opening",
+          "texts": [
+            {"say": "Unlocking…", "shows": "While the password is being checked, under a moving band. Explains the wait, and that the wait itself gives nothing away."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "Did not open.", "shows": "After a password that opens nothing, in red. Deliberately the same message for a wrong password, a damaged file or a file that is not a container, so the screen never reveals which."},
+            {"say": "This journal was changed by a newer version of Wrenmi Journal. Update Wrenmi Journal to open it.", "shows": "After the right password, when a newer version changed the journal in a way this one must not write to. Only the right password reaches it, so it tells nobody without one anything."}
+          ]
+        },
+        {
+          "section": "Notice after locking (floating, bottom of the window)",
+          "texts": [
+            {"say": "Journal locked", "shows": "Every time the journal locks. Fades after ten seconds; the close button removes it sooner."},
+            {
+              "group": "Why it locked",
+              "shows": "Under “Journal locked” when Wrenmi Journal locked by itself, so people can tell which setting did it. Not shown when they pressed Lock.",
+              "oneAtATime": [
+                {"say": "Locked after [time] of inactivity.", "shows": "After the idle time set in Settings › Password & locking, e.g. “5 minutes”."},
+                {"say": "Locked after a period of inactivity.", "shows": "Same, when the time is not known."},
+                {"say": "Locked after [time] in another app.", "shows": "After being away in another app for the time set in Settings › Password & locking."},
+                {"say": "Locked while you were in another app.", "shows": "Same, when the time is not known."},
+                {"say": "Locked when the computer went to sleep.", "shows": "When the computer slept and the setting to lock on sleep is on."},
+                {"say": "Locked when the screen locked.", "shows": "When the computer’s screen locked and the setting to lock with it is on."}
+              ]
+            },
+            {"say": "Dismiss", "shows": "Read out by screen readers and shown on hover, for the × on the notice."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Creating a new container: the frame around every step",
+      "howToGetThere": "Door › Create a new container…",
+      "states": [],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "New container", "shows": "On every step, at the top."},
+            {"say": "Loading…", "shows": "For a moment while the size options load."},
+            {"say": "Could not load the sizing options.", "shows": "Only if the size options fail to load. With Back underneath to leave."}
+          ]
+        },
+        {
+          "section": "Step bar (left side)",
+          "texts": [
+            {"say": "Steps", "shows": "Not visible: read out by screen readers as the name of the step list."},
+            {"say": "Container", "shows": "Step 1’s name. Can be clicked to go back to it."},
+            {"say": "Journals", "shows": "Step 2’s name. Can be clicked once step 1 is done."},
+            {"say": "Review", "shows": "Step 3’s name. Can be clicked once steps 1 and 2 are done."}
+          ]
+        },
+        {
+          "section": "Buttons (bottom, every step)",
+          "texts": [
+            {"say": "Back", "shows": "On steps 2 and 3. Returns one step; nothing typed is lost."},
+            {"say": "Next", "shows": "On steps 1 and 2. Greyed out until the step is filled in: a save location on step 1, matching passwords on step 2."},
+            {"say": "Create container", "shows": "On step 3 instead of Next. Greyed out until the promise to have saved the passwords is ticked. Starts creating the file."},
+            {"say": "Cancel", "shows": "On every step. Leaves without creating anything."}
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "Close the journal you have open before creating another container.", "shows": "Only if creation is started while a journal is open."},
+            {"say": "The container could not be created. Check that the file does not already exist and that there is room on the disk.", "shows": "Only if creating the file fails."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Creating a new container, step 1 of 3: Container",
+      "howToGetThere": "Door › Create a new container…",
+      "states": ["create-container-size", "create-container-size-chosen", "create-container-place"],
+      "sections": [
+        {
+          "section": "Intro",
+          "texts": [
+            {"say": "A container is a single file that holds one or more journals. Each journal has its own password and opens separately.", "shows": "Always, at the top. What a container is. “a single file” is in bold."},
+            {"say": "The container does not reveal what is inside it, which app created it, or how many journals it contains.", "shows": "Always, under the first line."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "Size",
+              "texts": [
+                {"say": "Choose a size", "shows": "Always. Heading above four size cards."},
+                {"say": "How much room the container has. Each journal gets the same share of it.", "shows": "Always, under the heading."},
+                {"say": "Recommended", "shows": "A small tag on the card Wrenmi Journal suggests (Everyday)."},
+                {"say": "Simple", "shows": "Name of the smallest preset card."},
+                {"say": "Mostly writing", "shows": "Under “Simple”: what it suits."},
+                {"say": "Everyday", "shows": "Name of the middle preset card, the recommended one."},
+                {"say": "Writing, photos and documents", "shows": "Under “Everyday”."},
+                {"say": "Archive", "shows": "Name of the largest preset card."},
+                {"say": "Lots of photos and files", "shows": "Under “Archive”."},
+                {"say": "A file of about [size]", "shows": "On each preset card: how big the file will be, e.g. “A file of about 500 MB”."},
+                {"say": "[size] per journal", "shows": "On the line under it: how much each journal gets, e.g. “117 MB per journal”."},
+                {"say": "Custom", "shows": "Name of the fourth card, which has a slider."},
+                {"say": "Pick the size yourself", "shows": "Under “Custom”."},
+                {"say": "Container size", "shows": "Label of the slider on the Custom card; also read out by screen readers. Each stop is read out as its size."},
+                {"say": "You can make it larger at any time, but never smaller.", "shows": "Always, as the title of a blue information box under the cards."},
+                {"say": "Start with what suits you now and increase it whenever you need more space. Each journal has its own space, so adding journals never takes room from the others.", "shows": "Always, inside that box."}
+              ]
+            },
+            {
+              "choice": "What the chosen size gives",
+              "texts": [
+                {"say": "[size name] at a glance", "shows": "Always, heading of a short list for the card that is chosen, e.g. “Everyday: what you get”."},
+                {"say": "File on disk: about [size]", "shows": "First line of that list."},
+                {"say": "Each journal: [size], about [number] written entries", "shows": "Second line."},
+                {"say": "Journals: up to [number], each with its own space", "shows": "Third line; the number is 3."},
+                {"say": "Photos: about [number] at the default image quality, or [number] kept at full size", "shows": "Fourth line."}
+              ]
+            },
+            {
+              "choice": "Where to save it",
+              "texts": [
+                {"say": "Save to", "shows": "Always. Heading of the save-location card."},
+                {"say": "No location selected", "shows": "Until a place is chosen."},
+                {"say": "Select save location…", "shows": "Until a place is chosen. Opens the system’s save dialog."},
+                {"say": "Select different save location…", "shows": "Once a place is chosen, instead of the button above."},
+                {"say": "File name", "shows": "Label above the chosen file name, once a place is chosen."},
+                {"say": "where to create it", "shows": "Grey hint in the path box, in a build that cannot open the save dialog."},
+                {"say": "[size] container", "shows": "Beside the file name: the size it will be, e.g. “500 MB container”."},
+                {
+                  "group": "Status of the chosen place",
+                  "shows": "Beside the file name, once a place is chosen. Changes as Wrenmi Journal checks it.",
+                  "oneAtATime": [
+                    {"say": "Checking this place", "shows": "While it checks."},
+                    {"say": "Ready to save", "shows": "When the place is fine."},
+                    {"say": "Not checked", "shows": "When the place could not be checked in advance."},
+                    {"say": "Cannot save here", "shows": "When the place will not work. Next stays greyed out."}
+                  ]
+                },
+                {
+                  "group": "Line under the status",
+                  "shows": "Under the status: the detail.",
+                  "oneAtATime": [
+                    {"say": "Making sure the name is free and there is room for the file.", "shows": "While checking."},
+                    {"say": "Name available · [size] free on this disk", "shows": "When the place is fine."},
+                    {"say": "Name available. This system did not report how much room the disk has.", "shows": "When fine but the free space is unknown."},
+                    {"say": "This place could not be checked in advance. Creating may still work.", "shows": "When the place could not be checked."},
+                    {"say": "A file with this name already exists in this location.", "shows": "When the name is taken."},
+                    {"say": "This folder cannot be written to.", "shows": "When the folder is read-only."},
+                    {"say": "This drive is formatted as FAT32, which cannot hold a file larger than 4 GB, and this container can be up to [size]. Choose a smaller size, or another drive.", "shows": "When the drive is FAT32 and the size is over 4 GB."},
+                    {"say": "Not enough free disk space. A [size] container needs up to [size], and about [size] is free here.", "shows": "When the disk does not have room."},
+                    {"say": "This build cannot open a file dialog.", "shows": "In a build without a system save dialog."}
+                  ]
+                }
+              ]
+            },
+            {
+              "choice": "The file name",
+              "texts": [
+                {
+                  "group": "Advice about the ending",
+                  "shows": "Only when the name chosen ends in something like .pdf or .zip.",
+                  "oneAtATime": [
+                    {"say": "A container is not a [ending]. A file whose name and contents disagree stands out; a name that claims nothing is safer.", "shows": "When the ending names a real format, e.g. “.pdf”."},
+                    {"say": "A container needs no file extension.", "shows": "When the ending is harmless but unnecessary."}
+                  ]
+                },
+                {"say": "Name can be anything. No file extension is required.", "shows": "Always, under the save location."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Creating a new container, step 2 of 3: Journals",
+      "howToGetThere": "Door › Create a new container… › choose a size and where to save › Next",
+      "states": ["create-container-journals", "create-container-weak-password", "create-container-two-journals"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Journals", "shows": "Always. Title of this step."}
+          ]
+        },
+        {
+          "section": "Intro",
+          "texts": [
+            {"say": "Each journal has its own password. The password you enter determines which journal opens.", "shows": "Always, under the title. The core idea: one file, several journals, and the password alone decides which opens."},
+            {"say": "Wrenmi Journal does not store which password belongs to which journal.", "shows": "Always, in grey under the intro."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "Each journal (only with more than one)",
+              "texts": [
+                {"say": "Journal [number]", "shows": "Only after “Add another journal” is pressed. Each journal’s password boxes get a frame with this title, numbered in the order they were added."},
+                {"say": "Remove journal", "shows": "Only with more than one journal. A button inside each frame that removes it from the list."}
+              ]
+            },
+            {
+              "choice": "Password",
+              "texts": [
+                {"say": "Password", "shows": "Always. Label above the first box."},
+                {"say": "Show password", "shows": "Read out by screen readers and shown on hover, for the eye button in the box. Passwords start hidden."},
+                {"say": "Hide password", "shows": "Same button, once the password is visible."},
+                {
+                  "group": "Strength rating",
+                  "shows": "Under the password box as soon as anything is typed, updating with every key. One rating with its explanation beside it. Advice only: it never stops anyone continuing.",
+                  "oneAtATime": [
+                    {"say": "Very weak · Easy to guess", "shows": "Could be cracked in under a month."},
+                    {"say": "Weak · Could be guessed", "shows": "Under 5 years."},
+                    {"say": "Fair · Hard to guess", "shows": "Under 100 years."},
+                    {"say": "Strong · Very hard to guess", "shows": "Under a million years."},
+                    {"say": "Very strong · Extremely hard to guess", "shows": "A million years or more."}
+                  ]
+                }
+              ]
+            },
+            {
+              "choice": "Confirm password",
+              "texts": [
+                {"say": "Confirm password", "shows": "Always. Label above the second box, where the password is typed again to catch typos."},
+                {"say": "These passwords do not match.", "shows": "Only once something is typed here and it differs from the first box. In red, under this box, and read out by screen readers. Gone as soon as they match. While it shows, Next cannot be pressed."}
+              ]
+            },
+            {
+              "choice": "More journals",
+              "texts": [
+                {"say": "Add another journal", "shows": "While there are fewer than 3 journals. Adds another pair of password boxes."},
+                {"say": "A container holds up to 3 journals.", "shows": "Under that button, so the limit is known before it is reached."},
+                {"say": "A container holds up to [number] journals.", "shows": "Once there are 3 journals, instead of the button and the line above."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Each journal's key and recovery words",
+          "texts": [
+            {"say": "Recovery words", "shows": "A switch beside each journal's passwords, off, with a list mark. Turning it on shows the words and asks for three back; cancelling leaves it off."},
+            {"say": "Open this journal if you forget the password. Optional, but recommended.", "shows": "Under its name."},
+            {"say": "24 words, checked", "shows": "A chip with a tick, once the words are typed back."},
+            {"say": "Security key", "shows": "A switch under the words, off, with a key mark, whether a key is plugged in or not. Turning it on opens Set up a security key; cancelling leaves it off."},
+            {"say": "Needed with the password to open this journal.", "shows": "Under its name."},
+            {"say": "Enter a key name (optional)", "shows": "In Set up a security key, once the key is found, under its PIN. Placeholder: For example: Office, or Backup key. Under it: So you can tell your keys apart. Kept inside this journal."},
+            {"say": "[name] ([model])", "shows": "A chip with a tick once the key is set up, as Office (Token2 key); the model alone, capitalised, without a name."},
+            {"say": "Change", "shows": "A link beside the chip: sets the key up again, its name filled in."},
+            {"say": "If this key is lost, this journal cannot be opened. Turn on recovery words, or add a second key in Settings after creating it.", "shows": "In the warning colour with a warning mark, across the foot of the journal's card, while the key is on and the words are off."},
+            {"say": "Turn off recovery words?", "shows": "Asked when the words' switch is turned off. The 24 words you were shown will not open this journal. If you turn them on again, you will get new words. Keep recovery words (focused, and Escape) and Turn off."},
+            {"say": "Turn off the security key?", "shows": "Asked when the key's switch is turned off. This journal will open with its password alone. Nothing is changed on the key itself. To use it again, you set it up again. Keep the key (focused, and Escape) and Turn off."},
+            {"say": "A journal that requires a key opens only with its password and that key, or its recovery words. To add backup keys, open the journal afterwards and add them in Settings.", "shows": "Once any journal has a key."}
+          ]
+        },
+        {
+          "section": "Help text",
+          "texts": [
+            {"say": "You can add more journals later. A journal added later starts its history on the day it is added.", "shows": "Always. So nobody feels they must create every journal now."}
+          ]
+        },
+        {
+          "section": "Warning",
+          "texts": [
+            {"say": "Passwords cannot be recovered", "shows": "Always. Heading of the warning box at the bottom, with a warning icon."},
+            {"say": "There is no password reset or recovery service. If you forget a journal password and it has no recovery words, nobody (including the makers of Wrenmi Journal) can open that journal.", "shows": "Always, inside the warning box. Said where the password is chosen."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Creating a new container, step 3 of 3: Review, then save passwords",
+      "howToGetThere": "Door › Create a new container… › size › Continue › place › Continue › passwords › Continue; 3.2 is one more Continue",
+      "states": ["create-container-review", "create-container-passwords"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "3.1 Review configuration", "shows": "Always. First pill under the step bar; pressable from 3.2."},
+            {"say": "3.2 Save passwords and create", "shows": "Always. Second pill under the step bar."},
+            {"say": "Review", "shows": "On 3.1. Title of the page."},
+            {"say": "Check the details below before continuing.", "shows": "On 3.1, under the title."}
+          ]
+        },
+        {
+          "section": "Before you create it",
+          "texts": [
+            {"say": "Before you create it", "shows": "On 3.1. Title of a blue information box under the summary."},
+            {
+              "group": "First point",
+              "shows": "First line in the box.",
+              "oneAtATime": [
+                {"say": "The journal opens with its password.", "shows": "With one journal."},
+                {"say": "Each journal opens with its own password.", "shows": "With more than one."}
+              ]
+            },
+            {"say": "Wrenmi Journal cannot reset lost passwords.", "shows": "Second line in the box."},
+            {"say": "You will save the password(s) on the next screen.", "shows": "Third line: “password” for one journal, “passwords” for several."}
+          ]
+        },
+        {
+          "section": "Summary",
+          "texts": [
+            {"say": "File", "shows": "Always. First row: the chosen file name."},
+            {"say": "Size", "shows": "Always. Second row: the size name and figure, e.g. “Custom · about 100 MB”."},
+            {"say": "[size name] · about [size]", "shows": "The value in the Size row."},
+            {"say": "Journals", "shows": "Always. Third row."},
+            {
+              "group": "How many journals",
+              "shows": "The value in the Journals row.",
+              "oneAtATime": [
+                {"say": "one journal", "shows": "With one journal."},
+                {"say": "[number] journals", "shows": "With more than one, e.g. “2 journals”."}
+              ]
+            },
+            {"say": "not chosen", "shows": "In the File or Size row, only if that was somehow left empty."},
+            {"say": "Change", "shows": "A link at the end of each row. Goes back to the step that set it."}
+          ]
+        },
+        {
+          "section": "Save your passwords",
+          "texts": [
+            {
+              "group": "Heading",
+              "shows": "Always, with a warning icon.",
+              "oneAtATime": [
+                {"say": "Save your password", "shows": "With one journal."},
+                {"say": "Save your passwords", "shows": "With more than one."}
+              ]
+            },
+            {"say": "This is the last time your password will be shown.", "shows": "Always, in bold. “passwords” with more than one journal."},
+            {"say": "Wrenmi Journal cannot reset or recover it. Without a journal’s password, that journal cannot be opened.", "shows": "Always. “them” with more than one journal."},
+            {"say": "Save it now in a password manager, or write it down and keep it somewhere safe.", "shows": "Always. “them” with more than one journal."},
+            {
+              "group": "Reveal buttons",
+              "shows": "The passwords are hidden as dots until revealed. Revealing is never remembered.",
+              "oneAtATime": [
+                {"say": "Show all", "shows": "With more than one journal, above the list, while any are hidden."},
+                {"say": "Hide all", "shows": "Same button, once every password is shown."},
+                {"say": "Show", "shows": "Beside each password while it is hidden."},
+                {"say": "Hide", "shows": "Beside each password while it is shown."}
+              ]
+            },
+            {"say": "Show journal [number]", "shows": "Read out by screen readers for each Show button, with more than one journal. “Hide journal [number]” once shown."},
+            {"say": "Journal [number]", "shows": "Above each journal's three lines."},
+            {"say": "Password", "shows": "First line: the password as dots, with Show beside it."},
+            {"say": "Recovery words", "shows": "Second line: Yes or No."},
+            {"say": "Security key", "shows": "Third line: No, Yes, or Yes with the key's name, e.g. “Yes, “Office””."}
+          ]
+        },
+        {
+          "section": "Choices",
+          "choices": [
+            {
+              "choice": "The promise",
+              "texts": [
+                {"say": "I have saved this password somewhere safe.", "shows": "Always. A tick box; Create container stays greyed out until it is ticked. “these passwords” with more than one journal."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Before creating",
+          "texts": [
+            {"say": "Creating this [size] container may take a few minutes. Once creation starts, it cannot be cancelled.", "shows": "Always, above the buttons. The size is left out if none was chosen."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Creating your container: progress",
+      "howToGetThere": "Review step › tick the promise › Create container",
+      "states": ["create-container-progress"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Creating your container", "shows": "Always while the file is being written."},
+            {"say": "This may take a few minutes.", "shows": "Always, under the title."}
+          ]
+        },
+        {
+          "section": "Progress",
+          "texts": [
+            {
+              "group": "Progress line",
+              "shows": "Above the progress bar.",
+              "oneAtATime": [
+                {"say": "Preparing your container…", "shows": "Before anything has been written."},
+                {"say": "Writing the container: [percent]%", "shows": "While writing, with how far along it is."}
+              ]
+            },
+            {"say": "Setting up journal [number] of [number]. Each one is slow on purpose.", "shows": "While the journals inside are being set up, after writing."},
+            {"say": "Writing the container file", "shows": "Not visible: read out by screen readers as the name of the progress bar."},
+            {"say": "Wrenmi Journal is preparing your container and writing it to disk.", "shows": "Under the bar, while preparing; gone once writing starts."}
+          ]
+        },
+        {
+          "section": "Warning",
+          "texts": [
+            {"say": "Keep this window open until creation finishes.", "shows": "Always."},
+            {"say": "What is happening?", "shows": "Always, a fold-out question."},
+            {"say": "Wrenmi Journal writes the full container during creation. This helps avoid revealing useful information about what is stored inside.", "shows": "Inside that fold-out, once opened."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Container created",
+      "howToGetThere": "Wait for creation to finish",
+      "states": ["create-container-done"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Container created", "shows": "Always, once the file is written."}
+          ]
+        },
+        {
+          "section": "Summary",
+          "texts": [
+            {
+              "group": "First line: the journals",
+              "shows": "First of two summary lines, with an icon.",
+              "oneAtATime": [
+                {"say": "[number] journals", "shows": "With more than one journal, e.g. “2 journals”."},
+                {"say": "a journal", "shows": "With one journal."}
+              ]
+            },
+            {
+              "group": "Under it",
+              "shows": "Under the first line.",
+              "oneAtATime": [
+                {"say": "Each opens with its own password", "shows": "With more than one journal."},
+                {"say": "Created in this container", "shows": "With one journal."}
+              ]
+            },
+            {"say": "Room for about [number] entries", "shows": "Second summary line: how much each journal holds, roughly."},
+            {
+              "group": "Under it",
+              "shows": "Under the second line.",
+              "oneAtATime": [
+                {"say": "In each journal", "shows": "With more than one journal."},
+                {"say": "Plenty of space to write", "shows": "With one journal."}
+              ]
+            },
+            {
+              "group": "A journal with a key and no recovery words",
+              "shows": "Under the summary, only when one was made so.",
+              "oneAtATime": [
+                {"say": "This journal has a security key and no recovery words. To add a backup key, open the journal and go to Settings › Keys & recovery.", "shows": "With one journal."},
+                {"say": "[Journal 1 and Journal 2] has/have a security key and no recovery words. To add a backup key, open it/each and go to Settings › Keys & recovery.", "shows": "With more than one journal, naming those."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Long-term access",
+          "texts": [
+            {"say": "Long-term access", "shows": "Always. Heading of a section about reading the file without Wrenmi Journal, years from now."},
+            {"say": "Wrenmi Journal uses a documented file format. If you ever need it, you can save the format notes needed to open this container without Wrenmi Journal. Keep a copy somewhere other than beside the container.", "shows": "Always, under the heading."},
+            {"say": "Copy format documentation", "shows": "Always. Copies the format notes."},
+            {"say": "Save as text file…", "shows": "Always. Saves the format notes to a file."},
+            {
+              "group": "After pressing one of them",
+              "shows": "Beside the buttons, briefly.",
+              "oneAtATime": [
+                {"say": "Copied.", "shows": "After a successful copy."},
+                {"say": "Saved.", "shows": "After a successful save."},
+                {"say": "It could not be copied. Open it below and select the text instead.", "shows": "When copying failed."},
+                {"say": "It could not be saved there. Try another place.", "shows": "When saving failed."}
+              ]
+            },
+            {"say": "View format documentation", "shows": "Always, a fold-out under the buttons that shows the format notes themselves."},
+            {"say": "WRENMI JOURNAL: OPENING A CONTAINER WITHOUT THE APPLICATION …", "shows": "Inside that fold-out: the full technical notes (a long plain-text document). Technical reference, not interface copy; review it separately if at all."},
+            {"say": "You can also find this later in Settings under Backup.", "shows": "Always, at the end of the section."}
+          ]
+        },
+        {
+          "section": "Next step",
+          "texts": [
+            {"say": "Open a journal", "shows": "Always. Heading of the last section."},
+            {
+              "group": "What to do next",
+              "shows": "Always, under the heading.",
+              "oneAtATime": [
+                {"say": "Nothing has been opened yet. Enter one of your journal passwords on the next screen. The password decides which journal opens.", "shows": "With more than one journal."},
+                {"say": "Nothing has been opened yet. Enter your journal password on the next screen.", "shows": "With one journal."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Continue", "shows": "Always. Goes to the door with the new file already chosen."},
+            {"say": "Close", "shows": "Always. Goes back to the door without choosing it."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Recovery words, asked once",
+      "howToGetThere": "Open a journal that has no recovery words, for the first time",
+      "states": ["recovery-offer"],
+      "sections": [
+        {
+          "section": "Dialog",
+          "texts": [
+            {"say": "Make recovery words?", "shows": "Always: the title."},
+            {"say": "A forgotten password cannot be reset. Recovery words are 24 words that open this journal without it, like a spare key.", "shows": "Always."},
+            {"say": "Now is a good time to make them. This is asked once.", "shows": "Always."},
+            {"say": "Not now", "shows": "Button: closes it, and it is not asked again."},
+            {"say": "Create recovery words", "shows": "Button: opens Settings › Keys & recovery at Recovery words, and it is not asked again."}
+          ]
+        }
+      ]
+    }
+  ]
+}

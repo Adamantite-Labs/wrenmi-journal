@@ -1,0 +1,122 @@
+appId: dev.wrenmi.journal
+productName: Wrenmi Journal
+copyright: ''
+
+directories:
+  output: build/dist
+  buildResources: build/packaging
+
+files:
+  - 'apps/desktop/dist/**/*'
+  - '!apps/desktop/dist/{e2e,catalogue}{,/**/*}'
+  - '!apps/desktop/dist/**/*.test.*'
+  - '!apps/desktop/dist/**/*.map'
+  - 'packages/ui/dist-web/**/*'
+  - 'package.json'
+  - 'apps/desktop/package.json'
+  - from: packages/api
+    to: node_modules/@wrenmi/api
+    filter: ['dist/**/*', '!dist/**/*.test.*', '!dist/**/*.map', 'package.json']
+  - from: packages/api-contract
+    to: node_modules/@wrenmi/api-contract
+    filter: ['dist/**/*', '!dist/**/*.test.*', '!dist/**/*.map', 'package.json']
+  - from: packages/container
+    to: node_modules/@wrenmi/container
+    filter: ['dist/**/*', '!dist/**/*.test.*', '!dist/**/*.testing.*', '!dist/**/*.harness.*', '!dist/**/*.tape.*', '!dist/cli.*', '!dist/**/*.map', 'package.json']
+  - from: packages/core
+    to: node_modules/@wrenmi/core
+    filter: ['dist/**/*', '!dist/**/*.test.*', '!dist/**/*.map', 'package.json']
+  - from: packages/db
+    to: node_modules/@wrenmi/db
+    filter: ['dist/**/*', '!dist/**/*.test.*', '!dist/**/*.map', 'package.json']
+  - from: node_modules/zod
+    to: node_modules/zod
+    filter: ['**/*', '!src{,/**/*}']
+  - from: node_modules/@noble
+    to: node_modules/@noble
+  - from: node_modules/@scure
+    to: node_modules/@scure
+  - from: node_modules/yjs
+    to: node_modules/yjs
+  - from: node_modules/lib0
+    to: node_modules/lib0
+  - from: node_modules/isomorphic.js
+    to: node_modules/isomorphic.js
+  - from: node_modules/temml
+    to: node_modules/temml
+extraResources:
+  - from: LICENSE
+    to: licences/LICENSE.txt
+  - from: LICENSE-EXCEPTION
+    to: licences/LICENSE-EXCEPTION.txt
+  - from: THIRD-PARTY-NOTICES.txt
+    to: licences/THIRD-PARTY-NOTICES.txt
+asarUnpack:
+  - '**/*.node'
+
+toolsets:
+  appimage: 1.0.3
+
+electronFuses:
+  runAsNode: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+
+publish: null
+
+afterSign: scripts/windows-layout.mjs
+
+win:
+  artifactName: 'Wrenmi-Journal-win.${ext}'
+  files:
+    - from: packages/container/build/Release
+      to: node_modules/@wrenmi/container/build/Release
+      filter: ['wrenmi_*.node', '!*_test.node']
+  target:
+    - target: zip
+      arch: x64
+  icon: apps/desktop/icons/wrenmi.png
+  extraFiles:
+    - from: packages/container/build/Release/wrenmi-key-access.exe
+      to: '${productName} Security Key.exe'
+mac:
+  extraResources:
+    - from: node_modules/electron/dist/LICENSE
+      to: licences/LICENSE.electron.txt
+    - from: node_modules/electron/dist/LICENSES.chromium.html
+      to: licences/LICENSES.chromium.html
+  files:
+    - from: packages/container/build/Release
+      to: node_modules/@wrenmi/container/build/Release
+      filter: ['wrenmi_*.node', '!*_test.node']
+  target:
+    - target: zip
+      arch: universal
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  notarize: false
+  artifactName: 'Wrenmi-Journal-universal-mac.${ext}'
+  x64ArchFiles: '**/*.node'
+  category: public.app-category.productivity
+  icon: apps/desktop/icons/wrenmi.png
+linux:
+  files:
+    - from: build/linux-addons/${arch}
+      to: node_modules/@wrenmi/container/build/Release
+      filter: ['wrenmi_*.node']
+  target:
+    - AppImage
+  artifactName: 'Wrenmi-Journal-${arch}.${ext}'
+  executableName: wrenmi-journal
+  category: Utility
+  icon: apps/desktop/icons/wrenmi.png
+  desktop:
+    entry:
+      MimeType: ''
+      X-AppImage-Integrate: 'false'
+      NoDisplay: 'true'
+
+appImage:
+  license: null

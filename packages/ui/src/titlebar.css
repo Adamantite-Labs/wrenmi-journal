@@ -1,0 +1,82 @@
+html.own-titlebar body {
+  display: flex;
+  flex-direction: column;
+}
+
+html.own-titlebar #titlebar {
+  flex: none;
+}
+
+html.own-titlebar #root {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  padding-top: 0;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 var(--s-2) 0 var(--s-5);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.titlebar.mac {
+  padding-left: 84px;
+}
+
+.titlebar-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--text-quiet);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+}
+
+.titlebar-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.titlebar-controls {
+  display: flex;
+  gap: var(--s-2);
+  margin-left: auto;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-controls button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-quiet);
+}
+
+.titlebar-controls button:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.titlebar-controls button.close:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--surface);
+}
+
+.titlebar-controls svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}

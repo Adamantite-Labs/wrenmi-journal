@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/container" },
+    { "path": "packages/api-contract" },
+    { "path": "packages/db" },
+    { "path": "packages/api" },
+    { "path": "packages/ui" },
+    { "path": "apps/desktop" }
+  ]
+}

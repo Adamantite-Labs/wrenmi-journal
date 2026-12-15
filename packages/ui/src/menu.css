@@ -1,0 +1,109 @@
+.settings-rail {
+  gap: 0;
+  padding: 8px;
+}
+
+.settings-rail button.rail-head {
+  min-height: 48px;
+  gap: 12px;
+  padding: 12px 20px 12px 12px;
+  line-height: 24px;
+}
+
+.settings-rail .rail-head .rail-mark {
+  width: 24px;
+  height: 24px;
+}
+
+.rail-pages {
+  padding: 0 0 8px 36px;
+}
+
+.settings-page {
+  display: grid;
+  grid-template-columns: var(--sidebar-w, 310px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.settings-body {
+  display: contents;
+}
+
+.settings-rail {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.trash-page .settings-page-head {
+  padding-inline-start: var(--settings-inset);
+}
+
+.settings-page-head {
+  grid-column: 2;
+  grid-row: 1;
+  padding-inline-start: var(--settings-inset);
+}
+
+.settings-content {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.settings-page:has(> .read-only-banner) {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.settings-page:has(> .read-only-banner) .settings-rail {
+  grid-row: 1 / span 3;
+}
+
+.settings-page > .read-only-banner {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.settings-page:has(> .read-only-banner) .settings-content {
+  grid-row: 3;
+}
+
+.journal > .settings-page .settings-rail {
+  padding-inline: calc(var(--s-3) + 20px) calc(var(--s-3) + 6px);
+}
+
+.tree-menu {
+  min-width: 180px;
+  padding: 4px;
+}
+
+.tree-menu button {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--weight-normal);
+}
+
+.tree-menu hr {
+  align-self: stretch;
+  height: 0;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.tree-menu[role='menu'] button.danger,
+.tree-menu[role='menu'] button.danger:hover:not(:disabled) {
+  justify-content: flex-start;
+  min-height: 32px;
+  padding: 6px 10px;
+  text-align: left;
+  border-color: transparent;
+  background: none;
+  color: var(--danger);
+  filter: none;
+}
+
+.tree-menu[role='menu'] button.danger:hover:not(:disabled),
+.tree-menu[role='menu'] button.danger:focus-visible {
+  background: var(--danger-quiet);
+}

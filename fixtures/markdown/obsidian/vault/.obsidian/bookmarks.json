@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1792882457206,
+      "path": "obsidian_test_content/entry that references whole content of other wiki.md",
+      "title": "obsidian_bookmark"
+    },
+    {
+      "type": "file",
+      "ctime": 1792882764879,
+      "path": "obsidian_test_content/another folder/deeper folder/even deeper folder/much deeper folder/very deep folder/a note here.md",
+      "title": "another bookmark"
+    },
+    {
+      "type": "folder",
+      "ctime": 1792883020632,
+      "path": "obsidian_test_content/another folder",
+      "title": "bookmarked_folder"
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "area": "Import",
+  "screens": [
+    {
+      "screen": "Settings › Import",
+      "howToGetThere": "Settings › Import",
+      "states": ["settings-import"],
+      "sections": [
+        {
+          "section": "Import from",
+          "choices": [
+            {
+              "choice": "The app the export came from",
+              "texts": [
+                {"say": "Import from", "shows": "Heading; also read out by screen readers for the choices."},
+                {"say": "Choose the app the export came from. Wrenmi Journal checks the file against it.", "shows": "Under it."},
+                {"say": "Wrenmi Journal", "shows": "A source: tiles three to a row, each with a line picture beside its name."},
+                {"say": "Another Wrenmi Journal journal: a transfer file or a JSON export.", "shows": "Under “Wrenmi Journal”."},
+                {"say": "Day One", "shows": "A source."},
+                {"say": "Day One’s JSON export, with its pictures.", "shows": "Under “Day One”."},
+                {"say": "Markdown", "shows": "A source."},
+                {"say": "Markdown notes from any app: the files, their folder or a ZIP.", "shows": "Under “Markdown”."},
+                {"say": "Obsidian", "shows": "A source."},
+                {"say": "An Obsidian vault, with its links, properties and bookmarks.", "shows": "Under “Obsidian”."},
+                {"say": "Joplin", "shows": "A source."},
+                {"say": "Notes, notebooks, tags and pictures, from a JEX file or Joplin itself.", "shows": "Under “Joplin”."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Where to find it (for the chosen source)",
+          "texts": [
+            {"say": "Where to find it", "shows": "Heading of a short list under the chosen source; also read out by screen readers."},
+            {"say": "[way]. [how] No password.", "shows": "Each way of bringing it in: its name, how to get it, and what it asks for. “Asks for [what].” when it needs a password."},
+            {"say": "Asks for [what].", "shows": "At the end of a way that needs a password."}
+          ],
+          "choices": [
+            {
+              "choice": "Wrenmi Journal",
+              "texts": [
+                {"say": "A transfer file", "shows": "A way."},
+                {"say": "In the other journal: Settings › Export › Encrypted copy.", "shows": "How. Asks for “the other journal’s password”."},
+                {"say": "the other journal’s password", "shows": "What it asks for."},
+                {"say": "A JSON export, or the ZIP it came in", "shows": "A way."},
+                {"say": "Settings › Export › Readable copy, as JSON. No need to unzip it first.", "shows": "How. Asks for “the passphrase Wrenmi Journal showed, if the ZIP is protected”."},
+                {"say": "the passphrase Wrenmi Journal showed, if the ZIP is protected", "shows": "What it asks for."},
+                {"say": "Brings in: Everything: entries, notebooks, tags, pictures, bookmarks, icons and earlier versions.", "shows": "Under the list."},
+                {"say": "A Wrenmi Journal Markdown export comes in under Markdown.", "shows": "Under that."}
+              ]
+            },
+            {
+              "choice": "Day One",
+              "texts": [
+                {"say": "Day One’s JSON export", "shows": "A way."},
+                {"say": "In Day One, export as JSON: the ZIP it makes, or the folder it unzips to. Day One makes one ZIP for each journal: select them all at once to bring them in together, with the links between them.", "shows": "How."},
+                {"say": "Brings in: Entries, with their pictures.", "shows": "Under the list."},
+                {"say": "Leaves behind: Videos, audio and PDFs. Each stays in its entry as written.", "shows": "Under that."}
+              ]
+            },
+            {
+              "choice": "Markdown",
+              "texts": [
+                {"say": "The folder they are in", "shows": "A way."},
+                {"say": "Folders inside it become notebooks inside the import’s notebook.", "shows": "How."},
+                {"say": "A ZIP of that folder", "shows": "A way."},
+                {"say": "No need to unzip it first.", "shows": "How. Asks for “its passphrase, if the ZIP is protected”."},
+                {"say": "its passphrase, if the ZIP is protected", "shows": "What it asks for."},
+                {"say": "The .md files themselves", "shows": "A way."},
+                {"say": "Select one or several. Pictures they show come only with the folder.", "shows": "How."},
+                {"say": "Brings in: Notes, the links between them, and the pictures they show. From a Wrenmi Journal Markdown export, also its notebooks, dates, tags, custom fields and trash.", "shows": "Under the list."},
+                {"say": "Leaves behind: Bookmarks, icons and earlier versions.", "shows": "Under that."}
+              ]
+            },
+            {
+              "choice": "Obsidian",
+              "texts": [
+                {"say": "The Obsidian vault’s folder", "shows": "A way."},
+                {"say": "The folder your Obsidian vault is kept in, which Obsidian shows when you switch between them.", "shows": "How."},
+                {"say": "A ZIP of the Obsidian vault", "shows": "A way."},
+                {"say": "Brings in: Notes, folders as notebooks, links, pictures, and bookmarks.", "shows": "Under the list."},
+                {"say": "Leaves behind: Canvas files and Obsidian’s own settings.", "shows": "Under that."}
+              ]
+            },
+            {
+              "choice": "Joplin",
+              "texts": [
+                {"say": "Joplin on this computer", "shows": "A way."},
+                {"say": "Quit Joplin, then select its folder: the folder chooser opens on it, .config/joplin-desktop in your home folder.", "shows": "How."},
+                {"say": "A JEX file", "shows": "A way."},
+                {"say": "In Joplin: File › Export all › JEX.", "shows": "How."},
+                {"say": "The folder Joplin syncs to, or a ZIP of it", "shows": "A way."},
+                {"say": "For when Joplin is not on this computer.", "shows": "How. Asks for “your Joplin password, if Joplin’s encryption is on”."},
+                {"say": "your Joplin password, if Joplin’s encryption is on", "shows": "What it asks for."},
+                {"say": "Brings in: Notes, notebooks with their emoji, tags, links and pictures.", "shows": "Under the list."},
+                {"say": "Joplin’s Markdown export comes in under Markdown.", "shows": "Under that."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Import into this journal",
+          "texts": [
+            {"say": "Import into this journal", "shows": "Heading of the file card."},
+            {"say": "Imported entries go into a new notebook. Nothing already here moves, and importing the same file again skips what is already here.", "shows": "Under it."},
+            {"say": "Select file to import…", "shows": "Until a file is chosen; “Select a different file…” after. “Select files to import…” for sources that take several; “Select folder to import…” for a folder."},
+            {"say": "Select a different file…", "shows": "After a file is chosen."},
+            {"say": "Select files to import…", "shows": "For sources that take several files."},
+            {"say": "Select different files…", "shows": "After those are chosen."},
+            {"say": "Select folder to import…", "shows": "For a folder."},
+            {"say": "Select a different folder…", "shows": "After a folder is chosen."},
+            {"say": "No file selected", "shows": "Until a file is chosen; “No files selected” for several."},
+            {"say": "No files selected", "shows": "For several."},
+            {"say": "[file] and [number] more files", "shows": "As the chosen name when several are chosen; “1 more file” for one."},
+            {"say": "Nothing is added to this journal until you review and confirm the import.", "shows": "Under the card."},
+            {"say": "Backups cannot be imported here. Open them from Wrenmi Journal’s start screen.", "shows": "Under that."}
+          ]
+        },
+        {
+          "section": "What the chosen file is",
+          "texts": [
+            {
+              "group": "Kind of file",
+              "shows": "On the card once a file is chosen.",
+              "oneAtATime": [
+                {"say": "Wrenmi Journal transfer file · encrypted", "shows": "A transfer file."},
+                {"say": "Wrenmi Journal JSON export", "shows": "A JSON export."},
+                {"say": "Wrenmi Journal export · ZIP protected with a passphrase", "shows": "A protected ZIP."},
+                {"say": "Day One export", "shows": "A Day One export."},
+                {"say": "Obsidian vault", "shows": "An Obsidian vault."},
+                {"say": "Joplin export or profile", "shows": "A Joplin export or folder."},
+                {"say": "Joplin sync folder · encrypted", "shows": "An encrypted Joplin sync folder."},
+                {"say": "Markdown notes", "shows": "Markdown files."},
+                {"say": "Larger than any export", "shows": "A file too large."},
+                {"say": "Not a file Wrenmi Journal recognises", "shows": "Anything else."}
+              ]
+            },
+            {
+              "group": "Status",
+              "shows": "Beside the kind.",
+              "oneAtATime": [
+                {"say": "Checking this file", "shows": "While checking."},
+                {"say": "Opening this file", "shows": "While reading it."},
+                {"say": "This file needs a password", "shows": "When it needs one."},
+                {"say": "Needs its password", "shows": "When it needs one, shorter."},
+                {"say": "Needs your Joplin password", "shows": "For encrypted Joplin data."},
+                {"say": "Wrong password", "shows": "After a wrong password."},
+                {"say": "Wrong passphrase", "shows": "After a wrong ZIP passphrase."},
+                {"say": "Wrong password, or this file is damaged", "shows": "When it cannot tell which."},
+                {"say": "Cannot import this file", "shows": "When it cannot be used."},
+                {"say": "Not checked", "shows": "When it could not be checked."},
+                {"say": "Ready to import", "shows": "When it is fine."}
+              ]
+            },
+            {
+              "group": "Line under the status",
+              "shows": "The detail.",
+              "oneAtATime": [
+                {"say": "Making sure this is an export Wrenmi Journal can import.", "shows": "While checking."},
+                {"say": "Reading the export to show what it would add. Nothing is added yet.", "shows": "While reading."},
+                {"say": "No password needed.", "shows": "When none is needed."},
+                {"say": "If this file has a password or passphrase, type it below. Then press Enter.", "shows": "When it may need one."},
+                {"say": "Type the passphrase the ZIP was protected with, then press Enter.", "shows": "For a protected ZIP."},
+                {"say": "Type the passphrase Wrenmi Journal generated when the export was made, not this journal’s password, then press Enter.", "shows": "For a protected Wrenmi Journal export."},
+                {"say": "Type the password that protected the journal when this transfer file was created, then press Enter.", "shows": "For a transfer file."},
+                {"say": "Type the password you chose for encryption in Joplin, then press Enter.", "shows": "For encrypted Joplin data."},
+                {"say": "This file could not be checked in advance. [what to type]", "shows": "When it could not be checked."},
+                {"say": "This file needs a password, so it is imported on its own. Select it by itself.", "shows": "When several files are chosen and one needs a password."},
+                {"say": "This file is larger than any export, so Wrenmi Journal will not read it. Check that you chose the export itself.", "shows": "For a file too large."},
+                {"say": "This is a Markdown export. Choose Markdown under Import from.", "shows": "For Markdown chosen under Wrenmi Journal."},
+                {"say": "This looks like Joplin’s Markdown export. Choose Markdown under Import from, or use a JEX file to keep tags, dates, locations and links.", "shows": "For Joplin’s Markdown export."},
+                {"say": "This is [an app] export. Choose [app] under Import from, and it will be checked again.", "shows": "For an export from a different app than the one chosen."},
+                {"say": "This is not a file Wrenmi Journal recognises as [an app] export.", "shows": "For an unknown file."},
+                {"say": "[app] exports do not come as this kind of file.", "shows": "For the wrong kind of file."}
+              ]
+            }
+          ],
+          "choices": [
+            {
+              "choice": "Password box (only when needed)",
+              "texts": [
+                {"say": "Password for this file", "shows": "Label."},
+                {"say": "Passphrase for this ZIP", "shows": "Label, for a protected ZIP."},
+                {"say": "Joplin encryption password", "shows": "Label, for Joplin."},
+                {"say": "Your Joplin password is used only for this import and is not kept.", "shows": "Under the box, for Joplin."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Problems (shown on the card)",
+          "texts": [
+            {"say": "Joplin seems to be open. Quit Joplin, then choose its folder again.", "shows": "When Joplin is running."},
+            {"say": "This version of Joplin is not supported. Export a JEX file from Joplin instead: File › Export all › JEX.", "shows": "For an unchecked Joplin version."},
+            {"say": "This Joplin sync folder is not supported. Choose Joplin’s own folder on this computer, or a JEX file: File › Export all › JEX.", "shows": "For an unchecked sync folder."},
+            {"say": "These notes use a newer Joplin encryption that is not supported. Choose Joplin’s own folder on this computer, or a JEX file: File › Export all › JEX. Neither needs a password.", "shows": "For newer Joplin encryption."},
+            {"say": "These notes were encrypted by an older version of Joplin, which Wrenmi Journal cannot read from a sync folder yet.", "shows": "For older Joplin encryption; followed by what to do instead."},
+            {"say": "Some of this Joplin data is damaged, so nothing was read from it.", "shows": "For damaged Joplin data."},
+            {"say": "This is not Joplin’s profile folder, sync folder or RAW export. For Joplin’s Markdown export, choose Markdown under Import from.", "shows": "For the wrong Joplin folder."},
+            {"say": "This is not a Joplin export, sync folder or profile folder that Wrenmi Journal can read.", "shows": "For an unreadable Joplin file."},
+            {"say": "This is not [an app] export. Choose the app it came from under Import from.", "shows": "For the wrong source."},
+            {"say": "This file is beyond what any export holds, so nothing was read from it. Check that you chose the export itself.", "shows": "For a suspicious file."},
+            {"say": "That is not a Wrenmi Journal transfer file or JSON export. For a Wrenmi Journal Markdown export, choose Markdown under Import from.", "shows": "For an unreadable Wrenmi Journal export."},
+            {"say": "This journal does not have room for the writing in that export. Make the container bigger, or import fewer entries.", "shows": "When the writing does not fit."},
+            {"say": "That export could not be read.", "shows": "Any other failure."},
+            {"say": "Import failed", "shows": "Title of a notice when an import fails."},
+            {"say": "0 entries were imported - [reason]", "shows": "Under it."}
+          ]
+        },
+        {
+          "section": "Recent imports",
+          "texts": [
+            {"say": "Recent imports", "shows": "Heading; also read out by screen readers."},
+            {"say": "Imports made since this journal was unlocked. The list is cleared when it locks.", "shows": "Under it."},
+            {"say": "Undoing an import deletes the entries it added for good and puts back any it replaced.", "shows": "Under it."},
+            {"say": "[date and time] · [number] added, [number] replaced · in “[notebook]” · [number] deleted since", "shows": "Each import; the parts after “added” only when they apply."},
+            {"say": "Nothing left to undo: everything it added has been deleted since.", "shows": "Instead of Undo, when so."},
+            {"say": "Undo this import", "shows": "Beside each import."},
+            {"say": "Undone [date and time]", "shows": "After it was undone."},
+            {"say": "Clear recent imports info", "shows": "Under the list."}
+          ]
+        },
+        {
+          "section": "Waiting for (Day One links)",
+          "texts": [
+            {"say": "Waiting for", "shows": "Heading, when imported Day One entries link to journals not imported yet; also read out by screen readers."},
+            {"say": "Some Day One links point to these journals, which are not imported yet. Export each from Day One and select them above to connect the links. If you have imported one already, choose the notebook it became: Day One’s export does not say which journal is which.", "shows": "Under it."},
+            {"say": "Day One journal [name]", "shows": "Each waiting journal; “A Day One journal” when unnamed."},
+            {"say": "A Day One journal", "shows": "When unnamed."},
+            {"say": "[number] links from [entries]", "shows": "Under each; “1 link” for one."},
+            {"say": "Already imported…", "shows": "Beside each. Shows a notebook choice."},
+            {"say": "Choose the notebook", "shows": "Read out by screen readers."},
+            {"say": "The notebook this journal became", "shows": "Read out by screen readers for the choice."},
+            {"say": "Choose a notebook…", "shows": "First item in the choice."},
+            {"say": "Connect", "shows": "Connects the links."},
+            {"say": "Cancel", "shows": "Closes the choice."},
+            {"say": "Copy address", "shows": "Copies a link address; “Copied” after."},
+            {"say": "Copied", "shows": "After copying."},
+            {"say": "[number] links connected.", "shows": "After connecting; “1 link” for one."},
+            {"say": "That notebook could not be connected. Try again.", "shows": "When connecting fails."}
+          ]
+        },
+        {
+          "section": "How to combine two journals (fold-out)",
+          "texts": [
+            {"say": "How to combine two journals", "shows": "A fold-out question at the end of the page."},
+            {"say": "In the journal you want to move, create a transfer file from Settings › Export. Then open the journal you want to keep and import that file here, from Wrenmi Journal.", "shows": "Inside it."},
+            {"say": "Imported entries keep their original dates and are added to a new notebook, with their notebooks, tags and images.", "shows": "Inside it."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Review import",
+      "howToGetThere": "Settings › Import › choose a source and a file",
+      "states": ["import-review", "import-review-fields"],
+      "sections": [
+        {
+          "section": "Heading",
+          "texts": [
+            {"say": "Review import", "shows": "Title; also read out by screen readers."},
+            {"say": "Review what will be imported from [file]. Nothing will change until you confirm the import.", "shows": "Under it."},
+            {"say": "Step [number] of [number] · [step]", "shows": "Under that. The steps are Entries, Fields and Images; Fields and Images only when the import has them."},
+            {"say": "Entries", "shows": "A step name."},
+            {"say": "Fields", "shows": "A step name."},
+            {"say": "Images", "shows": "A step name."},
+            {"say": "This file is [format], version [number], which Wrenmi Journal has not been tested with. Look through what is listed here before you import it.", "shows": "Only for an export from an app version Wrenmi Journal has not been checked against. Read out by screen readers as “Version not checked”."}
+          ]
+        },
+        {
+          "section": "Step: Entries",
+          "texts": [
+            {"say": "[number] new entries · [number] conflicts · [number] already here", "shows": "At the top of the step; “conflicts” and “already here” only when there are any; singular forms for one."},
+            {"say": "New entries go into a new notebook, “Imported from [app]” and today’s date, with their own notebooks inside it.", "shows": "On the line under it."},
+            {"say": "[number] entries have different versions", "shows": "When there are conflicts, in bold; “1 entry has different versions” for one."},
+            {"say": "Choose which version to keep.", "shows": "On the line under it."},
+            {"say": "Apply to all conflicts", "shows": "Label of a choice for every conflict at once."},
+            {"say": "Mixed", "shows": "In that choice, when conflicts are set differently."},
+            {"say": "Keep newest version", "shows": "A choice for all conflicts."},
+            {"say": "Keep current version", "shows": "A choice for a conflict."},
+            {"say": "Use imported version", "shows": "A choice for a conflict."},
+            {"say": "Keep both versions", "shows": "A choice for a conflict."},
+            {"say": "Select all", "shows": "Ticks everything."},
+            {"say": "Select none", "shows": "Unticks everything."},
+            {"say": "What this file holds", "shows": "Read out by screen readers for the list of notebooks and entries."},
+            {"say": "Open [notebook]", "shows": "Read out by screen readers for the arrow on a notebook; “Close [notebook]” when open."},
+            {"say": "[number] entries", "shows": "Beside a notebook: how many new entries it holds; “1 entry” for one."},
+            {"say": "Nothing new", "shows": "Beside a notebook with nothing new."},
+            {"say": "Empty", "shows": "Beside an empty notebook."},
+            {"say": "Untitled", "shows": "In place of a missing title."},
+            {"say": "In the trash", "shows": "On an entry that is in the trash in the export."},
+            {"say": "Already here", "shows": "On an entry that is already in this journal unchanged."},
+            {"say": "What to do with [title]", "shows": "Read out by screen readers for a conflict’s choice."},
+            {"say": "[verdict] · edited [date and time]", "shows": "On a conflict: which is newer, and when the imported one was edited."},
+            {"say": "Imported version is newer", "shows": "A verdict."},
+            {"say": "Imported version is older", "shows": "A verdict."},
+            {"say": "Imported version, edited at the same time", "shows": "A verdict."},
+            {"say": "Current version: edited [date and time] · titled “[title]”", "shows": "Under it: the version already here; the parts after “Current version” only when they differ."}
+          ]
+        },
+        {
+          "section": "Step: Fields",
+          "texts": [
+            {"say": "The entries hold [number] kinds of detail. Choose where each one goes.", "shows": "At the top; “1 kind” for one."},
+            {"say": "[type] · [number] entries", "shows": "Under each kind of detail; “1 entry” for one."},
+            {"say": "Where [field] goes", "shows": "Read out by screen readers for its choice."},
+            {"say": "New field “[field]”", "shows": "A choice."},
+            {"say": "Field “[field]”, as before", "shows": "A choice, when it matches a field from an earlier import."},
+            {"say": "Into my field “[field]”", "shows": "A choice, for one of this journal’s fields."},
+            {"say": "Bookmark these entries", "shows": "A choice, for a detail that marked entries as favourites."},
+            {"say": "Leave out", "shows": "A choice."},
+            {"say": "One kind of detail is left out: those values are not added to the entries.", "shows": "When any are left out; “[number] kinds of detail are” for several."},
+            {"say": "[number] kinds of detail are left out: those values are not added to the entries.", "shows": "For several."}
+          ]
+        },
+        {
+          "section": "Step: Images",
+          "texts": [
+            {"say": "The entries you selected show no images.", "shows": "When there are none."},
+            {"say": "[number] images in this import, including those already here. Images you leave out become placeholders.", "shows": "At the top; “including those already here” only when some are."},
+            {"say": "Select all", "shows": "Ticks every image."},
+            {"say": "Select none", "shows": "Unticks every image."},
+            {"say": "[number]–[number] of [number]", "shows": "Which images are on this page."},
+            {"say": "[kind] · In [number] entries", "shows": "Under each image; “For an entry already here” when it belongs to one."},
+            {"say": "For an entry already here", "shows": "Under an image for an entry already here."},
+            {"say": "File", "shows": "In place of an unknown kind."},
+            {"say": "Not in the export", "shows": "On an image the export names but does not contain."},
+            {"say": "Too large for this journal", "shows": "On an image that cannot fit in one write."},
+            {"say": "Pages", "shows": "Read out by screen readers for the page buttons."},
+            {"say": "Previous", "shows": "Page button."},
+            {"say": "Page [number] of [number]", "shows": "Between the page buttons."},
+            {"say": "Next", "shows": "Page button."}
+          ]
+        },
+        {
+          "section": "Room (foot of every step)",
+          "texts": [
+            {"say": "[number] entries · [number] images · about [size]", "shows": "In bold: what is selected; singular forms for one."},
+            {"say": "of [size] free", "shows": "Beside it."},
+            {"say": "Fits. This journal will be about [number]% full afterwards.", "shows": "When it fits."},
+            {"say": "About [size] too much. Leave some out to continue.", "shows": "When it does not; Import stays greyed out."},
+            {"say": "[number] selected entries show an image that is not coming, and will have a placeholder where it was.", "shows": "When images are left out; “entry shows” for one."},
+            {"say": "After this, this journal will be too full to replace its master key, which you would need if its password leaked. Make the container bigger to get that back. Everything else keeps working.", "shows": "When the import would leave too little room to replace the keys."}
+          ]
+        },
+        {
+          "section": "Formatting report (Markdown, Obsidian and Joplin)",
+          "texts": [
+            {"say": "Formatting report", "shows": "Read out by screen readers for this part."},
+            {"say": "[number] entries converted fully · [number] with parts kept exactly as written ([parts]).", "shows": "What converted cleanly; the second part only when some were kept as written."},
+            {"say": "Kept parts are shown in the entry as a labelled block, and come back out unchanged in an export.", "shows": "When parts were kept."},
+            {"say": "Not brought in: [what]. Wrenmi Journal cannot hold these yet; each stays in its entry as the line that named it.", "shows": "When some things cannot be held."},
+            {"say": "[number] notes embedded mid-sentence become links.", "shows": "When so; singular forms for one."},
+            {"say": "Left in the folder: [what].", "shows": "For Markdown, when files stayed behind; “Left in the Obsidian vault” for Obsidian."},
+            {"say": "Left in the Obsidian vault: [what].", "shows": "For Obsidian."},
+            {"say": "[number] items Joplin still holds encrypted were skipped. Let Joplin finish decrypting, then import again.", "shows": "For Joplin, when so; singular forms for one."},
+            {"say": "Left in Joplin: [what].", "shows": "For Joplin, when things stayed behind."}
+          ],
+          "choices": [
+            {
+              "choice": "The kinds of thing named in the report",
+              "texts": [
+                {"say": "HTML blocks", "shows": "A kind; “HTML block” for one."},
+                {"say": "maths blocks", "shows": "A kind."},
+                {"say": "reference links", "shows": "A kind."},
+                {"say": "plugin blocks", "shows": "A kind."},
+                {"say": "pictures Wrenmi Journal cannot show", "shows": "A kind."},
+                {"say": "other parts", "shows": "A kind."},
+                {"say": "audio recordings", "shows": "A kind."},
+                {"say": "Canvas files", "shows": "A kind."},
+                {"say": "Obsidian settings files", "shows": "A kind."},
+                {"say": "other files", "shows": "A kind."},
+                {"say": "bookmarks that name nothing brought in", "shows": "A kind."},
+                {"say": "files no note shows", "shows": "A kind."},
+                {"say": "linked files of other kinds, whose links stay as written", "shows": "A kind."},
+                {"say": "earlier versions of notes", "shows": "A kind."},
+                {"say": "saved web pages’ menus, styles and page layout (their articles, pictures and links come in)", "shows": "A kind; “saved web page’s menus, styles and page layout (its article, pictures and links come in)” for one."},
+                {"say": "saved web page’s menus, styles and page layout (its article, pictures and links come in)", "shows": "For one."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Buttons",
+          "texts": [
+            {"say": "Cancel", "shows": "Leaves without importing."},
+            {"say": "Back", "shows": "On the second and third steps."},
+            {"say": "Next: [step]", "shows": "On every step but the last, e.g. “Next: fields”."},
+            {
+              "group": "Import button",
+              "shows": "On the last step.",
+              "oneAtATime": [
+                {"say": "Import", "shows": "Ready."},
+                {"say": "Importing…", "shows": "While importing."}
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Problems",
+          "texts": [
+            {"say": "What you selected no longer fits in this journal. Leave more out and try again.", "shows": "When the journal filled up meanwhile."},
+            {"say": "A field you chose to put values into has changed. Go back to Fields and choose again.", "shows": "When a field changed meanwhile."}
+          ]
+        },
+        {
+          "section": "Progress (window)",
+          "texts": [
+            {"say": "Importing", "shows": "Title of the progress window."},
+            {"say": "Wrenmi Journal is bringing what you selected into this journal. A large import can take a few minutes.", "shows": "Under it."},
+            {"say": "Adding entries, notebooks and images", "shows": "The step."},
+            {"say": "If something stops it anyway, import the same file again: what is already here is not added twice, and the rest comes in.", "shows": "At the foot."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Import complete",
+      "howToGetThere": "Through the review, Import",
+      "states": ["import-done"],
+      "sections": [
+        {
+          "section": "Notice",
+          "texts": [
+            {"say": "Import complete", "shows": "Title of the notice. Stays for thirty seconds."},
+            {"say": "[number] added, [number] already here", "shows": "What happened; followed by any of the parts below that apply, separated by commas."},
+            {"say": "[number] replaced with the imported version", "shows": "Added when entries were replaced."},
+            {"say": "[number] kept as copies", "shows": "Added when both versions were kept; “kept as a copy” for one."},
+            {"say": "[number] images copied", "shows": "Added when images came in; “image copied” for one."},
+            {"say": "[number] links connected", "shows": "Added when links were connected; “link connected” for one."},
+            {"say": "Entries are now in “[notebook]”.", "shows": "When anything was added."},
+            {"say": "Nothing new was added.", "shows": "When nothing was."},
+            {"say": "[number] images did not fit and are placeholders. Make room and import the same export again to fill them in.", "shows": "When some images did not fit."}
+          ]
+        }
+      ]
+    },
+    {
+      "screen": "Undo an import",
+      "howToGetThere": "Settings › Import › Recent imports › Undo this import",
+      "states": ["import-undo-ask", "import-undone"],
+      "sections": [
+        {
+          "section": "Question, in place",
+          "texts": [
+            {"say": "Confirm undo", "shows": "Read out by screen readers."},
+            {
+              "group": "Question",
+              "shows": "Under the import.",
+              "oneAtATime": [
+                {"say": "Delete [number] [entry / entries] for good, with the notebooks it made?", "shows": "When nothing it added was deleted since."},
+                {"say": "Delete [number] [entry / entries] for good and put back [number], with the notebooks it made?", "shows": "The same, when the import replaced entries."},
+                {"say": "Undo the [number] entries still here, with the notebooks it made? What it added is deleted for good.", "shows": "When some were deleted since."},
+                {"say": "Delete the notebooks it made for good?", "shows": "When only empty notebooks are left."}
+              ]
+            },
+            {"say": "Delete and undo", "shows": "Confirms."},
+            {"say": "Cancel", "shows": "Cancels."}
+          ]
+        },
+        {
+          "section": "Progress",
+          "texts": [
+            {"say": "Undoing the import", "shows": "Title of the progress window."}
+          ]
+        },
+        {
+          "section": "Notice afterwards",
+          "texts": [
+            {"say": "Import undone", "shows": "Title of the notice; “Nothing left to undo” when nothing was."},
+            {"say": "Nothing left to undo", "shows": "When nothing was deleted or put back."},
+            {"say": "Everything it added had been deleted already.", "shows": "Under that."},
+            {"say": "[number] deleted for good, [number] put back as they were.", "shows": "What happened; the second part only when entries were put back."},
+            {"say": "[number] had been deleted since, and were left as they are.", "shows": "When some were deleted since."}
+          ]
+        }
+      ]
+    }
+  ]
+}

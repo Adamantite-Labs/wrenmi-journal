@@ -1,0 +1,111 @@
+{
+  "name": "wrenmi-journal",
+  "version": "0.9.9",
+  "private": true,
+  "type": "module",
+  "main": "apps/desktop/dist/main.js",
+  "description": "Local-first, end-to-end-encrypted journal",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json && tsc -p apps/desktop/viewer",
+    "lint": "eslint .",
+    "boundaries": "depcruise packages apps",
+    "verify:boundaries": "node scripts/verify-boundaries.mjs",
+    "test": "vitest run",
+    "gate": "npm run desktop:build && node scripts/headless.mjs node scripts/gate.mjs",
+    "gate:gui": "npm run desktop:build && node scripts/gate.mjs",
+    "build:check": "node scripts/build-check.mjs",
+    "flakes": "node scripts/flakes.mjs",
+    "check": "npm run typecheck && npm run lint && npm run boundaries && npm run verify:boundaries && npm run verify:row-styles && npm run verify:terms && npm run verify:catalogue && npm run verify:copy && npm run verify:contrast && npm run verify:themes && npm run verify:locators && npm run verify:package-closure && npm run verify:release-address && npm run verify:supply-chain && npm run notices:check && npm run openapi:check && npm run fixture:attachment:check && npm run fixture:dictionary:check && npm test",
+    "clean": "tsc -b --clean",
+    "clean:build": "node scripts/clean-build.mjs",
+    "openapi": "node scripts/generate-openapi.mjs",
+    "measure:photos": "node scripts/measure-photo-presets.mjs",
+    "openapi:check": "node scripts/generate-openapi.mjs --check",
+    "verify:supply-chain": "node scripts/verify-supply-chain.mjs",
+    "verify:glibc": "node scripts/verify-glibc-floor.mjs",
+    "fixtures": "node scripts/generate-crypto-fixtures.mjs",
+    "build:addon": "npm run build:addon -w @wrenmi/container",
+    "calibrate": "npm run calibrate -w @wrenmi/container",
+    "container": "npm run build -w @wrenmi/container && node packages/container/dist/cli.js",
+    "fetch:native": "bash scripts/fetch-native-deps.sh",
+    "probe:key": "npm run build -w @wrenmi/container && node scripts/probe-key.mjs",
+    "desktop": "npm run build:web -w @wrenmi/ui && npm run build -w @wrenmi/desktop && npm run start -w @wrenmi/desktop",
+    "fixtures:vault": "npm run build -w @wrenmi/db && node scripts/make-test-vault.mjs",
+    "vault:scratch": "node scripts/make-scratch-vault.mjs",
+    "vault:reset": "node scripts/make-scratch-vault.mjs --force",
+    "desktop:build": "tsc -b && npm run build:web -w @wrenmi/ui && npm run build -w @wrenmi/desktop",
+    "e2e": "npm run desktop:build && node scripts/headless.mjs node scripts/gate.mjs app",
+    "e2e:gui": "npm run desktop:build && node scripts/gate.mjs app",
+    "fixture:attachment": "node scripts/make-attachment-fixture.mjs",
+    "fixture:attachment:check": "node scripts/make-attachment-fixture.mjs --check",
+    "fixture:dictionary:check": "node scripts/make-dictionary.mjs --check",
+    "fixture:markdown": "npm run build -w @wrenmi/core && node scripts/make-markdown-fixture.mjs",
+    "release:hashes": "npm run verify:release-address -- --release && node scripts/release-hashes.mjs",
+    "build:linux-addons": "bash scripts/build-linux-addons.sh",
+    "package:linux": "npm run verify:release-address && npm run build:linux-addons -- x64 && npm run clean:build && npm run desktop:build && electron-builder --linux --x64 --config electron-builder.yml --config.electronFuses.runAsNode=false",
+    "package:linux:arm64": "npm run verify:release-address && npm run build:linux-addons -- arm64 && npm run clean:build && npm run desktop:build && electron-builder --linux --arm64 --config electron-builder.yml --config.electronFuses.runAsNode=false",
+    "package:mac": "npm run verify:release-address && npm run build:addon && npm run clean:build && npm run desktop:build && electron-builder --mac --config electron-builder.yml",
+    "package:windows": "npm run verify:release-address && npm run build:addon && npm run clean:build && npm run desktop:build && electron-builder --win --config electron-builder.yml",
+    "verify:row-styles": "node scripts/verify-row-styles.mjs",
+    "verify:catalogue": "node scripts/verify-catalogue.mjs",
+    "verify:copy": "node scripts/verify-copy.mjs",
+    "catalogue": "npm run desktop:build && node scripts/headless.mjs --screen=1920x12100 node scripts/gate.mjs catalogue",
+    "catalogue:copy": "node scripts/copy-review.mjs",
+    "theme-sheet": "node scripts/theme-sheet.mjs",
+    "stick-check": "node scripts/stick-check.mjs",
+    "fixtures:catalogue": "node scripts/make-catalogue-journal.mjs",
+    "verify:terms": "node scripts/verify-terms.mjs",
+    "verify:contrast": "node scripts/verify-contrast.mjs",
+    "verify:themes": "node scripts/verify-themes.mjs",
+    "verify:locators": "node scripts/verify-locators.mjs",
+    "verify:package-closure": "node scripts/verify-package-closure.mjs",
+    "notices": "node scripts/third-party-notices.mjs",
+    "notices:check": "node scripts/third-party-notices.mjs --check",
+    "verify:release-address": "node scripts/verify-release-address.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.6",
+    "@types/node": "26.2.0",
+    "dependency-cruiser": "18.2.0",
+    "electron-builder": "26.18.1",
+    "eslint": "10.16.0",
+    "jsdom": "30.0.1",
+    "node-gyp": "13.1.0",
+    "playwright-core": "1.62.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "@napi-rs/canvas": "1.0.11",
+    "@electron/asar": "4.3.4",
+    "@electron/universal": {
+      "minimatch": "11.0.12",
+      "dir-compare": {
+        "minimatch": "3.1.5"
+      }
+    },
+    "app-builder-lib": {
+      "minimatch": "11.0.12"
+    },
+    "cross-spawn": "7.1.2",
+    "eslint": {
+      "minimatch": "11.0.12"
+    },
+    "tar": "8.0.5",
+    "temp": {
+      "rimraf": "6.1.4"
+    }
+  }
+}

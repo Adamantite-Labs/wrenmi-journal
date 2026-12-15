@@ -1,0 +1,74 @@
+:root {
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-base: 14px;
+  --text-md: 15.5px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 27px;
+  --text-3xl: 33px;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-prose: 1.65;
+
+  --s-1: 2px;
+  --s-2: 4px;
+  --s-3: 8px;
+  --s-4: 12px;
+  --s-5: 16px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 48px;
+  --s-9: 64px;
+
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17.5 19 7'/%3E%3C/svg%3E");
+  --sliders: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8h9M19 8h1M4 16h1M11 16h9'/%3E%3Ccircle cx='16' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='16' r='2.5'/%3E%3C/svg%3E");
+
+  --measure: 68ch;
+  --measure-narrow: 54ch;
+
+  --measure-write: 1440px;
+
+  --write-inset: clamp(var(--gutter), 6%, 128px);
+
+  --hint-delay: 250ms;
+}
+
+:root {
+  --page: 100%;
+  --gutter: var(--s-5);
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: var(--s-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page: 760px;
+    --gutter: var(--s-7);
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page: 960px;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --page: 1120px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-3xl: 26px;
+    --text-2xl: 22px;
+    --text-xl: 19px;
+  }
+}

@@ -1,0 +1,22 @@
+version: 2
+
+# npm: security updates only. A limit of 0 turns off ordinary version updates and leaves security
+# updates on, which the repository's settings switch on. Electron is updated by hand for each release.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
+    labels: ['dependencies']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    labels: ['dependencies', 'ci']

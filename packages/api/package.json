@@ -1,0 +1,30 @@
+{
+  "name": "@wrenmi/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Express application, mounted on a domain socket. Never a TCP port.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "dependencies": {
+    "@wrenmi/api-contract": "*",
+    "@wrenmi/container": "*",
+    "@wrenmi/core": "*",
+    "@wrenmi/db": "*"
+  }
+}

@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+packages/api-contract/openapi.json text eol=lf
+
+package-lock.json text eol=lf
+
+*.node   binary
+*.so     binary
+*.dylib  binary
+*.dll    binary
+*.zip    binary
+*.png    binary
+*.jpg    binary
+*.ico    binary
+
+fixtures/test-vault binary

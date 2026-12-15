@@ -1,0 +1,100 @@
+{
+  "$comment": "Cross-implementation vectors. Regenerate with `npm run fixtures`. A change here is a format change: review it as one.",
+  "formatVersion": 2,
+  "hkdf": {
+    "$comment": "Key hierarchy. Labels are format, not implementation detail.",
+    "masterKey": "1111111111111111111111111111111111111111111111111111111111111111",
+    "derived": {
+      "db": "d73ae54aa20c978b06cf5e6ad0cd7915b937df09b922b88cd71d29987ff50d27",
+      "record": "e3309b0cdbbf67da9572349eb7febe0be67e73657037d269db4a0fae774ae86d",
+      "blob": "3217f390c82ae0a4fd6b160a043acec746192640eaf79d998651eb5ddd6cd7b9",
+      "sync": "1060949b2721877565da5a1075ce361f1de9a2864dd13b790ca80d6ed2bfe2f5",
+      "device": "aaef8f92ef4d1862376c5158dd120329701a2d54490d2d1cf8aee7d2f0bcf1f5"
+    },
+    "kekFromOneFactor": "4367744684ca557d1fbb16b22c8b33fe91a43b03a6abcf466725e641077e89a4",
+    "kekFromTwoFactors": "3380024677a6b11a6bd30ca5f88fe9b715e5eb26ce6b876d386811574a16babc",
+    "authWrapKeys": [
+      {
+        "slot": 0,
+        "wrap": 0,
+        "key": "988cdd07c5940496599455ec92c7640802c35aa4027b454dd60115443ecfa61a"
+      },
+      {
+        "slot": 1,
+        "wrap": 5,
+        "key": "debf976bdb5c9a8e95130de8bf2031cbe0e26ea465017548c525a245e4b80214"
+      },
+      {
+        "slot": 2,
+        "wrap": 7,
+        "key": "92d0c631f401fb49a48141d99b007116704d2b108cc5b140be99b568302f39d4"
+      }
+    ]
+  },
+  "envelope": {
+    "$comment": "Record envelope. Nonce is fixed so the output is reproducible.",
+    "recordKey": "e3309b0cdbbf67da9572349eb7febe0be67e73657037d269db4a0fae774ae86d",
+    "vaultId": "33333333333333333333333333333333",
+    "docId": "44444444444444444444444444444444",
+    "nonce": "555555555555555555555555555555555555555555555555",
+    "cases": [
+      {
+        "name": "empty",
+        "keyEpoch": 0,
+        "plaintext": "",
+        "envelope": "574a5231010000000055555555555555555555555555555555555555555555555593c7c08ee5be613837f6fc3f3ebc58efab868eb2befb7242a93ec415419bb73f150b84613be7e887c27f7bd5220803cf9d9b69ddc6395ce76dd78e71707a2b45e9ab3114e041f6700952befa4c99cfd7ac4822ae19561ab118bf2867e5707f8c43a0ab25f1a71b11b305eddb17ca86d039f98a16cef636f1c7700968f7547b162365b08a9cd799d60242fd28f163f824e196d32c9a9a3244489c2bbb900a12de0eba768a5c5c900fee2ed67344372e9fec5259094e0e7d8ade0d48195ef7e21350d5b376eb59a8a023fa3ba7fbff81ea7e779b77f37797fdb558ee44df1f3a8bb46cacdc4f6d618474a1e5a842d4a0937ae73ac5166f2df97ccb442b7a241c57cea6ed1a9c39f1edcbe707bd8edc2a76"
+      },
+      {
+        "name": "short ascii",
+        "keyEpoch": 0,
+        "plaintext": "68656c6c6f20776f726c64",
+        "envelope": "574a5231010000000055555555555555555555555555555555555555555555555598c7c08e8ddb0d5458d68b504cd03cefab868eb2befb7242a93ec415419bb73f150b84613be7e887c27f7bd5220803cf9d9b69ddc6395ce76dd78e71707a2b45e9ab3114e041f6700952befa4c99cfd7ac4822ae19561ab118bf2867e5707f8c43a0ab25f1a71b11b305eddb17ca86d039f98a16cef636f1c7700968f7547b162365b08a9cd799d60242fd28f163f824e196d32c9a9a3244489c2bbb900a12de0eba768a5c5c900fee2ed67344372e9fec5259094e0e7d8ade0d48195ef7e21350d5b376eb59a8a023fa3ba7fbff81ea7e779b77f37797fdb558ee44df1f3a8bb46cacdc4f6d618474a1e5a842d4a0937ae73ac5166f2df97ccb442b7a241c5715de5c16b6ef5b1a9fcbbc6e6260028c"
+      },
+      {
+        "name": "epoch 7",
+        "keyEpoch": 7,
+        "plaintext": "616674657220726f746174696f6e",
+        "envelope": "574a523101070000005555555555555555555555555555555555555555555555559dc7c08e84d8155d45d68e504add2c86c4e88eb2befb7242a93ec415419bb73f150b84613be7e887c27f7bd5220803cf9d9b69ddc6395ce76dd78e71707a2b45e9ab3114e041f6700952befa4c99cfd7ac4822ae19561ab118bf2867e5707f8c43a0ab25f1a71b11b305eddb17ca86d039f98a16cef636f1c7700968f7547b162365b08a9cd799d60242fd28f163f824e196d32c9a9a3244489c2bbb900a12de0eba768a5c5c900fee2ed67344372e9fec5259094e0e7d8ade0d48195ef7e21350d5b376eb59a8a023fa3ba7fbff81ea7e779b77f37797fdb558ee44df1f3a8bb46cacdc4f6d618474a1e5a842d4a0937ae73ac5166f2df97ccb442b7a241c57f95f875525e4d1c51c9147f4aa6d4e40"
+      },
+      {
+        "name": "spans the 1 KiB bucket",
+        "keyEpoch": 0,
+        "plaintext": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+        "envelope": "574a52310100000000555555555555555555555555555555555555555555555555bfc6c08e4e15ca939c5d57949517f344002d25191550d9e902956fbeea301c94bea02fca904c432c69d4d07e89a3a8643630c2766d92f74cc67c25dadbd180ee42009abf4bea5ddba2f91551e732647c07e38905b2fdb11ab31483cc4edbd427e80b008e5a0cb0ba18ae4670bc612d7b925221bd655d9d5a6cdba2c35cffd0bd88ce1b21377c327da9e956835ac8538f4a3d7887313199efe33780103ba1b975a511dd21f7f73ba445857dd8ef9c853447f9f2a2e5a5d62175a6e3b2f55c49b8fb7e18dd40f2030b8851900c50542a41d5dc30dc58dc3c561ef345ef74b491201fc70777e4c6ca2fdf0a4e03e97f0b38d14c916ebdc48652d760ef80d18fb7fc507a2b0652cc4993e261252bc588c4216e620735e1981427026005aed3f00c522a78ced66898759e318cd266c2eecf151b8137187c7cefbcae2af0cdebc886462dfe5938c35af3308d311152a21eec35a0b3306a3314f25fdc70ba1237406a14cb429e774dccf46bf07a9d9c0a14e1cd7e84e928da4ed32249be475a611c4a7ed6299a2a4babf4843eb7f70e65928d633bd3250b7534aa84c7db4ea56007e60f88bfd64782fa9618ab853f223936e3f11f0dcfe1e444fa67f82ec72e7de917206e73f63766ee75ff1a1843f19d7da8ea57467e470d1ad08a02639d199b7b7475b6ff2c06e629ae7740cd7ac26702ad87382bde3e4de8b85f0569c2aa82f115c6032d70c28499012b5c59be56e5600c9dde4d866d974fe6626751ad8e62dbcb8b14dd824c8cea6a60a4aba4881406d3923906e85403d893fe9b1a4356e25bd9975f884de9b4bd2c1b4f9ef4dfe6e1d3c489164c1197c874655b66a65e0cd6c2b886e3b3984bc2f8a7c60478d39015caad33f6a9c723d526ca73f0d21952ee0597cebdf995a168b8e4e422bc60b9e30d5749f76870a7fa1b39f0a46a8d56dddcef5304719fb06d7458ef2e1a5b22281cc64fad8d271f8d550ec20745bd38d138ef5c6dca3ef6a6bdc948d10c258dca3cfaafe99d257cb17285c3823d89ed1fc74a7889a9959a232ba1b096e641cc8948811ffa43e239215be08b310c218ca91f8ffc1b927f651a37648a392f2fe13ab5368e10cd17b3fb6ffa8d61fca1e978bbba9ac021b4b9acf13b06bd0af6d1d213e4812df6418a214e86f26242fb023680726ff42ff6e6bef24c06c605c777b622eac0b5d30548b767dd9834ecc185bcb58a5f3ec3982482914ab93e446106a1ac7c47bed1e391acf264be42aca7ea9be8594080ee6a1655e0408a91a15a9bb86db8e1a7bec6c2d373654f6cc0d323869816d7bb81d3061804eafc90dafc9dc5d2d02be7daaf04fa2598911b239f436434392fd5c4019ce69106cd8baaadf75dd01912ada742d14d1eb7c134af2b5714a203bed39eefd844e9b43c89bef14d01abd54cb9519b81ca49f197f04fb3263e78101e76821cb6e706f98470e41b1b9c683e"
+      }
+    ]
+  },
+  "authWrap": {
+    "$comment": "Auth-wrap entry. 72 bytes: 24 nonce + 48 ciphertext.",
+    "kek": "2222222222222222222222222222222222222222222222222222222222222222",
+    "headerKey": "7777777777777777777777777777777777777777777777777777777777777777",
+    "slot": 1,
+    "wrap": 5,
+    "nonce": "555555555555555555555555555555555555555555555555",
+    "entry": "5555555555555555555555555555555555555555555555558a66433be3f98018d2406f43253d49de1f298c0bcb4fcc9941561cf48a508236fef9adf2fca40b618878abeb43c565b6"
+  },
+  "recovery": {
+    "$comment": "Recovery key encoding. BIP39 as an encoding, not a KDF.",
+    "cases": [
+      {
+        "secret": "0000000000000000000000000000000000000000000000000000000000000000",
+        "words": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art"
+      },
+      {
+        "secret": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "words": "zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo vote"
+      },
+      {
+        "secret": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dc",
+        "words": "adapt explain ecology dinner glare old unfair empty expect road off suggest dash dolphin captain version oval census uncover inform arrest trash first nice"
+      }
+    ]
+  },
+  "device": {
+    "$comment": "Device keypairs.",
+    "seed": "8888888888888888888888888888888888888888888888888888888888888888",
+    "agreementPublicKey": "654793d0cde11c6aee12cd5db4f436278ebe271c827a03d694fe340b05713a30",
+    "signingPublicKey": "6a1be8838f934bd6be548d12bc535f80c08ff581fb3c3978d047291e1a8e9fc9",
+    "signature": "f2ada2d29f0d074ed6186b5e81bafc89c961fa35717a678a5726d900d843c437da25c044fad4469b71b6d1c4cbe07f55bc89ad031c3c72cd1f1782325292d70c"
+  }
+}

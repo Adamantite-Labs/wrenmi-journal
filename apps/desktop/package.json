@@ -1,0 +1,37 @@
+{
+  "name": "@wrenmi/desktop",
+  "version": "0.9.9",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Electron main process, preload and packaging.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/main.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b && vite build --config vite.preload.config.ts && vite build --config vite.viewer.config.ts",
+    "clean": "tsc -b --clean",
+    "start": "electron ./dist/main.js"
+  },
+  "dependencies": {
+    "@wrenmi/api": "*",
+    "@wrenmi/api-contract": "*",
+    "@wrenmi/container": "*",
+    "@wrenmi/core": "*",
+    "temml": "0.14.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "pdfjs-dist": "6.4.299",
+    "vite": "8.3.8"
+  }
+}

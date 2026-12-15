@@ -1,0 +1,30 @@
+{
+  "name": "@wrenmi/db",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Schema, migrations and repositories. The only place encryption happens.",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "dependencies": {
+    "@wrenmi/core": "*"
+  },
+  "devDependencies": {
+    "@wrenmi/container": "*"
+  }
+}

@@ -1,0 +1,36 @@
+.journal {
+  padding: 20px 20px 20px 0;
+}
+
+.journal > .sidebar {
+  margin-block: -20px;
+  padding: calc(var(--s-5) + 20px) calc(var(--s-3) + 6px) calc(var(--s-5) + 20px) calc(var(--s-3) + 20px);
+}
+
+.journal > .room-bar {
+  margin: -20px -20px 20px 0;
+  padding: calc(var(--s-3) + 20px) calc(var(--s-5) + 20px) var(--s-3);
+}
+
+.sidebar .tree {
+  padding-right: 6px;
+}
+
+.journal > .rail-grip,
+.journal > .settings-page,
+.journal > .trash-page {
+  margin-block: -20px;
+}
+
+.journal > .settings-page .settings-rail {
+  --rail-pad-block: 28px;
+}
+
+.journal > .settings-page .settings-page-head,
+.journal > .trash-page .settings-page-head {
+  padding-top: calc(var(--s-5) + 20px);
+}
+
+.journal > .settings-page .settings-content {
+  padding-bottom: calc(var(--s-9) + 20px);
+}
