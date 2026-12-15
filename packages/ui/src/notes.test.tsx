@@ -11,13 +11,19 @@ import { NOTES_MAP } from '@wrenmi/api-contract';
 import { DIALECT_EXTENSIONS } from './dialect-nodes.js';
 import { EntryNotes, addNote, changeNote, cleanNote, deleteNote, dropNoteTags, numberedNotes, placedNoteCount, syncNoteTags } from './notes.js';
 
-afterEach(cleanup);
+// An editor left open can fire a timer after the test environment is gone.
+const made: Editor[] = [];
+afterEach(() => {
+  cleanup();
+  for (const ed of made.splice(0)) ed.destroy();
+});
 
 function editor(text: string): { ed: Editor; doc: Y.Doc } {
   const doc = new Y.Doc();
   const ed = new Editor({
     extensions: [StarterKit.configure({ undoRedo: false }), Collaboration.configure({ document: doc, field: 'body' }), ...DIALECT_EXTENSIONS],
   });
+  made.push(ed);
   ed.commands.setContent(`<p>${text}</p>`);
   return { ed, doc };
 }
