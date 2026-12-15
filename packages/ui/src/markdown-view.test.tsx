@@ -12,10 +12,17 @@ import { fakeBackend, type FakeBackend } from './fake-backend.js';
 import { looksLikeMarkdown, pasteContent } from './markdown-paste.js';
 import { openSettings } from './test-nav.js';
 
-afterEach(cleanup);
+// An editor left open can fire a timer after the test environment is gone.
+const made: Editor[] = [];
+afterEach(() => {
+  cleanup();
+  for (const ed of made.splice(0)) ed.destroy();
+});
 
 function editor(): Editor {
-  return new Editor({ extensions: [StarterKit.configure({ undoRedo: false }), ...DIALECT_EXTENSIONS] });
+  const ed = new Editor({ extensions: [StarterKit.configure({ undoRedo: false }), ...DIALECT_EXTENSIONS] });
+  made.push(ed);
+  return ed;
 }
 
 function type(ed: Editor, text: string): void {

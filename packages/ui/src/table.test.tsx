@@ -11,13 +11,19 @@ import * as Y from 'yjs';
 import { DIALECT_EXTENSIONS } from './dialect-nodes.js';
 import { MAX_COLUMNS, MAX_ROWS, TableMenu, TableSizePicker, alignColumn, insertTable, tableSize } from './table.js';
 
-afterEach(cleanup);
+// An editor left open can fire a timer after the test environment is gone.
+const made: Editor[] = [];
+afterEach(() => {
+  cleanup();
+  for (const ed of made.splice(0)) ed.destroy();
+});
 
 function editor(): { ed: Editor; body: () => string } {
   const doc = new Y.Doc();
   const ed = new Editor({
     extensions: [StarterKit.configure({ undoRedo: false }), Collaboration.configure({ document: doc, field: 'body' }), ...DIALECT_EXTENSIONS],
   });
+  made.push(ed);
   return { ed, body: () => doc.getXmlFragment('body').toJSON().replace(/(<paragraph><\/paragraph>)+$/, '') };
 }
 
