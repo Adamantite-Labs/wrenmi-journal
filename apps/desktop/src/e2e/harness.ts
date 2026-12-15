@@ -112,6 +112,8 @@ export function keepScreenOnFailure(session: () => Session | undefined): void {
   onTestFailed(async ({ task }) => {
     const s = session();
     if (s === undefined) return;
+    // CI keeps none of the files below, so the log is where these lines survive.
+    console.error(`${task.name}: the application's last diagnose lines\n${s.diagnosis.slice(-30).join('\n')}`);
     const out = join(root, 'build', 'e2e-failures');
     mkdirSync(out, { recursive: true });
     const name = task.name.replace(/[^\w]+/g, '-').slice(0, 80);

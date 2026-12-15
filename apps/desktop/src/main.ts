@@ -828,11 +828,13 @@ async function lockEverything(
   try {
     await bridge?.forward({ method: 'POST', path: '/vault/lock' }, 'main');
   } catch { /* ignored */ }
+  diagnose('lock step: backend done');
   bridge?.clearSession();
   nativeTheme.themeSource = 'system';
   restoreDoorWindow();
 
   await guardedClipboard.clearOurs();
+  diagnose('lock step: clipboard done');
 
   const target = appSession();
   await Promise.allSettled([
@@ -842,6 +844,7 @@ async function lockEverything(
     target.clearAuthCache(),
     target.clearHostResolverCache(),
   ]);
+  diagnose('lock step: caches done');
 
   if (window !== undefined && !window.isDestroyed()) window.webContents.reload();
 }
