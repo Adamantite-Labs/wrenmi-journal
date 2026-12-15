@@ -53,7 +53,7 @@ export const NOT_APPLICABLE = {
   },
   linux: {
     'the packaged application > is universal: every Mach-O file holds arm64 and x86_64':
-      'The Linux package is an x86_64 AppImage; there are no Mach-O files to check.',
+      'The Linux package is an AppImage; there are no Mach-O files to check.',
     'the packaged application > is ad-hoc signed, validly, and names no team':
       'An AppImage carries no code signature; this checks the macOS bundle only.',
     ...WINDOWS_PACKAGE,
