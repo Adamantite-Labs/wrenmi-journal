@@ -114,8 +114,9 @@ jobs:
       - name: Lockfile and policy
         run: npm run verify:supply-chain
 
+      # Moderate blocks for what ships, Electron and pdfjs-dist included; high for build and test tools.
       - name: Known vulnerabilities
-        run: npm audit --audit-level=moderate
+        run: node scripts/audit-levels.mjs
 
       - name: Registry signatures and provenance
         run: npm audit signatures
