@@ -118,8 +118,20 @@ jobs:
       - name: Known vulnerabilities
         run: node scripts/audit-levels.mjs
 
+      # npm's key fetch fails now and then on GitHub's machines. Each try verifies everything.
       - name: Registry signatures and provenance
-        run: npm audit signatures
+        run: |
+          for try in 1 2 3; do
+            if npm audit signatures --loglevel silly > signatures.log 2>&1; then
+              grep -v '^npm ' signatures.log || true
+              exit 0
+            fi
+            echo "::warning::npm audit signatures failed on try $try"
+            grep -v '^npm http' signatures.log | tail -n 80
+            ls -la ~/.npm/_tuf/*/ ~/.npm/_tuf/*/targets/ 2>&1 || true
+            sleep 20
+          done
+          exit 1
 
       - name: Generate SBOM
         run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cyclonedx.json
