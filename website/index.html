@@ -65,7 +65,7 @@
           <span>Wrenmi <small>Journal</small></span>
         </a>
 
-        <div class="navlinks">
+        <div class="navlinks" id="navlinks">
           <a href="#security">Security</a>
           <a href="use-cases.html">Prying eyes</a>
           <a href="features.html">Features</a>
@@ -73,6 +73,11 @@
         </div>
 
         <a class="btn primary" href="#desktop">Download</a>
+
+        <button type="button" class="navtoggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">
+          <svg class="ic ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="ic ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </nav>
     </header>
 
@@ -89,12 +94,12 @@
             </p>
 
             <div class="hero-actions">
-              <a class="btn primary" href="#desktop"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+              <a class="btn primary" id="hero-download" href="#desktop"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
               <a class="btn outline" href="#security">How it works</a>
             </div>
 
             <div class="os-jumps">
-              <span>Desktop:</span>
+              <span>All platforms:</span>
               <a href="#desktop" data-os="linux"><span class="os-icon" data-icon="linux"></span>Linux</a>
               <a href="#desktop" data-os="macos"><span class="os-icon" data-icon="macos"></span>macOS</a>
               <a href="#desktop" data-os="windows"><span class="os-icon" data-icon="windows"></span>Windows</a>
@@ -1092,7 +1097,6 @@ This journal is <ins>stored</ins> in **<ins>one encrypted</ins> file** on this c
                   </div>
                 </div>
               </div>
-              <div class="preview-caption">Illustrative desktop preview</div>
             </div>
           </div>
 
@@ -1161,6 +1165,7 @@ Get-FileHash &lt;file&gt;     # PowerShell</code></pre>
       </div>
     </footer>
 
+    <script src="nav.js" defer></script>
     <script src="script.js" defer></script>
   </body>
 </html>

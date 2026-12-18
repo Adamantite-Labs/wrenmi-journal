@@ -266,6 +266,40 @@ nav {
   letter-spacing: -0.02em;
 }
 
+.navtoggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.navtoggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.navtoggle .ic {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navtoggle[aria-expanded="true"] .ic-menu,
+.navtoggle[aria-expanded="false"] .ic-close {
+  display: none;
+}
+
 .brandmark {
   display: block;
   width: 38px;
@@ -276,7 +310,8 @@ nav {
 .navlinks {
   display: flex;
   gap: 30px;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -287,7 +322,6 @@ nav {
 
 .navlinks a[aria-current="page"] {
   color: var(--ink);
-  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 6px;
 }
@@ -470,7 +504,7 @@ nav {
   gap: 16px;
   flex-wrap: wrap;
   margin-top: 23px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   align-items: center;
 }
@@ -5117,6 +5151,16 @@ nav {
   margin-top: 22px;
 }
 
+.jw-pause:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
 .journal-list {
   margin: 0 -18px;
 }
@@ -5368,13 +5412,6 @@ nav {
 
 .desktop-preview .mock-search {
   font-size: 9px;
-}
-
-.preview-caption {
-  position: absolute;
-  bottom: 13px;
-  color: var(--soft);
-  font-size: 11px;
 }
 
 .system-note {
@@ -6105,6 +6142,32 @@ nav {
 
   .navlinks {
     display: none;
+  }
+
+  .navwrap .btn.primary {
+    display: none;
+  }
+
+  .navtoggle {
+    display: grid;
+  }
+
+  .navwrap.open .navlinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 6px 18px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--platinum);
+    font-size: 18px;
+  }
+
+  .navwrap.open .navlinks a {
+    padding: 12px 0;
   }
 
   .brand {

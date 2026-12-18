@@ -245,12 +245,20 @@ function detectOS() {
   const ua = navigator.userAgent;
   const platform = navigator.userAgentData?.platform || navigator.platform || '';
 
-  if (/Android|iPhone|iPad|iPod/i.test(ua)) return null;
+  if (/Android|iPhone|iPad|iPod|CrOS/i.test(ua)) return null;
   if (/Mac/i.test(platform) && navigator.maxTouchPoints > 1) return null;
-  if (/Win/i.test(platform)) return 'windows';
-  if (/Mac/i.test(platform)) return 'macos';
-  if (/Linux/i.test(platform)) return 'linux';
+  if (/Win/i.test(platform) && /Windows/.test(ua)) return 'windows';
+  if (/Mac/i.test(platform) && /Macintosh/.test(ua)) return 'macos';
+  if (/Linux/i.test(platform) && /Linux/.test(ua)) return 'linux';
   return null;
+}
+
+function offerDownload(key) {
+  const button = document.querySelector('#hero-download');
+  const { name, files } = systems[key];
+  button.innerHTML = `${OS_ICONS[key]}Download for ${name}`;
+  if (files.length === 1) button.href = `${DOWNLOAD}/${files[0][1]}`;
+  else button.addEventListener('click', () => showOS(key));
 }
 
 document.querySelectorAll('[data-icon]').forEach((el) => {
@@ -900,7 +908,9 @@ function startFeatureTour() {
 }
 
 showFeature('deniability');
-showOS(detectOS() || 'linux');
+const detected = detectOS();
+showOS(detected || 'linux');
+if (detected) offerDownload(detected);
 openVerifyFromHash();
 startDeniabilityDemo();
 startDeniabilitySwitch();
