@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Features | Wrenmi Journal</title>
+    <meta
+      name="description"
+      content="Everything Wrenmi Journal does: hidden journals, encryption, security keys, offline use, backups, writing and releases."
+    >
+    <link rel="icon" type="image/png" href="assets/wrenmi-icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="side-nav.js" defer></script>
+  </head>
+
+  <body>
+
+    <header class="navwrap theme-light">
+      <nav class="shell">
+        <a class="brand" href="index.html" aria-label="Wrenmi Journal home">
+          <img class="brandmark" src="assets/wrenmi-icon.png" alt="" width="38" height="38">
+          <span>Wrenmi <small>Journal</small></span>
+        </a>
+
+        <div class="navlinks">
+          <a href="index.html#security">Security</a>
+          <a href="use-cases.html">Prying eyes</a>
+          <a href="features.html" aria-current="page">Features</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+
+        <a class="btn primary" href="index.html#desktop">Download</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="page-hero theme-light">
+        <div class="shell">
+          <h1>All <span>features</span></h1>
+          <p>
+            Wrenmi Journal runs on Linux, macOS 13 or newer, and Windows. The algorithms and numbers
+            behind each feature are under Technical details.
+          </p>
+
+          <nav class="toc" aria-label="On this page" hidden>
+            <a href="#deniability">Hidden journals</a>
+            <a href="#encryption">Encryption</a>
+            <a href="#unrecognisable">Unrecognisable file</a>
+            <a href="#keys">Security keys</a>
+            <a href="#offline">Offline use</a>
+            <a href="#data">Backups and exports</a>
+            <a href="#writing">Writing</a>
+            <a href="#open">Source and releases</a>
+          </nav>
+        </div>
+      </section>
+
+      <div class="features-body">
+        <nav class="side-nav" aria-label="On this page">
+          <div class="side-nav-panel">
+            <p class="side-nav-title">Security</p>
+            <ol>
+              <li><a href="#encryption">Encryption</a></li>
+              <li><a href="#deniability">Hidden journals</a></li>
+              <li><a href="#unrecognisable">Unrecognisable file</a></li>
+              <li><a href="#keys">Security keys</a></li>
+              <li><a href="#open">Open source</a></li>
+            </ol>
+            <p class="side-nav-title">Privacy</p>
+            <ol>
+              <li><a href="#offline">Offline</a></li>
+              <li><a href="#computer">On your computer</a></li>
+            </ol>
+            <p class="side-nav-title">Everyday</p>
+            <ol>
+              <li><a href="#writing">Writing</a></li>
+              <li><a href="#data">Backups and exports</a></li>
+            </ol>
+          </div>
+        </nav>
+
+        <section class="fsection theme-dark" id="encryption">
+          <div class="shell">
+            <p class="fcat">Security</p>
+            <h2>Always encrypted</h2>
+            <div class="prose">
+              <p>
+                Everything in your journal is encrypted: entries, photos and other attachments, the
+                search index and your settings. Without the password nobody can read the file, and
+                that includes us.
+              </p>
+              <p>
+                Your password isn&rsquo;t stored anywhere. When you unlock, the app turns it into the
+                key with a calculation that&rsquo;s slow on purpose. You wait about a second and a
+                half once; someone trying to guess it has to do the same for every guess. With five
+                random words as your password, even a data centre full of GPUs would need tens of
+                thousands of years.
+              </p>
+              <p>
+                There&rsquo;s no password reset. If you lose the password, the only way back in is the
+                recovery words, and only if you made them.
+              </p>
+              <p class="example">
+                <span>Example</span>Your laptop is stolen. The thief has the journal file, but
+                can&rsquo;t read it without the password.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <dl class="spec-table">
+                <div><dt>Password to key</dt><dd>Argon2id, 1 GiB of memory, 5 passes, 4 lanes</dd></div>
+                <div><dt>Key derivation</dt><dd>HKDF-SHA-512</dd></div>
+                <div><dt>Database pages</dt><dd>AES-256-CBC with HMAC-SHA-512 (SQLite3MultipleCiphers, sqlcipher scheme)</dd></div>
+                <div><dt>Write-ahead log and rollback journal</dt><dd>AES-256-XTS</dd></div>
+                <div><dt>Entry text, names, tags, attachment keys</dt><dd>XChaCha20-Poly1305, on top of the database encryption (the search index has only the database layer)</dd></div>
+                <div><dt>Recovery words</dt><dd>BIP39, 24 words, 256 bits</dd></div>
+              </dl>
+              <ul>
+                <li>Nothing derived from the password is stored. The Argon2id output feeds the key hierarchy, so an offline guesser has to run Argon2id for every guess. About 1.5 seconds on a 6-core Ryzen 5 2600X, and the same for a wrong password.</li>
+                <li>Five words from a 7,776-word dice list give 7,776<sup>5</sup>, about 2.8&nbsp;&times;&nbsp;10<sup>19</sup>, passwords, and on average half of them are tried before the right one. At 10,000 GPUs &times; 1,000 guesses a second, that is about 45,000 years. Each guess reads and writes about 15&nbsp;GB of memory (1&nbsp;GiB, 5 passes), so a GPU with 8&nbsp;TB/s of memory bandwidth tops out at roughly 500 guesses a second; 1,000 is a generous figure.</li>
+                <li>Decrypted content exists only in the app's memory. The browser engine runs with an in-memory session and no disk cache, crash reporting and core dumps are off, and spellcheck additions are stored in the journal.</li>
+                <li>More in the threat model: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md#o1-malware-or-anything-running-as-you" target="_blank" rel="noopener noreferrer">malware or anything running as you</a>.</li>
+                <li>More in the guide: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md#41-passwords" target="_blank" rel="noopener noreferrer">choosing a password</a>.</li>
+              </ul>
+            </details>
+
+          </div>
+        </section>
+
+        <section class="fsection theme-dark" id="deniability">
+          <div class="shell">
+            <h2>Hidden journals</h2>
+            <div class="prose">
+              <p>
+                One journal file, a Wrenmi Journal Vault, can hold up to three separate journals, each
+                with its own password. You choose how many when you create the file, and you
+                can&rsquo;t add one later. Without a password, nobody can tell whether the file holds
+                one journal or three.
+              </p>
+              <p>
+                Every wrong password gets the same message after the same wait, and so does a file
+                that isn&rsquo;t a journal at all. Trying passwords tells someone nothing about what
+                the file holds.
+              </p>
+              <p class="example">
+                <span>Example</span>You keep everyday entries in one journal and private ones in
+                another. If someone makes you open the file, you can open the everyday one. Nothing in
+                the file shows the other is there.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <ul>
+                <li>Creating a Wrenmi Journal Vault writes a journal into every slot. Unused slots get one sealed under a random password that is discarded, so used and unused slots are indistinguishable. Creation does the same work and takes the same time whatever the count.</li>
+                <li>Every failed unlock returns one error after the same Argon2id cost. A wrong password can't be told apart from a file that isn't a Wrenmi Journal Vault.</li>
+                <li>A session that only unlocks, reads, searches and locks changes no byte of the file. The exception is the first unlock of a journal without recovery words, which stores your answer to whether to make them.</li>
+                <li>Each journal needs a different password. The full design is in <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/container-format.md" target="_blank" rel="noopener noreferrer">container-format.md</a>, sections 2 and 13.5.</li>
+                <li>More in the threat model: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md#o7-deniability-is-a-technical-property" target="_blank" rel="noopener noreferrer">deniability is a technical property</a>.</li>
+                <li>More in the guide: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md#3-using-more-than-one-journal" target="_blank" rel="noopener noreferrer">how to keep a hidden journal hidden</a>.</li>
+              </ul>
+            </details>
+
+          </div>
+        </section>
+
+        <section class="fsection theme-dark" id="unrecognisable">
+          <div class="shell">
+            <h2>Unrecognisable file</h2>
+            <div class="prose">
+              <p>
+                Most files start with a label that tells programs what kind of file they are. A Wrenmi
+                Journal Vault has no label, and without the password its contents can&rsquo;t be told
+                apart from random data. Your operating system can still keep its own record of which
+                program wrote the file.
+              </p>
+              <p>
+                You pick the size when you create it, about 100&nbsp;MB, 500&nbsp;MB or 4&nbsp;GB, and
+                the app changes the exact size by up to 5% at random, so the size doesn&rsquo;t show
+                which one you picked.
+              </p>
+              <p class="example">
+                <span>Example</span>Someone going through your USB stick sees a file called
+                &ldquo;old-backup&rdquo; among everything else. No program opens it, and nothing in it
+                says what it is.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <ul>
+                <li>No magic number, version field, length field or parameter block in clear. Every byte is random data or ciphertext.</li>
+                <li>The layout is computed from the file length alone: a 64 KiB header, three equal slot regions and a short random tail. Every length is valid.</li>
+                <li>On btrfs, copy-on-write is turned off for the file when it is created or resized.</li>
+              </ul>
+            </details>
+
+          </div>
+        </section>
+
+        <section class="fsection theme-dark" id="keys">
+          <div class="shell">
+            <h2>Optional security keys, and recovery words</h2>
+            <div class="prose">
+              <p>
+                A security key is optional. If you have a FIDO2 key, the small USB device some people
+                use to sign in to email or work accounts, you can set a journal to open only with your
+                password and the key together. Someone who learns the password, or makes you say it,
+                then still can&rsquo;t open it.
+              </p>
+              <p>
+                A journal can have up to three keys, added in Settings &rsaquo; Security &amp; Privacy
+                &rsaquo; Keys &amp; recovery. Nothing is stored on the key, so its settings show no
+                sign of Wrenmi. The same password with the key and without it counts as two different
+                passwords, so they can open two different journals.
+              </p>
+              <p>
+                If you lose the key, 24 recovery words can open the journal, if you chose to make
+                them. On Windows a security key only works with administrator permission, so on a
+                computer where you aren&rsquo;t an administrator you need an administrator&rsquo;s
+                password to use it.
+              </p>
+              <p class="example">
+                <span>Example</span>Someone watches you type your password. It doesn&rsquo;t help
+                them: the key is on your keyring.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <ul>
+                <li>FIDO2 keys with the <code>hmac-secret</code> extension. Credentials are non-resident.</li>
+                <li>The key's output is combined with the Argon2id output to derive the key-encryption key. When the first key is added, the wraps that open with the password alone are removed in the same write.</li>
+                <li>The key's PIN is required by default. On keys that allow it, you can choose touch only.</li>
+                <li>Recovery words are 24 words from the BIP39 English list (256 bits of entropy), used directly as a key without Argon2id. After you use them, the app offers new ones, because the old ones have been typed on a computer.</li>
+                <li>More in the threat model: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md#o34-security-keys-on-windows-need-administrator-permission" target="_blank" rel="noopener noreferrer">security keys on Windows need administrator permission</a>.</li>
+                <li>More in the guide: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md#43-recovery-words" target="_blank" rel="noopener noreferrer">looking after your recovery words</a>.</li>
+              </ul>
+            </details>
+
+          </div>
+        </section>
+
+        <section class="fsection theme-dark" id="open">
+          <div class="shell">
+            <h2>Open source and signed releases</h2>
+            <div class="prose">
+              <p>
+                Wrenmi is free and open source under the GNU GPL v3. Anyone can read the code to
+                check how the encryption and the hidden journals work, and build the app from it.
+              </p>
+              <p>
+                Each release is signed, so you can check that a download came from us and
+                wasn&rsquo;t changed on the way:
+                <a class="textlink" href="index.html#verify">how to check a download</a>.
+              </p>
+              <p hidden>
+                The <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">threat model</a>
+                lists what Wrenmi protects against and what it doesn't. If the app or its docs claim
+                more than that, it counts as a security bug.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <ul>
+                <li>GNU GPL v3, with an exception that allows linking with LibreSSL.</li>
+                <li>Each release has a <code>SHA256SUMS</code> file signed offline with minisign.</li>
+                <li>npm packages are pinned to exact versions with SHA-512 hashes. C libraries (Argon2, SQLite3MultipleCiphers, ctaes, libfido2, libcbor, LibreSSL, zlib) are pinned by version and SHA-256.</li>
+                <li>Besides the everyday tests, a longer suite measures timing, checks that unused slots can't be told apart, simulates crashes and power cuts, and opens damaged files.</li>
+                <li>The <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">threat model</a> lists what Wrenmi protects against and what it doesn't. If the app or its docs claim more than that, it counts as a security bug.</li>
+                <li>Found a security problem? Report it privately, as <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a> describes.</li>
+              </ul>
+            </details>
+
+          </div>
+        </section>
+
+        <section class="fsection theme-mid" id="offline">
+          <div class="shell">
+            <p class="fcat">Privacy</p>
+            <h2>Offline. For real.</h2>
+            <div class="prose">
+              <p>
+                There&rsquo;s no account to create and nothing to install. On Windows and macOS you
+                unpack a ZIP file and open the app, on Linux you run an AppImage, and the journal file
+                can live anywhere, including a USB stick.
+              </p>
+              <p>
+                The app never goes online by itself. It connects only when you press Check for
+                updates, save a web page, or paste something with pictures and let it download them.
+              </p>
+              <p class="example">
+                <span>Example</span>You carry the app and your journal on a USB stick and use them on
+                a friend&rsquo;s computer. When you quit, the app deletes its working files.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <ul>
+                <li>Working files go in a new <code>wrenmi-XXXXXX</code> folder in the system's temporary folder and are removed on a normal quit. Settings are stored inside each journal.</li>
+                <li>Network requests happen only for downloading pictures from pasted content (setting: ask, always or never; ask by default), saving a web page, and the update check. They send no cookies or referrer, and a plain Chromium user agent.</li>
+                <li>More in the guide: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md#5-carrying-a-journal-on-a-usb-stick" target="_blank" rel="noopener noreferrer">carrying a journal on a USB stick</a>.</li>
+              </ul>
+            </details>
+
+          </div>
+        </section>
+
+        <section class="fsection theme-mid" id="computer">
+          <div class="shell">
+            <h2>Privacy on your computer</h2>
+            <div class="prose">
+              <p>
+                The journal locks after 5 minutes without use, or whatever you set in Settings
+                &rsaquo; Security &amp; Privacy &rsaquo; Password &amp; locking. It also locks straight
+                away when the screen locks or the computer goes to sleep. Text you copy from the
+                journal is cleared from the clipboard after 30&nbsp;seconds.
+              </p>
+              <p>
+                On macOS and Windows the window doesn&rsquo;t show up in screenshots, and it can be
+                covered when you switch to another app. Linux has no way to keep a window out of
+                screenshots.
+              </p>
+              <p>
+                Wrenmi warns you if your journal file is in Dropbox, OneDrive, iCloud Drive or a
+                similar folder. Those services keep old copies of the file, and two copies from
+                different times can show which journals were written to in between.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <ul>
+                <li>Screen-capture exclusion is not available on X11 or Wayland. On Linux, locking with the screen or on sleep depends on the desktop announcing it. Clipboard clearing also happens when the journal locks and when the app quits.</li>
+                <li>Synced and snapshot folders recognised: Dropbox, OneDrive, Nextcloud, ownCloud, Syncthing, iCloud Drive, <code>~/Library/CloudStorage</code>, Snapper and ZFS snapshots.</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <section class="fsection theme-light" id="writing">
+          <div class="shell">
+            <p class="fcat">Everyday</p>
+            <h2>Writing</h2>
+
+            <div class="prose">
+              <p>
+                You can write with formatting or in Markdown, with tables, maths, to-do lists and links
+                between entries. Photos, audio, PDFs and other files can be attached to an entry. A web
+                page can be saved into an entry as a PDF, pictures and all, and read later without an
+                internet connection.
+              </p>
+              <p>
+                Entries go into notebooks, which can sit inside other notebooks, and can have tags,
+                pins and custom fields. Search covers the titles and text of every entry. Each entry
+                keeps its earlier versions, so you can compare one with what the entry says now and
+                restore it.
+              </p>
+              <p>
+                You can import from Day One, Obsidian and Joplin, and from any app that exports
+                Markdown. The spellcheck works offline in British and American English, and words you
+                add are kept in the journal, not in your computer&rsquo;s dictionary. There are light
+                and dark themes, and the whole app works from the keyboard.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="fsection theme-light" id="data">
+          <div class="shell">
+            <h2>Backups and exports</h2>
+            <div class="prose">
+              <p>
+                Your journal is one file, so you back it up by copying it like any other file, while no journal in it is open. <em>Save
+                backup</em> in Settings &rsaquo; Storage &amp; Data &rsaquo; Backup does it for you.
+              </p>
+              <p>
+                You can take your writing out at any time: as an encrypted file for moving a journal
+                to another computer, as Markdown or JSON (in a password-protected ZIP unless you
+                choose otherwise), and entries as PDF, Word, OpenDocument or HTML.
+              </p>
+              <p>
+                If Wrenmi ever disappears, your journal can still be read with its password, and its
+                key if it uses one. The file format is published in full, and the app can save that
+                description as a text file to keep with your backups.
+              </p>
+            </div>
+
+            <details class="tech">
+              <summary>Technical details</summary>
+              <ul>
+                <li><em>Save backup</em> runs an integrity check, copies the whole container, flushes it to disk, reads it back and compares it byte for byte. A copy that fails is deleted.</li>
+                <li>The data needed to open each journal is stored twice and written one copy at a time, each flushed before the next. A power cut during a write leaves one good copy, and the damaged one is repaired on the next unlock.</li>
+                <li>Transfer files are encrypted with the journal's password through Argon2id, and identify themselves in their first 16 bytes.</li>
+                <li><a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/container-format.md" target="_blank" rel="noopener noreferrer">container-format.md</a> is enough to decrypt every entry and attachment with standard libraries. Section 14 is a checklist for an independent implementation.</li>
+                <li>More in the threat model: <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md#o24-an-export-is-easy-to-find" target="_blank" rel="noopener noreferrer">an export is easy to find</a> and <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md#o11-opening-one-container-from-two-computers-at-once" target="_blank" rel="noopener noreferrer">opening one container from two computers at once</a>.</li>
+              </ul>
+            </details>
+
+          </div>
+        </section>
+      </div>
+
+      <section class="page-end theme-light" hidden>
+        <div class="shell">
+          <p>
+            For the full list of what Wrenmi protects against, and what it doesn't, read the
+            <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">threat model</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer theme-dark">
+      <div class="shell">
+        <div class="foot-top">
+          <a class="brand" href="index.html">
+            <img class="brandmark" src="assets/wrenmi-icon.png" alt="" width="28" height="28">
+            <span>Wrenmi <small>Journal</small></span>
+          </a>
+
+          <div class="footer-links">
+            <a href="use-cases.html">Prying eyes</a>
+            <a href="features.html">Features</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">Threat model</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Using it safely</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal" target="_blank" rel="noopener noreferrer">Source code</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Report a vulnerability</a>
+          </div>
+        </div>
+        <p>Free software under the GNU GPL v3.</p>
+      </div>
+    </footer>
+  </body>
+</html>

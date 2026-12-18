@@ -28,14 +28,14 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      # Only Markdown changed: the jobs below are skipped, which a required check accepts as passed.
+      # Only Markdown or the website changed: the jobs below are skipped, which a required check accepts as passed.
       - id: diff
         env:
           BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             echo code=true >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BASE" "$GITHUB_SHA" | grep -qv '\.md$'; then
+          elif git diff --name-only "$BASE" "$GITHUB_SHA" | grep -v '^website/' | grep -qv '\.md$'; then
             echo code=true >> "$GITHUB_OUTPUT"
           else
             echo code=false >> "$GITHUB_OUTPUT"
@@ -129,9 +129,24 @@ jobs:
           name: sbom
           path: sbom.cyclonedx.json
 
+  website:
+    name: website
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Downloads and signing key match the README
+        run: node scripts/verify-website.mjs
+
   passed:
     name: CI passed
-    needs: [changes, check, supply-chain]
+    needs: [changes, check, supply-chain, website]
     if: always()
     runs-on: ubuntu-26.04
     steps:

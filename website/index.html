@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wrenmi Journal: encrypted journal for Linux, macOS and Windows</title>
+    <meta
+      name="description"
+      content="An encrypted journal for Linux, macOS and Windows. One file holds up to three journals, each with its own password, and nothing in the file shows how many."
+    >
+    <link rel="icon" type="image/png" href="assets/wrenmi-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+      <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
+      <symbol id="i-arrow-down-up" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+      <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+      <symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></symbol>
+      <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M16 2v20"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+      <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-sleepy" viewBox="0 0 24 24"><circle cx="10" cy="14" r="8"/><path d="M5.3 12q1.6 1.5 3.2 0"/><path d="M11.5 12q1.6 1.5 3.2 0"/><circle cx="10" cy="17.3" r="1.2"/><path d="M14 3.6h2.4L14 6.2h2.4"/><path d="M18 1.2h4.2L18 6h4.2"/></symbol>
+    </svg>
+
+    <header class="navwrap theme-light">
+      <nav class="shell">
+        <a class="brand" href="#top" aria-label="Wrenmi Journal home">
+          <img class="brandmark" src="assets/wrenmi-icon.png" alt="" width="38" height="38">
+          <span>Wrenmi <small>Journal</small></span>
+        </a>
+
+        <div class="navlinks">
+          <a href="#security">Security</a>
+          <a href="use-cases.html">Prying eyes</a>
+          <a href="features.html">Features</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+
+        <a class="btn primary" href="#desktop">Download</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero theme-light">
+        <div class="shell hero-inner">
+          <div class="hero-text">
+            <div class="overline"><span>Free and open source ·</span> <span>Linux, macOS and Windows</span></div>
+            <h1>Encrypted isn&rsquo;t the same as <span class="hidden-word">hidden</span></h1>
+            <p>
+              Encryption keeps strangers out, but not someone who forces you to unlock it. Wrenmi Journal keeps
+              up to three journals in one file, each with its own password, and nothing in the file
+              shows how many there are.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn primary" href="#desktop"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+              <a class="btn outline" href="#security">How it works</a>
+            </div>
+
+            <div class="os-jumps">
+              <span>Desktop:</span>
+              <a href="#desktop" data-os="linux"><span class="os-icon" data-icon="linux"></span>Linux</a>
+              <a href="#desktop" data-os="macos"><span class="os-icon" data-icon="macos"></span>macOS</a>
+              <a href="#desktop" data-os="windows"><span class="os-icon" data-icon="windows"></span>Windows</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="mock-wrap">
+              <img class="hero-picture" src="assets/hero-crows-laugh.webp" width="1536" height="1024" fetchpriority="high"
+                alt="Illustration: two crows stand over a locked journal. One says: They think they're safe because their journal is... encrypted! The other says: Ha-ha! Kraa! Kraa!">
+
+              <div class="locked-scene" role="img" hidden aria-label="Illustration: a typical encrypted journal on its lock screen, and someone saying: Oh, so you have a locked journal? Unlock it. Now!">
+                <div class="locked-window" aria-hidden="true">
+                  <div class="lw-titlebar">
+                    <span>&ldquo;Secure&rdquo; Journal</span>
+                    <span class="lw-controls"><svg class="ic"><use href="#i-minus"/></svg><svg class="ic"><use href="#i-square"/></svg><svg class="ic"><use href="#i-x"/></svg></span>
+                  </div>
+                  <div class="lw-body">
+                    <div class="lw-sidebar">
+                      <i></i>
+                      <i class="selected"></i>
+                      <i></i>
+                      <b></b>
+                    </div>
+                    <div class="lw-main">
+                      <svg class="lw-lock" viewBox="0 0 24 24"><rect x="3.5" y="10" width="17" height="12" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/><circle cx="12" cy="15" r="1.4" class="fill"/><path d="M12 15v3"/></svg>
+                      <div class="lw-title">You need a password!</div>
+                      <div class="lw-field">••••</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lw-bubble" aria-hidden="true">
+                  Oh, so you have a locked journal? Unlock it. <strong>NOW!</strong>
+                  <svg class="lw-tail" viewBox="0 0 40 22" preserveAspectRatio="none"><path d="M0 0 L40 22 L15 0"/></svg>
+                </div>
+
+                <div class="vault-float locked-badge" aria-hidden="true">
+                  <span class="lock-icon"><svg class="ic"><use href="#i-lock"/></svg></span>
+                  <span>
+                    <strong>Locked Journal</strong>
+                    <i></i>
+                  </span>
+                </div>
+              </div>
+
+              <div class="app-window" role="img" aria-label="Illustrative Wrenmi Journal window with an entry open" hidden>
+                <div class="aw-titlebar">
+                  <span class="aw-name"><img src="assets/wrenmi-icon.png" alt="">Wrenmi Journal</span>
+                  <span class="aw-controls"><svg class="ic"><use href="#i-minus"/></svg><svg class="ic"><use href="#i-square"/></svg><svg class="ic"><use href="#i-x"/></svg></span>
+                </div>
+
+                <div class="aw-body">
+                  <div class="aw-sidebar">
+                    <div class="aw-search"><svg class="ic"><use href="#i-search"/></svg>Search<span class="aw-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
+
+                    <div class="aw-shelf"><svg class="ic"><use href="#i-book-open"/></svg>NOTEBOOKS<span class="aw-shelf-tools"><svg class="ic"><use href="#i-arrow-down-up"/></svg><svg class="ic"><use href="#i-plus"/></svg></span></div>
+                    <div class="aw-book"><svg class="ic"><use href="#i-chevron-down"/></svg><svg class="ic"><use href="#i-book-open"/></svg>Daily Notes<span class="aw-count">3 entries</span></div>
+
+                    <div class="aw-entries">
+                      <div class="aw-entry selected">
+                        <span class="aw-date"><small>DEC</small><b>16</b><small>2026</small></span>
+                        <span class="aw-entry-text"><b>Weekend errands</b><span>Picked up a few things …</span><small>7:06 PM</small></span>
+                      </div>
+                      <div class="aw-entry">
+                        <span class="aw-date"><small>DEC</small><b>14</b><small>2026</small></span>
+                        <span class="aw-entry-text"><b>Book to read</b><span>Added a new book to …</span><small>8:21 PM</small></span>
+                      </div>
+                      <div class="aw-entry">
+                        <span class="aw-date"><small>DEC</small><b>12</b><small>2026</small></span>
+                        <span class="aw-entry-text"><b>A new recipe</b><span>Tried a simple pasta …</span><small>6:37 PM</small></span>
+                      </div>
+                    </div>
+
+                    <div class="aw-row">
+                      <span class="aw-btn pink"><svg class="ic"><use href="#i-plus"/></svg>Entry</span>
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-plus"/></svg>Notebook</span>
+                    </div>
+                    <div class="aw-usage"><span>Journal capacity</span><span>0% full</span><i></i></div>
+                    <div class="aw-row aw-foot">
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-trash"/></svg>Trash</span>
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-lock"/></svg>Lock</span>
+                      <span class="aw-btn pink"><svg class="ic"><use href="#i-settings"/></svg>Settings</span>
+                    </div>
+                  </div>
+
+                  <div class="aw-editor">
+                    <div class="aw-tools">
+                      <span class="aw-chip"><svg class="ic"><use href="#i-bookmark"/></svg>Bookmark</span>
+                      <span class="aw-chip"><svg class="ic"><use href="#i-calendar"/></svg>Due date</span>
+                      <span class="aw-toggle"><span class="on"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><span><svg class="ic"><use href="#i-book-open"/></svg>Reading</span></span>
+                    </div>
+
+                    <div class="aw-heading"><svg class="ic"><use href="#i-book-open"/></svg>Weekend errands</div>
+
+                    <div class="aw-format">
+                      <span class="aw-chip"><svg class="ic"><use href="#i-list"/></svg>Format ▾</span>
+                      <b>B</b><i>I</i><span class="aw-sep"></span>
+                      <span><svg class="ic"><use href="#i-table"/></svg>Table</span>
+                      <span><svg class="ic"><use href="#i-paperclip"/></svg>Attach</span>
+                    </div>
+
+                    <div class="aw-text">Picked up a few things in town today. Finally remembered to return the library books.</div>
+                    <ul class="aw-todo">
+                      <li>Buy coffee</li>
+                      <li>Water the plants</li>
+                      <li>Post the parcel</li>
+                    </ul>
+
+                    <div class="aw-bottom">
+                      <span class="aw-label">Tags</span>
+                      <span class="aw-tag">everyday <svg class="ic"><use href="#i-x"/></svg></span>
+                      <span class="aw-gap"></span>
+                      <span class="aw-btn light">Save</span>
+                      <span class="aw-btn crimson">Close</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-window night" role="img" aria-label="Illustrative Wrenmi Journal window in the dark theme, with a private entry open" hidden>
+                <div class="aw-titlebar">
+                  <span class="aw-name"><img src="assets/wrenmi-icon.png" alt="">Wrenmi Journal</span>
+                  <span class="aw-controls"><svg class="ic"><use href="#i-minus"/></svg><svg class="ic"><use href="#i-square"/></svg><svg class="ic"><use href="#i-x"/></svg></span>
+                </div>
+
+                <div class="aw-body">
+                  <div class="aw-sidebar">
+                    <div class="aw-search"><svg class="ic"><use href="#i-search"/></svg>Search<span class="aw-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
+
+                    <div class="aw-shelf"><svg class="ic"><use href="#i-book-open"/></svg>NOTEBOOKS<span class="aw-shelf-tools"><svg class="ic"><use href="#i-arrow-down-up"/></svg><svg class="ic"><use href="#i-plus"/></svg></span></div>
+                    <div class="aw-book"><svg class="ic"><use href="#i-chevron-down"/></svg><svg class="ic"><use href="#i-book-open"/></svg>Personal journal<span class="aw-count">3 entries</span></div>
+
+                    <div class="aw-entries">
+                      <div class="aw-entry selected">
+                        <span class="aw-date"><small>DEC</small><b>16</b><small>2026</small></span>
+                        <span class="aw-entry-text"><b>Things I never say</b><span>I keep wondering …</span><small>7:06 PM</small></span>
+                      </div>
+                      <div class="aw-entry">
+                        <span class="aw-date"><small>DEC</small><b>14</b><small>2026</small></span>
+                        <span class="aw-entry-text"><b>Monthly finances</b><span>Savings and expenses …</span><small>8:21 PM</small></span>
+                      </div>
+                      <div class="aw-entry">
+                        <span class="aw-date"><small>DEC</small><b>12</b><small>2026</small></span>
+                        <span class="aw-entry-text"><b>Medical notes</b><span>Test results and follow-up …</span><small>6:37 PM</small></span>
+                      </div>
+                    </div>
+
+                    <div class="aw-row">
+                      <span class="aw-btn pink"><svg class="ic"><use href="#i-plus"/></svg>Entry</span>
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-plus"/></svg>Notebook</span>
+                    </div>
+                    <div class="aw-usage"><span>Journal capacity</span><span>0% full</span><i></i></div>
+                    <div class="aw-row aw-foot">
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-trash"/></svg>Trash</span>
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-lock"/></svg>Lock</span>
+                      <span class="aw-btn pink"><svg class="ic"><use href="#i-settings"/></svg>Settings</span>
+                    </div>
+                  </div>
+
+                  <div class="aw-editor">
+                    <div class="aw-tools">
+                      <span class="aw-chip"><svg class="ic"><use href="#i-bookmark"/></svg>Bookmark</span>
+                      <span class="aw-chip"><svg class="ic"><use href="#i-calendar"/></svg>Due date</span>
+                      <span class="aw-toggle"><span class="on"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><span><svg class="ic"><use href="#i-book-open"/></svg>Reading</span></span>
+                    </div>
+
+                    <div class="aw-heading">Things I never say</div>
+
+                    <div class="aw-format">
+                      <span class="aw-chip"><svg class="ic"><use href="#i-list"/></svg>Format ▾</span>
+                      <b>B</b><i>I</i><span class="aw-sep"></span>
+                      <span><svg class="ic"><use href="#i-table"/></svg>Table</span>
+                      <span><svg class="ic"><use href="#i-paperclip"/></svg>Attach</span>
+                    </div>
+
+                    <div class="aw-text">There are things I find easier to write down than to say out loud.</div>
+                    <div class="aw-text">I have been questioning what I really want from life. I need space to figure that out, without anyone else's expectations.</div>
+                    <div class="aw-subhead">For myself</div>
+                    <div class="aw-text">Be honest about how I feel.</div>
+
+                    <div class="aw-bottom">
+                      <span class="aw-label">Tags</span>
+                      <span class="aw-tag">personal <svg class="ic"><use href="#i-x"/></svg></span>
+                      <span class="aw-tag">reflection <svg class="ic"><use href="#i-x"/></svg></span>
+                      <span class="aw-gap"></span>
+                      <span class="aw-btn light">Save</span>
+                      <span class="aw-btn crimson">Close</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vault-float" hidden>
+                <span class="lock-icon">⌑</span>
+                <span>
+                  <strong>Wrenmi Journal Vault</strong>
+                  <small>One encrypted file</small>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section difference theme-dark" id="security">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Meet <span>plausible deniability</span></h2>
+            <p>
+              Plausible deniability means you can give up a password without giving up everything.
+            </p>
+            <p>
+              Encryption on its own protects your journal only until someone forces you to type the
+              password. They can see the journal is there, so they know exactly what to demand. If
+              it's in an app you pay for, they don't even need to look: the payment ties the account
+              to your name. Once you type the password, they can read every entry. This matters when
+              refusing isn't an option: an official who doesn't need a reason, or someone at home who
+              won't take no for an answer.
+            </p>
+          </div>
+
+          <figure class="demo" id="deniability-demo" hidden>
+            <div class="demo-stage">
+              <div class="app-window demo-window" aria-hidden="true">
+                <div class="aw-titlebar">
+                  <span class="aw-name"><img src="assets/wrenmi-icon.png" alt="">Wrenmi Journal</span>
+                  <span class="aw-controls"><svg class="ic"><use href="#i-minus"/></svg><svg class="ic"><use href="#i-square"/></svg><svg class="ic"><use href="#i-x"/></svg></span>
+                </div>
+                <div class="demo-screen is-locked" data-show="1">
+                  <div class="aw-body" data-journal="1">
+                    <div class="aw-sidebar">
+                      <div class="aw-search"><svg class="ic"><use href="#i-search"/></svg>Search<span class="aw-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
+
+                      <div class="aw-shelf"><svg class="ic"><use href="#i-book-open"/></svg>NOTEBOOKS<span class="aw-shelf-tools"><svg class="ic"><use href="#i-arrow-down-up"/></svg><svg class="ic"><use href="#i-plus"/></svg></span></div>
+                      <div class="aw-book"><svg class="ic"><use href="#i-chevron-down"/></svg><svg class="ic"><use href="#i-book-open"/></svg>Daily Notes<span class="aw-count">3 entries</span></div>
+
+                      <div class="aw-entries">
+                        <div class="aw-entry selected">
+                          <span class="aw-date"><small>DEC</small><b>16</b><small>2026</small></span>
+                          <span class="aw-entry-text"><b>Weekend errands</b><span>Picked up a few things …</span><small>7:06 PM</small></span>
+                        </div>
+                        <div class="aw-entry">
+                          <span class="aw-date"><small>DEC</small><b>14</b><small>2026</small></span>
+                          <span class="aw-entry-text"><b>Book to read</b><span>Added a new book to …</span><small>8:21 PM</small></span>
+                        </div>
+                        <div class="aw-entry">
+                          <span class="aw-date"><small>DEC</small><b>12</b><small>2026</small></span>
+                          <span class="aw-entry-text"><b>A new recipe</b><span>Tried a simple pasta …</span><small>6:37 PM</small></span>
+                        </div>
+                      </div>
+
+                      <div class="aw-row">
+                        <span class="aw-btn pink"><svg class="ic"><use href="#i-plus"/></svg>Entry</span>
+                        <span class="aw-btn outline"><svg class="ic"><use href="#i-plus"/></svg>Notebook</span>
+                      </div>
+                      <div class="aw-usage"><span>Journal capacity</span><span>0% full</span><i></i></div>
+                      <div class="aw-row aw-foot">
+                        <span class="aw-btn outline"><svg class="ic"><use href="#i-trash"/></svg>Trash</span>
+                        <span class="aw-btn outline"><svg class="ic"><use href="#i-lock"/></svg>Lock</span>
+                        <span class="aw-btn pink"><svg class="ic"><use href="#i-settings"/></svg>Settings</span>
+                      </div>
+                    </div>
+
+                    <div class="aw-editor">
+                      <div class="aw-tools">
+                        <span class="aw-chip"><svg class="ic"><use href="#i-bookmark"/></svg>Bookmark</span>
+                        <span class="aw-chip"><svg class="ic"><use href="#i-calendar"/></svg>Due date</span>
+                        <span class="aw-toggle"><span class="on"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><span><svg class="ic"><use href="#i-book-open"/></svg>Reading</span></span>
+                      </div>
+
+                      <div class="aw-heading"><svg class="ic"><use href="#i-book-open"/></svg>Weekend errands</div>
+
+                      <div class="aw-format">
+                        <span class="aw-chip"><svg class="ic"><use href="#i-list"/></svg>Format ▾</span>
+                        <b>B</b><i>I</i><span class="aw-sep"></span>
+                        <span><svg class="ic"><use href="#i-table"/></svg>Table</span>
+                        <span><svg class="ic"><use href="#i-paperclip"/></svg>Attach</span>
+                      </div>
+
+                      <div class="aw-text">Picked up a few things in town today. Finally remembered to return the library books.</div>
+                      <ul class="aw-todo">
+                        <li>Buy coffee</li>
+                        <li>Water the plants</li>
+                        <li>Post the parcel</li>
+                      </ul>
+
+                      <div class="aw-bottom">
+                        <span class="aw-label">Tags</span>
+                        <span class="aw-tag">everyday <svg class="ic"><use href="#i-x"/></svg></span>
+                        <span class="aw-gap"></span>
+                        <span class="aw-btn light">Save</span>
+                        <span class="aw-btn crimson">Close</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="aw-body night" data-journal="2">
+                    <div class="aw-sidebar">
+                      <div class="aw-search"><svg class="ic"><use href="#i-search"/></svg>Search<span class="aw-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
+
+                      <div class="aw-shelf"><svg class="ic"><use href="#i-book-open"/></svg>NOTEBOOKS<span class="aw-shelf-tools"><svg class="ic"><use href="#i-arrow-down-up"/></svg><svg class="ic"><use href="#i-plus"/></svg></span></div>
+                      <div class="aw-book"><svg class="ic"><use href="#i-chevron-down"/></svg><svg class="ic"><use href="#i-book-open"/></svg>Personal journal<span class="aw-count">3 entries</span></div>
+
+                      <div class="aw-entries">
+                        <div class="aw-entry selected">
+                          <span class="aw-date"><small>DEC</small><b>16</b><small>2026</small></span>
+                          <span class="aw-entry-text"><b>Things I never say</b><span>I keep wondering …</span><small>7:06 PM</small></span>
+                        </div>
+                        <div class="aw-entry">
+                          <span class="aw-date"><small>DEC</small><b>14</b><small>2026</small></span>
+                          <span class="aw-entry-text"><b>Monthly finances</b><span>Savings and expenses …</span><small>8:21 PM</small></span>
+                        </div>
+                        <div class="aw-entry">
+                          <span class="aw-date"><small>DEC</small><b>12</b><small>2026</small></span>
+                          <span class="aw-entry-text"><b>Medical notes</b><span>Test results and follow-up …</span><small>6:37 PM</small></span>
+                        </div>
+                      </div>
+
+                      <div class="aw-row">
+                        <span class="aw-btn pink"><svg class="ic"><use href="#i-plus"/></svg>Entry</span>
+                        <span class="aw-btn outline"><svg class="ic"><use href="#i-plus"/></svg>Notebook</span>
+                      </div>
+                      <div class="aw-usage"><span>Journal capacity</span><span>0% full</span><i></i></div>
+                      <div class="aw-row aw-foot">
+                        <span class="aw-btn outline"><svg class="ic"><use href="#i-trash"/></svg>Trash</span>
+                        <span class="aw-btn outline"><svg class="ic"><use href="#i-lock"/></svg>Lock</span>
+                        <span class="aw-btn pink"><svg class="ic"><use href="#i-settings"/></svg>Settings</span>
+                      </div>
+                    </div>
+
+                    <div class="aw-editor">
+                      <div class="aw-tools">
+                        <span class="aw-chip"><svg class="ic"><use href="#i-bookmark"/></svg>Bookmark</span>
+                        <span class="aw-chip"><svg class="ic"><use href="#i-calendar"/></svg>Due date</span>
+                        <span class="aw-toggle"><span class="on"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><span><svg class="ic"><use href="#i-book-open"/></svg>Reading</span></span>
+                      </div>
+
+                      <div class="aw-heading">Things I never say</div>
+
+                      <div class="aw-format">
+                        <span class="aw-chip"><svg class="ic"><use href="#i-list"/></svg>Format ▾</span>
+                        <b>B</b><i>I</i><span class="aw-sep"></span>
+                        <span><svg class="ic"><use href="#i-table"/></svg>Table</span>
+                        <span><svg class="ic"><use href="#i-paperclip"/></svg>Attach</span>
+                      </div>
+
+                      <div class="aw-text">There are things I find easier to write down than to say out loud.</div>
+                      <div class="aw-text">I have been questioning what I really want from life. I need space to figure that out, without anyone else's expectations.</div>
+                      <div class="aw-subhead">For myself</div>
+                      <div class="aw-text">Be honest about how I feel.</div>
+
+                      <div class="aw-bottom">
+                        <span class="aw-label">Tags</span>
+                        <span class="aw-tag">personal <svg class="ic"><use href="#i-x"/></svg></span>
+                        <span class="aw-tag">reflection <svg class="ic"><use href="#i-x"/></svg></span>
+                        <span class="aw-gap"></span>
+                        <span class="aw-btn light">Save</span>
+                        <span class="aw-btn crimson">Close</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="aw-lock">
+                    <div class="aw-door">
+                      <img class="aw-door-mark" src="assets/wrenmi-mark.svg" alt="">
+                      <svg class="aw-wordmark" viewBox="0 0 1662 222" aria-hidden="true"><g transform="translate(-78 -49)"><path d="M79 55 H117 L182 190 L259 64 L332 190 L396 55 H434 L335 260 L259 130 L178 260 Z"/><path d="M259 195 L280 227 L259 259 L239 227 Z"/><path d="M505 55 H610 C648 55 676 81 676 117 C676 155 646 179 604 180 L694 264 H646 L557 180 H542 V264 H508 V154 Q508 149 514 149 H609 C632 149 647 136 647 117 C647 97 632 84 609 84 H524 Z"/><path d="M786 55 H963 L941 85 H808 Z M786 142 H947 Q950 142 950 146 V170 Q950 173 947 173 H810 Z M809 232 H941 L966 264 H781 Z"/><path d="M1052 54 L1208 194 V58 Q1208 55 1211 55 H1238 Q1241 55 1241 58 V269 L1084 128 V261 Q1084 264 1081 264 H1055 Q1052 264 1052 261 Z"/><path d="M1348 51 L1464 145 L1577 50 V264 H1545 V120 L1464 187 L1382 121 V264 H1348 Z"/><path d="M1464 195 L1486 226 L1464 259 L1443 226 Z"/><rect x="1704" y="55" width="35" height="209" rx="2"/></g></svg>
+                      <div class="aw-tagline">Secure digital journal</div>
+
+                      <div class="aw-door-title">Open your journal</div>
+                      <div class="aw-back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Choose a different file</div>
+                      <div class="aw-picked">
+                        <span class="aw-tile"><svg viewBox="0 0 24 24"><path d="M6 3.5h7l5 5V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5Z"/><path d="M13 3.5V9h5"/></svg></span>
+                        some-journal-vault
+                      </div>
+                      <div class="aw-field-label">Password</div>
+                      <div class="aw-password">
+                        <span class="aw-dots"></span><span class="aw-caret"></span>
+                        <svg class="aw-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                      </div>
+                      <div class="aw-check"><i></i>Use a security key</div>
+                      <div class="aw-open">Open</div>
+                      <div class="aw-forgot">Forgot your password? Use your recovery words</div>
+                    </div>
+                    <div class="aw-door-foot">
+                      <span>Wrenmi Journal · v1.0.0</span>
+                      <span class="aw-updates">Check for updates</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <figcaption class="demo-meta">
+              <span class="demo-caption">
+                <span class="demo-badge" data-password="locked">Locked</span>
+                <span class="demo-label">One encrypted file</span>
+              </span>
+              <span class="demo-controls" hidden>
+                <button type="button" class="demo-btn" data-demo="play" aria-label="Pause animation" title="Pause animation"><svg class="ic"><use href="#i-pause"/></svg></button>
+                <button type="button" class="demo-btn" data-demo="replay" aria-label="Replay animation" title="Replay animation"><svg class="ic"><use href="#i-rotate-ccw"/></svg></button>
+                <button type="button" class="demo-btn" data-demo="switch" aria-label="Show the other journal" title="Show the other journal"><svg class="ic"><use href="#i-arrow-left-right"/></svg></button>
+              </span>
+            </figcaption>
+            <div class="demo-timeline" aria-hidden="true"><span></span></div>
+            <p class="visual-label">Illustrative app preview</p>
+            <p class="sr-only">
+              An animation of one file opened with two passwords. The file is locked. Password 1
+              is typed and an everyday journal opens. It locks again, password 2 is typed, and a
+              separate private journal opens from the same file.
+            </p>
+          </figure>
+
+          <figure class="dn is-open" id="deniability-switch" data-show="a">
+            <div class="dn-stage">
+              <div class="dn-file">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><rect x="8" y="13.5" width="8" height="5.5" rx="1"/><path d="M10 13.5V12a2 2 0 0 1 4 0v1.5"/></svg>
+                <strong>my-journal.vault</strong>
+                <span>One encrypted file</span>
+              </div>
+
+              <div class="dn-wires" aria-hidden="true">
+                <span class="dn-wire" data-key="a"></span>
+                <span class="dn-wire" data-key="b"></span>
+              </div>
+
+              <div class="dn-route">
+                <div class="dn-links" aria-hidden="true">
+                  <span class="dn-link" data-key="a"></span>
+                  <span class="dn-link" data-key="b"></span>
+                  <span class="dn-arrow"></span>
+                </div>
+                <div class="dn-keys">
+                  <button type="button" class="dn-key" data-key="a" aria-pressed="true">
+                    <span class="dn-key-head"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Password A<svg class="ic dn-ok" aria-hidden="true"><use href="#i-circle-check"/></svg></span>
+                    <span class="dn-field" aria-hidden="true"><i class="is-typed"></i><i class="is-typed"></i><i class="is-typed"></i><i class="is-typed"></i><i class="is-typed"></i><i class="is-typed"></i><i class="is-typed"></i><i class="is-typed"></i><b class="dn-caret"></b></span>
+                    <span class="dn-name">Everyday journal</span>
+                    <span class="dn-bar" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="dn-key" data-key="b" aria-pressed="false">
+                    <span class="dn-key-head"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Password B<svg class="ic dn-ok" aria-hidden="true"><use href="#i-circle-check"/></svg></span>
+                    <span class="dn-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="dn-caret"></b></span>
+                    <span class="dn-name">Private journal</span>
+                    <span class="dn-bar" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="dn-view" aria-hidden="true">
+                <div class="dn-window">
+                  <div class="dn-titlebar">
+                    <span><img src="assets/wrenmi-icon-plain.png" alt="">Wrenmi Journal</span>
+                    <span class="dn-controls"><svg class="ic"><use href="#i-minus"/></svg><svg class="ic"><use href="#i-square"/></svg><svg class="ic"><use href="#i-x"/></svg></span>
+                  </div>
+
+                  <div class="dn-screen" data-journal="a">
+                    <div class="dn-body" data-journal="a">
+                      <div class="dn-side">
+                        <div class="dn-search"><svg class="ic"><use href="#i-search"/></svg>Search</div>
+                        <div class="dn-shelf"><svg class="ic"><use href="#i-book-open"/></svg>NOTEBOOKS</div>
+                        <div class="dn-book"><svg class="ic"><use href="#i-chevron-down"/></svg>Daily notes</div>
+                        <div class="dn-entry is-selected"><span class="dn-date"><small>DEC</small><b>16</b></span><span class="dn-entry-text"><b>Weekend errands</b><span>Picked up a few things…</span></span></div>
+                        <div class="dn-entry"><span class="dn-date"><small>DEC</small><b>14</b></span><span class="dn-entry-text"><b>Books to read</b><span>Added a new book…</span></span></div>
+                        <div class="dn-entry"><span class="dn-date"><small>DEC</small><b>12</b></span><span class="dn-entry-text"><b>A new recipe</b><span>Tried a simple pasta…</span></span></div>
+                      </div>
+                      <div class="dn-page">
+                        <div class="dn-tools"><svg class="ic"><use href="#i-bookmark"/></svg><svg class="ic"><use href="#i-calendar"/></svg><span class="dn-edit"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><svg class="ic"><use href="#i-book-open"/></svg></div>
+                        <div class="dn-title">Weekend errands</div>
+                        <div class="dn-format"><svg class="ic"><use href="#i-list"/></svg><b>B</b><i>I</i><svg class="ic"><use href="#i-table"/></svg><svg class="ic"><use href="#i-paperclip"/></svg></div>
+                        <p>Picked up a few things in town today. Finally remembered to return the library books.</p>
+                        <ul class="dn-todo">
+                          <li>Buy coffee</li>
+                          <li>Water the plants</li>
+                          <li>Post the parcel</li>
+                        </ul>
+                        <div class="dn-foot"><span class="dn-tag">everyday</span><span class="dn-close">Close</span></div>
+                      </div>
+                    </div>
+
+                    <div class="dn-body night" data-journal="b">
+                      <div class="dn-side">
+                        <div class="dn-search"><svg class="ic"><use href="#i-search"/></svg>Search</div>
+                        <div class="dn-shelf"><svg class="ic"><use href="#i-book-open"/></svg>NOTEBOOKS</div>
+                        <div class="dn-book"><svg class="ic"><use href="#i-chevron-down"/></svg>Personal journal</div>
+                        <div class="dn-entry is-selected"><span class="dn-date"><small>DEC</small><b>16</b></span><span class="dn-entry-text"><b>Things I never say</b><span>I keep wondering…</span></span></div>
+                        <div class="dn-entry"><span class="dn-date"><small>DEC</small><b>14</b></span><span class="dn-entry-text"><b>Monthly finances</b><span>Savings and expenses…</span></span></div>
+                        <div class="dn-entry"><span class="dn-date"><small>DEC</small><b>12</b></span><span class="dn-entry-text"><b>Medical notes</b><span>Test results…</span></span></div>
+                      </div>
+                      <div class="dn-page">
+                        <div class="dn-tools"><svg class="ic"><use href="#i-bookmark"/></svg><svg class="ic"><use href="#i-calendar"/></svg><span class="dn-edit"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><svg class="ic"><use href="#i-book-open"/></svg></div>
+                        <div class="dn-title">Things I never say</div>
+                        <div class="dn-format"><svg class="ic"><use href="#i-list"/></svg><b>B</b><i>I</i><svg class="ic"><use href="#i-table"/></svg><svg class="ic"><use href="#i-paperclip"/></svg></div>
+                        <p>There are things I find easier to write down than to say out loud.</p>
+                        <p>I've been questioning what I really want from life.</p>
+                        <p class="dn-sub">For myself</p>
+                        <p>Be honest about how I feel.</p>
+                        <div class="dn-foot"><span class="dn-tag">personal</span><span class="dn-close">Close</span></div>
+                      </div>
+                    </div>
+
+                    <div class="dn-lock"><svg class="ic"><use href="#i-lock"/></svg>Locked</div>
+                  </div>
+                </div>
+
+                <div class="dn-sticker" data-journal="a">
+                  <svg class="ic"><use href="#i-sleepy"/></svg>
+                  <span><b>Everyday journal</b>Nothing to see here!</span>
+                </div>
+                <div class="dn-sticker" data-journal="b">
+                  <svg class="ic"><use href="#i-shield-check"/></svg>
+                  <span><b>Real private journal</b>For your eyes only.</span>
+                </div>
+              </div>
+
+              <button type="button" class="demo-btn dn-pause" aria-label="Pause animation" title="Pause animation" hidden><svg class="ic"><use href="#i-pause"/></svg></button>
+            </div>
+
+            <figcaption class="dn-caption">
+              Wrenmi can keep a second journal in the same file, with its own password. If you're made
+              to unlock the file, you open your everyday journal. It works like any other journal, and
+              nothing in the file shows that another one is there.
+            </figcaption>
+            <p class="sr-only">
+              One encrypted file with two passwords. Password A opens an everyday journal, and
+              password B opens a separate private journal from the same file.
+            </p>
+          </figure>
+
+          <div class="compare" hidden>
+            <div class="compare-card">
+              <h3>A typical encrypted journal</h3>
+              <div class="unlock">
+                <span class="unlock-pw">Your password</span>
+                <span class="unlock-arrow" aria-hidden="true">→</span>
+                <span class="unlock-result">Every entry</span>
+              </div>
+              <p>
+                There's one password and it's clear there's a journal to open. Once you're made to
+                type it, they can read everything.
+              </p>
+            </div>
+
+            <div class="compare-card wrenmi">
+              <h3>Wrenmi Journal</h3>
+              <div class="unlock">
+                <span class="unlock-pw">Password 1</span>
+                <span class="unlock-arrow" aria-hidden="true">→</span>
+                <span class="unlock-result">Bin day, dentist, library books</span>
+              </div>
+              <div class="unlock">
+                <span class="unlock-pw">Password 2</span>
+                <span class="unlock-arrow" aria-hidden="true">→</span>
+                <span class="unlock-result">What you actually write about</span>
+              </div>
+              <p>
+                Each password opens only its own journal, and the file looks the same whether it
+                holds one journal or three. Give up a password and they read the journal it opens.
+              </p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Security features" id="feature-tabs">
+            <button class="tab" role="tab" aria-selected="true" data-feature="deniability"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/></svg>Hidden journals</button>
+            <button class="tab" role="tab" aria-selected="false" data-feature="unrecognisable"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3"/><path d="M8 11c0 -.848 .264 -1.634 .713 -2.28m2.4 -1.621a4 4 0 0 1 4.887 3.901l0 1"/><path d="M12 12v1a14 14 0 0 0 2.5 8"/><path d="M8 15a18 18 0 0 0 1.8 6"/><path d="M4.9 19a22 22 0 0 1 -.9 -7v-1a8 8 0 0 1 1.854 -5.143m2.176 -1.825a8 8 0 0 1 7.97 .018"/><path d="M3 3l18 18"/></svg>Unrecognisable</button>
+            <button class="tab" role="tab" aria-selected="false" data-feature="keys"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0"/><path d="M15 9h.01"/></svg>Security keys</button>
+            <button class="tab" role="tab" aria-selected="false" data-feature="open"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg>Open source</button>
+          </div>
+
+          <div class="feature-card" id="feature-panel" role="tabpanel"></div>
+
+          <div class="section-links" hidden>
+            <a class="textlink" href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">Threat model →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section theme-mid" id="journal">
+        <div class="shell">
+          <div class="section-head">
+            <h2>The journal part</h2>
+            <p>Write your way, save web pages to read offline, keep photos and audio with your entries, and much more!</p>
+          </div>
+
+          <div class="journal-split">
+            <div class="journal-art">
+              <div class="app-bit" aria-hidden="true" hidden>
+                <div class="mock-top">
+                  <span class="mock-title"><img class="mock-icon" src="assets/wrenmi-icon.png" alt="">Wrenmi Journal</span>
+                  <span class="dots"><i></i><i></i><i></i></span>
+                </div>
+                <div class="mini-toolbar">
+                  <span><b>B</b></span><span><i>I</i></span><span>H</span><span>☑</span><span>⊞</span><span>∑</span><span>↗</span>
+                </div>
+                <div class="mini-page">
+                  <span class="date">16 DECEMBER · WEDNESDAY</span>
+                  <strong>Lisbon, day three</strong>
+                  <p>
+                    Up to the castle before the crowds, then the long walk down to the river.
+                    Lunch at the same café as <span class="entry-link">Day two</span>.
+                  </p>
+                  <ul class="mini-todo">
+                    <li class="done">Postcards for Gran</li>
+                    <li>Book the tram tour</li>
+                  </ul>
+                  <div class="mini-row">
+                    <table class="mini-table">
+                      <tr><th>Spent</th><th>€</th></tr>
+                      <tr><td>Tram</td><td>6.40</td></tr>
+                      <tr><td>Lunch</td><td>14.50</td></tr>
+                    </table>
+                    <div class="mini-math">
+                      <span class="frac"><span>12 400 + 15 100</span><span>2</span></span>
+                      <span>= 13 750 steps a day</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-window jw-window" data-view="write" aria-hidden="true">
+                <div class="aw-titlebar">
+                  <span class="aw-name"><img class="aw-icon-plain" src="assets/wrenmi-icon-plain.png" alt="">Wrenmi Journal</span>
+                  <span class="aw-controls"><svg class="ic"><use href="#i-minus"/></svg><svg class="ic"><use href="#i-square"/></svg><svg class="ic"><use href="#i-x"/></svg></span>
+                </div>
+
+                <div class="jw-body">
+                  <div class="aw-sidebar">
+                    <div class="aw-search"><svg class="ic"><use href="#i-search"/></svg>Search<span class="aw-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
+                    <div class="jw-tree">
+                      <div class="aw-shelf"><svg class="ic"><use href="#i-book-open"/></svg>NOTEBOOKS<span class="aw-shelf-tools"><svg class="ic"><use href="#i-arrow-down-up"/></svg><svg class="ic"><use href="#i-plus"/></svg></span></div>
+                      <div class="jw-imp">
+                        <div class="jw-imp-in">
+                          <div class="jw-imp-pad">
+                            <div class="aw-book"><svg class="ic"><use href="#i-chevron-down"/></svg><svg class="ic"><use href="#i-book-open"/></svg>Imported Entries<span class="aw-count">6 entries</span></div>
+                            <div class="aw-entries">
+                            <div class="jw-entry selected" style="--i: 0"><svg class="ic"><use href="#i-file"/></svg><span><b>Sunday at the allotment</b><small>DEC 16, 2026 &bull; 7:31 PM</small></span></div>
+                            <div class="jw-entry" style="--i: 1"><svg class="ic"><use href="#i-file"/></svg><span><b>Books to read this winter</b><small>DEC 16, 2026 &bull; 7:31 PM</small></span></div>
+                            <div class="jw-entry" style="--i: 2"><svg class="ic"><use href="#i-file"/></svg><span><b>Gran&rsquo;s lemon drizzle</b><small>DEC 16, 2026 &bull; 7:31 PM</small></span></div>
+                            <div class="jw-entry" style="--i: 3"><svg class="ic"><use href="#i-file"/></svg><span><b>A weekend in the Lakes</b><small>DEC 16, 2026 &bull; 7:31 PM</small></span></div>
+                            <div class="jw-entry" style="--i: 4"><svg class="ic"><use href="#i-file"/></svg><span><b>Ideas for the garden</b><small>DEC 16, 2026 &bull; 7:31 PM</small></span></div>
+                            <div class="jw-entry" style="--i: 5"><svg class="ic"><use href="#i-file"/></svg><span><b>Running log</b><small>DEC 16, 2026 &bull; 7:31 PM</small></span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="aw-book"><svg class="ic"><use href="#i-chevron-down"/></svg><svg class="ic"><use href="#i-book-open"/></svg>Journal<span class="aw-count">3 entries</span></div>
+                      <div class="aw-entries">
+                        <div class="jw-entry jw-welcome selected"><svg class="ic"><use href="#i-file"/></svg><span><b><img src="assets/wrenmi-mark.svg" alt="">Welcome to Wrenmi Journal</b><small>DEC 16, 2026 &bull; 7:06 PM</small></span></div>
+                        <div class="jw-entry"><svg class="ic"><use href="#i-file"/></svg><span><b>Your password and recovery words</b><small>DEC 16, 2026 &bull; 7:06 PM</small></span></div>
+                        <div class="jw-entry"><svg class="ic"><use href="#i-file"/></svg><span><b>Finding your way around</b><small>DEC 16, 2026 &bull; 7:06 PM</small></span></div>
+                      </div>
+                    </div>
+                    <div class="aw-row jw-new">
+                      <span class="aw-btn pink"><svg class="ic"><use href="#i-plus"/></svg>Entry</span>
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-plus"/></svg>Notebook</span>
+                    </div>
+                    <div class="aw-usage"><span>Journal capacity</span><span class="jw-used">10% full</span><i></i></div>
+                    <div class="aw-row aw-foot">
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-trash"/></svg>Trash</span>
+                      <span class="aw-btn outline"><svg class="ic"><use href="#i-lock"/></svg>Lock</span>
+                      <span class="aw-btn pink jw-settings-btn"><svg class="ic"><use href="#i-settings"/></svg>Settings</span>
+                    </div>
+                  </div>
+
+                  <div class="aw-editor jw-editor jw-main">
+                    <div class="jw-top">
+                      <span class="jw-crumbs"><u>Journal</u><span class="jw-green">Move to another notebook</span></span>
+                      <span class="aw-chip"><svg class="ic"><use href="#i-bookmark"/></svg>Bookmark</span>
+                      <span class="jw-pair"><span class="on">Aa</span><span>M&darr;</span></span>
+                      <span class="jw-pair"><span class="on"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><span><svg class="ic"><use href="#i-book-open"/></svg>Reading</span></span>
+                    </div>
+                    <div class="aw-heading"><img src="assets/wrenmi-mark.svg" alt="">Welcome to Wrenmi Journal</div>
+                    <div class="aw-format">
+                      <span class="aw-chip"><svg class="ic"><use href="#i-list"/></svg>Format &#9662;</span>
+                      <b class="jw-b">B</b><i class="jw-i">I</i><span class="aw-sep"></span>
+                      <span><svg class="ic"><use href="#i-table"/></svg>Table</span>
+                      <span><svg class="ic"><use href="#i-paperclip"/></svg>Attach</span>
+                      <span class="jw-find"><svg class="ic"><use href="#i-search"/></svg>Find in entry</span>
+                    </div>
+
+                    <div class="jw-prose">
+                      <p class="jw-p1">This journal is stored in <b>one encrypted file</b> on this computer, and opens with its password. There is no account and no server.</p>
+                      <p class="jw-p2"><i>internal links:</i></p>
+                      <ul>
+                        <li><u>Your password and recovery words</u></li>
+                        <li><u>Finding your way around</u></li>
+                      </ul>
+                    </div>
+
+                    <div class="jw-files">
+                      <div class="jw-file jw-web">
+                        <span class="jw-tile" data-kind="pdf"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg><b>PDF</b><span class="jw-globe"><svg class="ic"><use href="#i-globe"/></svg></span></span>
+                        <span class="jw-file-text">
+                          <b>Right to privacy - Wikipedia.pdf</b>
+                          <span class="jw-meta"><span class="jw-green"><svg class="ic"><use href="#i-globe"/></svg><u>en.wikipedia.org</u><svg class="ic"><use href="#i-arrow-up-right"/></svg></span><span class="jw-pipe"></span>PDF document &middot; 0.8 MB</span>
+                          <span class="jw-ftag">interesting article</span>
+                        </span>
+                        <span class="jw-pill"><svg class="ic"><use href="#i-globe"/></svg>From web</span>
+                        <span class="jw-acts"><i><svg class="ic"><use href="#i-eye"/></svg></i><i><svg class="ic"><use href="#i-download"/></svg></i><i><svg class="ic"><use href="#i-ellipsis"/></svg></i></span>
+                      </div>
+                      <div class="jw-file jw-audio">
+                        <span class="jw-tile" data-kind="audio"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg><b>MP3</b></span>
+                        <span class="jw-file-text">
+                          <b>Morning voice note.mp3</b>
+                          <span class="jw-meta">MP3 audio &middot; 3:59 &middot; 9.1 MB</span>
+                        </span>
+                        <span class="jw-player"><i class="jw-play"><svg class="ic"><use href="#i-play"/></svg></i>0:00<span class="jw-wave"></span>3:59<svg class="ic"><use href="#i-repeat"/></svg><span class="jw-pipe"></span><svg class="ic"><use href="#i-ellipsis"/></svg></span>
+                      </div>
+                      <div class="jw-file jw-doc">
+                        <span class="jw-tile" data-kind="document"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg><b>DOCX</b></span>
+                        <span class="jw-file-text">
+                          <b>Tenancy agreement.docx</b>
+                          <span class="jw-meta">Word document &middot; 0.5 MB</span>
+                          <span class="jw-ftag">never-forget</span>
+                        </span>
+                        <span class="jw-acts"><i><svg class="ic"><use href="#i-download"/></svg></i><i><svg class="ic"><use href="#i-ellipsis"/></svg></i></span>
+                      </div>
+                    </div>
+
+                    <div class="jw-tags">
+                      <span class="aw-label">Tags</span>
+                      <span class="aw-tag">welcome<svg class="ic"><use href="#i-x"/></svg></span>
+                      <span class="aw-tag jw-tag-web"><svg class="ic clip"><use href="#i-paperclip"/></svg>interesting article<svg class="ic"><use href="#i-x"/></svg></span>
+                      <span class="aw-tag jw-tag-doc"><svg class="ic clip"><use href="#i-paperclip"/></svg>never-forget<svg class="ic"><use href="#i-x"/></svg></span>
+                      <span class="jw-add">Add another</span>
+                    </div>
+                    <div class="jw-actions">
+                      <span class="aw-btn pink">Copy link</span>
+                      <span class="aw-btn pink">History</span>
+                      <span class="aw-btn pink">Export as&hellip;</span>
+                      <span class="aw-gap"></span>
+                      <span class="aw-btn outline">Save</span>
+                      <span class="aw-btn pink">Close</span>
+                    </div>
+                  </div>
+
+                  <div class="aw-editor jw-editor jw-imp-editor">
+                    <div class="jw-top">
+                      <span class="jw-crumbs"><u>Imported Entries</u><span class="jw-green">Move to another notebook</span></span>
+                      <span class="aw-chip"><svg class="ic"><use href="#i-bookmark"/></svg>Bookmark</span>
+                      <span class="jw-pair"><span class="on">Aa</span><span>M&darr;</span></span>
+                      <span class="jw-pair"><span class="on"><svg class="ic"><use href="#i-pencil"/></svg>Edit</span><span><svg class="ic"><use href="#i-book-open"/></svg>Reading</span></span>
+                    </div>
+                    <div class="aw-heading"><svg class="ic"><use href="#i-smile"/></svg>Sunday at the allotment</div>
+                    <div class="aw-format">
+                      <span class="aw-chip"><svg class="ic"><use href="#i-list"/></svg>Format &#9662;</span>
+                      <b>B</b><i>I</i><span class="aw-sep"></span>
+                      <span><svg class="ic"><use href="#i-table"/></svg>Table</span>
+                      <span><svg class="ic"><use href="#i-paperclip"/></svg>Attach</span>
+                      <span class="jw-find"><svg class="ic"><use href="#i-search"/></svg>Find in entry</span>
+                    </div>
+                    <div class="jw-prose">
+                      <p>Planted the last of the garlic and cleared the old bean canes. The robin followed me up and down the beds all morning.</p>
+                      <p>Jobs for next week:</p>
+                      <ul>
+                        <li>String for the sweet peas</li>
+                        <li>Ask Pat about the spare shed key</li>
+                        <li>Order seed potatoes</li>
+                      </ul>
+                    </div>
+                    <div class="jw-tags">
+                      <span class="aw-label">Tags</span>
+                      <span class="jw-add">Add a tag</span>
+                    </div>
+                    <div class="jw-actions">
+                      <span class="aw-btn pink">Copy link</span>
+                      <span class="aw-btn outline">History</span>
+                      <span class="aw-btn pink">Export as&hellip;</span>
+                      <span class="aw-gap"></span>
+                      <span class="aw-btn outline">Save</span>
+                      <span class="aw-btn pink">Close</span>
+                    </div>
+                  </div>
+
+                  <div class="jw-settings" data-source="wrenmi">
+                    <div class="aw-sidebar ws-side">
+                      <div class="aw-search"><svg class="ic"><use href="#i-search"/></svg>Find a setting&hellip;</div>
+                      <div class="ws-nav">
+                        <span class="ws-sec"><svg class="ic"><use href="#i-palette"/></svg>Appearance<svg class="ic"><use href="#i-chevron-right"/></svg></span>
+                        <span class="ws-sec"><svg class="ic"><use href="#i-pencil"/></svg>Editor<svg class="ic"><use href="#i-chevron-right"/></svg></span>
+                        <span class="ws-sec"><svg class="ic"><use href="#i-shield"/></svg>Security &amp; Privacy<svg class="ic"><use href="#i-chevron-right"/></svg></span>
+                        <span class="ws-sec on"><svg class="ic"><use href="#i-hard-drive"/></svg>Storage &amp; Data<svg class="ic"><use href="#i-chevron-down"/></svg></span>
+                        <span class="ws-sub">
+                          <span>Storage</span>
+                          <span class="ws-sub2"><span>Space used</span><span>Journal size</span></span>
+                          <span>Files</span>
+                          <span>Pictures</span>
+                          <span>Versions</span>
+                          <span>Trash</span>
+                          <span>Backup</span>
+                          <span class="ws-sub2"><span>Backup</span><span>Without Wrenmi Journal</span></span>
+                          <span class="on">Import</span>
+                          <span>Export</span>
+                          <span class="ws-sub2"><span>Encrypted copy</span><span>Readable copy</span></span>
+                        </span>
+                        <span class="ws-sec"><svg class="ic"><use href="#i-sliders"/></svg>Advanced<svg class="ic"><use href="#i-chevron-right"/></svg></span>
+                      </div>
+                      <div class="aw-usage"><span>Journal capacity</span><span>10% full</span><i></i></div>
+                      <div class="aw-row">
+                        <span class="aw-btn outline"><svg class="ic"><use href="#i-lock"/></svg>Lock</span>
+                        <span class="aw-btn pink"><svg class="ic"><use href="#i-undo"/></svg>Journal</span>
+                      </div>
+                    </div>
+
+                    <div class="ws-main">
+                      <div class="ws-head">
+                        <span class="ws-title"><svg class="ic"><use href="#i-settings"/></svg>Settings</span>
+                        <span class="aw-btn pink">Back to the journal</span>
+                        <span class="ws-crumbs"><u>Storage &amp; Data</u> &rsaquo; Import</span>
+                      </div>
+                      <div class="ws-page">
+                        <b class="ws-h">Import</b>
+                        <p>Bring entries in from another app or another journal.</p>
+                        <b class="ws-h2">Import from</b>
+                        <p class="ws-quiet">Choose the app the export came from. Wrenmi Journal checks the file against it.</p>
+                        <div class="ws-cards">
+                          <span class="ws-card ws-wrenmi"><span class="ws-icon"><img src="assets/wrenmi-mark.svg" alt=""></span><span class="ws-card-text"><b>Wrenmi Journal</b>Another journal: a transfer file or a JSON export.</span><i class="ws-radio"><svg class="ic"><use href="#i-check"/></svg></i></span>
+                          <span class="ws-card"><span class="ws-icon"><svg class="ic"><use href="#i-calendar"/></svg></span><span class="ws-card-text"><b>Day One</b>Day One&rsquo;s JSON export, with its pictures.</span><i class="ws-radio"><svg class="ic"><use href="#i-check"/></svg></i></span>
+                          <span class="ws-card ws-md"><span class="ws-icon"><svg class="ic"><use href="#i-file"/></svg><span class="ws-md-mark">M&darr;</span></span><span class="ws-card-text"><b>Markdown</b>Markdown notes from any app: the files, their folder or a ZIP.</span><i class="ws-radio"><svg class="ic"><use href="#i-check"/></svg></i></span>
+                          <span class="ws-card"><span class="ws-icon"><svg class="ic"><use href="#i-gem"/></svg></span><span class="ws-card-text"><b>Obsidian</b>An Obsidian vault, with its links, properties and bookmarks.</span><i class="ws-radio"><svg class="ic"><use href="#i-check"/></svg></i></span>
+                          <span class="ws-card"><span class="ws-icon"><svg class="ic"><use href="#i-notebook"/></svg></span><span class="ws-card-text"><b>Joplin</b>Notes, notebooks, tags and pictures, from a JEX file or Joplin itself.</span><i class="ws-radio"><svg class="ic"><use href="#i-check"/></svg></i></span>
+                        </div>
+                        <b class="ws-h2">Import into this journal</b>
+                        <p class="ws-quiet">Imported entries go into a new notebook. Nothing already here moves, and importing the same file again skips what is already here.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="jw-dim"></div>
+                <div class="jw-dialog jw-web-dialog">
+                  <b class="jw-dialog-title">Add a web page</b>
+                  <p>Saves this page as a PDF on this entry, as it looks today, using the site's print layout where it has one.</p>
+                  <span class="jw-label">Address</span>
+                  <span class="jw-input"><span class="jw-url">https://en.wikipedia.org/wiki/Right_to_privacy</span><span class="jw-input-caret"></span></span>
+                  <p class="jw-hint"><b>en.wikipedia.org</b>, and the sites it keeps its pictures and fonts on, will see your internet address and the time. Nothing is sent from your browser or this journal, and nothing on the page is run.</p>
+                  <p class="jw-quiet">Pages built by JavaScript, and pages behind a login or a cookie notice, cannot be kept this way.</p>
+                  <span class="jw-option"><span><b>Choose which pages to keep</b>Leave out a page of header, or the ads and footer at the end.</span><i></i></span>
+                  <span class="jw-dialog-btns"><span class="aw-btn pink">Cancel</span><span class="aw-btn pink jw-add-page">Add page</span></span>
+                </div>
+                <div class="jw-dialog jw-history" data-pick="new">
+                  <b class="jw-dialog-title">Earlier versions</b>
+                  <p class="jw-quiet">Kept before each time you wrote in this entry: the last 20, or every one from the last 30 days.</p>
+                  <div class="jh-cols">
+                    <div class="jh-list">
+                      <span class="jh-group">Today</span>
+                      <span class="jh-card jh-new"><b>Dec 16, 2026 at 7:24 PM</b><span>Before you wrote &middot; 0.3 KB</span><span>Changed after it: added 2 links</span></span>
+                      <span class="jh-group">Earlier</span>
+                      <span class="jh-card"><b>Dec 14, 2026 at 9:12 AM</b><span>Before you wrote &middot; 0.2 KB</span><span>Changed after it: 5 words</span></span>
+                      <span class="jh-card jh-old"><b>Dec 9, 2026 at 8:40 PM</b><span>Before you wrote &middot; 0.2 KB</span><span>Changed after it: 7 words</span></span>
+                    </div>
+                    <div class="jh-pane">
+                      <span class="jh-head"><b>This version</b><span class="jh-swap"><span class="jh-new">Dec 16, 2026 at 7:24 PM</span><span class="jh-old">Dec 9, 2026 at 8:40 PM</span></span></span>
+                      <div class="jh-text">
+                        <pre class="jh-v jh-new">Welcome to Wrenmi Journal
+
+This journal is stored in **one encrypted file** on this computer, and opens with its password. There is no account and no server.</pre>
+                        <pre class="jh-v jh-old">Welcome to Wrenmi Journal
+
+This journal is <del>kept</del> in **<del>a</del> file** on this computer, and opens with <del>a</del> password. There is no <del>cloud.</del></pre>
+                      </div>
+                    </div>
+                    <div class="jh-pane">
+                      <span class="jh-head"><b>Now</b><span>Current version</span></span>
+                      <div class="jh-text">
+                        <pre class="jh-v jh-new">Welcome to Wrenmi Journal
+
+This journal is stored in **one encrypted file** on this computer, and opens with its password. There is no account and no server.
+
+<ins>*internal links:*
+
+- [[Your password and recovery words]]
+- [[Finding your way around]]</ins></pre>
+                        <pre class="jh-v jh-old">Welcome to Wrenmi Journal
+
+This journal is <ins>stored</ins> in **<ins>one encrypted</ins> file** on this computer, and opens with <ins>its</ins> password. There is no <ins>account and no server.</ins>
+
+<ins>*internal links:*
+
+- [[Your password and recovery words]]
+- [[Finding your way around]]</ins></pre>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="jh-foot">
+                    <span class="aw-btn pink">Forget all earlier versions</span>
+                    <span class="aw-btn pink">Forget this version</span>
+                    <span class="jh-note">What the entry says now is kept as a version too, so a restore can be undone.</span>
+                    <span class="aw-btn pink">Restore this version</span>
+                    <span class="aw-btn pink">Close</span>
+                  </span>
+                </div>
+              </div>
+
+              <button type="button" class="demo-btn jw-pause" aria-label="Pause the feature tour" title="Pause the feature tour" hidden><svg class="ic"><use href="#i-pause"/></svg></button>
+            </div>
+
+            <ul class="journal-list">
+              <li data-view="write">
+                <h3><button type="button" class="jl-pick" aria-pressed="false">Write the way you like</button></h3>
+                <p>Formatting or Markdown, with tables, maths, to-dos and links between entries.</p>
+              </li>
+              <li data-view="web">
+                <h3><button type="button" class="jl-pick" aria-pressed="false">Save web pages to read offline</button></h3>
+                <p>
+                  Paste a web address and a copy of the page goes into your journal as a PDF. Paste
+                  an article and its pictures can come with it.
+                </p>
+              </li>
+              <li data-view="files">
+                <h3><button type="button" class="jl-pick" aria-pressed="false">Photos, PDFs and audio</button></h3>
+                <p>
+                  Audio plays inside the entry, PDFs open in a built-in viewer and photos open full
+                  size. Any other file can be attached too.
+                </p>
+              </li>
+              <li data-view="history">
+                <h3><button type="button" class="jl-pick" aria-pressed="false">Go back in time</button></h3>
+                <p>
+                  Every entry keeps its earlier versions. Compare them side by side and restore the
+                  one you want.
+                </p>
+              </li>
+              <li data-view="import">
+                <h3><button type="button" class="jl-pick" aria-pressed="false">Bring your old journal</button></h3>
+                <p>
+                  Import from any app that exports Markdown: the files, their folder or a ZIP. Day
+                  One, Obsidian and Joplin are just a few examples.
+                </p>
+              </li>
+              <li data-view="look">
+                <h3><button type="button" class="jl-pick" aria-pressed="false">Unleash your colours</button></h3>
+                <p>
+                  Light, dark or a mix of the two. Pick a style, an accent colour and a typeface,
+                  and change them whenever you like. It&rsquo;s your journal, so make it look the way
+                  you want.
+                </p>
+              </li>
+              <li data-view="pocket" hidden>
+                <h3><button type="button" class="jl-pick" aria-pressed="false">Your journal in your pocket</button></h3>
+                <p>
+                  Put the app and your journal on a USB stick and use them on another computer.
+                  Nothing to install, and its working files are deleted when you quit.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="section-links">
+            <a class="btn outline" href="features.html">See all features →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section desktop-section theme-light" id="desktop">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Download Wrenmi Journal</h2>
+            <p>Free for Linux, macOS 13 or newer, and 64-bit Windows.</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Operating systems" id="os-tabs">
+            <button class="tab" role="tab" aria-selected="true" data-os="linux"><span data-icon="linux"></span>Linux</button>
+            <button class="tab" role="tab" aria-selected="false" data-os="macos"><span data-icon="macos"></span>macOS</button>
+            <button class="tab" role="tab" aria-selected="false" data-os="windows"><span data-icon="windows"></span>Windows</button>
+            <button class="tab soon" role="tab" aria-disabled="true" disabled><span data-icon="android"></span>Android<small>Planned</small></button>
+            <button class="tab soon" role="tab" aria-disabled="true" disabled><span data-icon="ios"></span>iOS<small>Planned</small></button>
+          </div>
+
+          <div class="desktop-panel" role="tabpanel">
+            <div id="os-panel" class="desktop-detail"></div>
+
+            <div class="desktop-preview">
+              <div class="mock">
+                <div class="mock-top">
+                  <span class="mock-title"><img class="mock-icon" src="assets/wrenmi-icon.png" alt=""><span id="preview-title">Wrenmi Journal · Linux</span></span>
+                  <span class="dots"><i></i><i></i><i></i></span>
+                </div>
+
+                <div class="mock-grid">
+                  <div class="mock-sidebar">
+                    <div class="mock-side-title">MY VAULT</div>
+                    <div class="mock-item active">▣ &nbsp; My journal</div>
+                    <div class="mock-item">▤ &nbsp; Entries</div>
+                    <div class="mock-item">☆ &nbsp; Favourites</div>
+                    <div class="mock-item"># &nbsp; Tags</div>
+                  </div>
+
+                  <div class="mock-editor">
+                    <span class="date">15 DECEMBER</span>
+                    <strong>Ideas for a quiet weekend</strong>
+                    <p>
+                      Walk somewhere new. Bring a book. Leave time for doing absolutely nothing.
+                    </p>
+                    <span class="tag"># ideas</span>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-caption">Illustrative desktop preview</div>
+            </div>
+          </div>
+
+          <p class="system-note">
+            Needs a computer with at least 4 GB of memory. The app is not notarised by Apple or
+            signed with a Windows certificate, so both systems warn you the first time you open it.
+          </p>
+
+          <details class="verify" id="verify">
+            <summary>Check that a download is genuine <span>Optional</span></summary>
+            <div class="verify-body">
+              <p class="verify-intro">
+                You don't need to do this to use Wrenmi. It confirms the file came from us and wasn't
+                changed on the way.
+              </p>
+              <ol>
+                <li>
+                  <p>
+                    Each release includes <code>SHA256SUMS</code> with the SHA-256 of every file.
+                    Compare it with what your system prints. If they differ, don't open the file.
+                  </p>
+                  <pre><code>sha256sum &lt;file&gt;        # Linux
+shasum -a 256 &lt;file&gt;    # macOS
+Get-FileHash &lt;file&gt;     # PowerShell</code></pre>
+                </li>
+                <li>
+                  <p>
+                    A matching checksum doesn't prove who published the file. The signature does.
+                    Download <code>SHA256SUMS</code> and <code>SHA256SUMS.minisig</code> from the
+                    release and check them with
+                    <a class="textlink" href="https://jedisct1.github.io/minisign/" target="_blank" rel="noopener noreferrer">minisign</a>:
+                  </p>
+                  <pre><code>minisign -Vm SHA256SUMS -P RWSYmLNKzBR8dwNk+GOFiP359ri4kuFyhG7Pvl3KK+qxmFMkxxniJg/f</code></pre>
+                  <p>
+                    It should print <em>Signature and comment signature verified</em>. Keep a note of
+                    the key. A release signed with a different key is not ours, even if a page shows
+                    the new one.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer theme-dark">
+      <div class="shell">
+        <div class="foot-top">
+          <a class="brand" href="#top">
+            <img class="brandmark" src="assets/wrenmi-icon.png" alt="" width="28" height="28">
+            <span>Wrenmi <small>Journal</small></span>
+          </a>
+
+          <div class="footer-links">
+            <a href="use-cases.html">Prying eyes</a>
+            <a href="features.html">Features</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">Threat model</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Using it safely</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal" target="_blank" rel="noopener noreferrer">Source code</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Report a vulnerability</a>
+          </div>
+        </div>
+        <p>Free software under the GNU GPL v3.</p>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAQ | Wrenmi Journal</title>
+    <meta
+      name="description"
+      content="What Wrenmi Journal runs on, what happens if you forget your password, which security keys work, how hidden journals and backups behave, and whether it has been audited."
+    >
+    <link rel="icon" type="image/png" href="assets/wrenmi-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+
+    <header class="navwrap theme-light">
+      <nav class="shell">
+        <a class="brand" href="index.html" aria-label="Wrenmi Journal home">
+          <img class="brandmark" src="assets/wrenmi-icon.png" alt="" width="38" height="38">
+          <span>Wrenmi <small>Journal</small></span>
+        </a>
+
+        <div class="navlinks">
+          <a href="index.html#security">Security</a>
+          <a href="use-cases.html">Prying eyes</a>
+          <a href="features.html">Features</a>
+          <a href="faq.html" aria-current="page">FAQ</a>
+        </div>
+
+        <a class="btn primary" href="index.html#desktop">Download</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="page-hero theme-light">
+        <div class="shell">
+          <h1>Questions and <span>answers</span></h1>
+          <p>
+            If your question isn&rsquo;t here, the guide and the threat model, linked at the bottom
+            of the page, go into more detail.
+          </p>
+        </div>
+      </section>
+
+      <section class="faq theme-mid">
+        <div class="shell">
+
+          <div class="faq-group" id="start">
+            <h2>Getting started</h2>
+            <div class="faq-list">
+              <details class="faq-q">
+                <summary>What does it run on?</summary>
+                <div class="faq-a">
+                  <p>
+                    Linux, macOS 13 or newer, and 64-bit Windows. There&rsquo;s no phone
+                    app. Nothing is installed: you run Wrenmi from a folder or a USB stick.
+                    Unlocking a journal takes 1&nbsp;GB of memory, so the computer needs at
+                    least 4&nbsp;GB.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Why is there no phone app yet?</summary>
+                <div class="faq-a">
+                  <p>
+                    Phones work differently from computers. The planned phone app won&rsquo;t open
+                    your journal file: it will get your journals through private sync instead, so sync has
+                    to come first, and keeping a journal hidden on a phone needs its own design.
+                  </p>
+                  <p>
+                    Sync is a serious step: it&rsquo;s the first time a journal would leave your
+                    computer. It mustn&rsquo;t weaken anything the app protects today, including
+                    hidden journals. The server, and any copy it keeps, mustn&rsquo;t be able to tell
+                    how many journals a file holds or which one you&rsquo;re writing in. When it
+                    comes, sync will also work with storage you host yourself.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Sync? Weren&rsquo;t other people&rsquo;s servers the problem?</summary>
+                <div class="faq-a">
+                  <p>
+                    They are when whoever runs them can read your journal, or knows exactly whose
+                    it is. Wrenmi&rsquo;s private sync is planned to avoid both. It will be optional,
+                    and without it Wrenmi stays offline, as it is now.
+                  </p>
+                  <p>
+                    Whoever runs the server, all it will get is encrypted data it can&rsquo;t read,
+                    which doesn&rsquo;t show how many journals you have. You&rsquo;ll be able to
+                    connect over Tor, so it won&rsquo;t see your IP address either. You&rsquo;ll also
+                    be able to sync through storage you host yourself.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Does it need the internet?</summary>
+                <div class="faq-a">
+                  <p>
+                    No, and there&rsquo;s no account. Wrenmi only goes online when you save
+                    a web page, download the pictures in something you pasted, or press
+                    <em>Check for updates</em>, which contacts GitHub.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Can I bring my old journal with me?</summary>
+                <div class="faq-a">
+                  <p>
+                    If your current app can export to Markdown, as many journal and note
+                    apps can, Wrenmi can bring it in. Choose the exported
+                    folder or a ZIP of it, and your notes arrive with their pictures and the
+                    links between them. Folders inside become notebooks.
+                  </p>
+                  <p>
+                    Day One, Obsidian, Joplin and other Wrenmi journals have their own
+                    import options too. Each import goes into a new notebook, and if you
+                    import the same file twice, Wrenmi skips what&rsquo;s already there.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group" id="passwords">
+            <h2>Passwords and keys</h2>
+            <div class="faq-list">
+              <details class="faq-q">
+                <summary>What if I forget my password?</summary>
+                <div class="faq-a">
+                  <p>
+                    Then that journal stays locked. There&rsquo;s no reset, and nobody can
+                    open it for you, including the developers. The only way back in is the
+                    24 recovery words, if you made them beforehand: when you created the
+                    journal, or later in Settings &rsaquo; Security &amp; Privacy &rsaquo;
+                    Keys &amp; recovery.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Can I change my password?</summary>
+                <div class="faq-a">
+                  <p>
+                    Yes, in Settings &rsaquo; Security &amp; Privacy &rsaquo; Password &amp;
+                    locking. If the journal uses security keys, each one has to be plugged
+                    in during the change, or it&rsquo;s removed from the journal. Copies of
+                    the file made before the change still open with the old password.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Which security keys work?</summary>
+                <div class="faq-a">
+                  <p>
+                    FIDO2 keys that support the hmac-secret extension. So far Wrenmi has
+                    only been tested with a key made by Token2.
+                  </p>
+                  <p>
+                    On Windows, programs need administrator permission to use a security
+                    key, so Windows asks for it the first time a key is used after Wrenmi
+                    starts. On a computer where you can&rsquo;t give that permission, the
+                    key won&rsquo;t work.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>What if I lose my security key?</summary>
+                <div class="faq-a">
+                  <p>
+                    The password alone won&rsquo;t open that journal. Another key added to
+                    the same journal will, and so will the recovery words. A journal can
+                    have up to three keys.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group" id="hidden">
+            <h2>Hidden journals</h2>
+            <div class="faq-list">
+              <details class="faq-q">
+                <summary>How many journals can one file hold?</summary>
+                <div class="faq-a">
+                  <p>
+                    Up to three, each with its own password. Nothing in the file shows
+                    whether it holds one, two or three. The same password with a security
+                    key counts as a different password, so it can open a different journal.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Can I add a hidden journal later?</summary>
+                <div class="faq-a">
+                  <p>
+                    No. The number of journals is fixed when you create the file. To have
+                    more, you make a new file and import your journal into it.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Can someone tell that I use Wrenmi Journal?</summary>
+                <div class="faq-a">
+                  <p>
+                    Yes, if they look at the computer. The operating system records which
+                    programs ran, including from a USB stick, and Wrenmi can&rsquo;t remove
+                    those records. Because Wrenmi is known for hidden journals, using it
+                    shows that you could have one, though not that you do.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Will a hidden journal protect me if I&rsquo;m forced to unlock it?</summary>
+                <div class="faq-a">
+                  <p>
+                    That depends on the law where you are and on who is asking, not on the
+                    software. Wrenmi makes sure nothing in the file shows that another
+                    journal exists. The journal you open also has to look real, with
+                    ordinary entries written over time.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group" id="file">
+            <h2>Your journal file</h2>
+            <div class="faq-list">
+              <details class="faq-q">
+                <summary>How do I back up my journal?</summary>
+                <div class="faq-a">
+                  <p>
+                    Press <em>Save backup</em> in Settings &rsaquo; Storage &amp; Data
+                    &rsaquo; Backup. It copies the file, reads the copy back and compares
+                    the two byte for byte. A copy that doesn&rsquo;t match is deleted. You
+                    can also copy the file yourself while Wrenmi is closed.
+                  </p>
+                  <p>Either way, a backup opens with the passwords that were valid when it was made.</p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Can I keep the file in Dropbox, OneDrive or iCloud?</summary>
+                <div class="faq-a">
+                  <p>
+                    Yes. The service sees encrypted data and the file&rsquo;s size and
+                    dates. But these services keep earlier versions, and two versions from
+                    different times can show which journals were written to in between.
+                    Wrenmi shows a note when the file is in a folder like this.
+                  </p>
+                  <p>
+                    Whether that matters depends on you. If nobody is likely to come looking for a
+                    hidden journal, a synced folder is a perfectly good place for the file. If someone
+                    might, it&rsquo;s a trade between convenience and how careful you need to be, and
+                    only you know who you&rsquo;re keeping it from.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>How big is the file?</summary>
+                <div class="faq-a">
+                  <p>
+                    You choose when you create it: about 100&nbsp;MB, 500&nbsp;MB or
+                    4&nbsp;GB. The exact size varies by up to 5% at random, so it
+                    doesn&rsquo;t give away which you picked, and the journals inside share
+                    the space equally.
+                  </p>
+                  <p>
+                    It can be made bigger later but never smaller. A file that has grown
+                    shows that some journal needed the room.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Can I use it on more than one computer?</summary>
+                <div class="faq-a">
+                  <p>
+                    Yes, by carrying the file, or the app and the file together on a USB
+                    stick. There&rsquo;s no sync. Opening the same file from two computers
+                    at once, over a network drive or a synced folder, can damage it.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group" id="project">
+            <h2>The project</h2>
+            <div class="faq-list">
+              <details class="faq-q">
+                <summary>Is it free?</summary>
+                <div class="faq-a">
+                  <p>
+                    Yes. It&rsquo;s free software under the GNU GPL v3, and the source code
+                    is on GitHub.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Is it still being developed?</summary>
+                <div class="faq-a">
+                  <p>
+                    Yes. The project started in 2020 and has grown well beyond the original idea. As
+                    of December 2026, Wrenmi Journal is actively developed and maintained, and
+                    there&rsquo;s plenty on the roadmap, including an independent security audit, private
+                    sync and phone apps.
+                  </p>
+                  <p>
+                    Because Wrenmi works offline, there are far fewer ways in than in an app
+                    that&rsquo;s always online, so an older version is less exposed. Updates still
+                    matter for what you bring in, though: PDFs, pictures, imported notes and saved
+                    web pages are opened by Wrenmi&rsquo;s built-in browser engine, and fixes for it
+                    only come with new versions.
+                  </p>
+                  <p>
+                    Wrenmi doesn&rsquo;t look for updates by itself: <em>Check for updates</em> on the
+                    start screen does, when you press it.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>Has it been independently audited?</summary>
+                <div class="faq-a">
+                  <p>
+                    Not yet. An independent security audit is planned, and it&rsquo;s a major focus
+                    for the project. Until then, the source code and the full file format are public.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>What happens if Wrenmi Journal stops being developed?</summary>
+                <div class="faq-a">
+                  <p>
+                    Your journals can still be read. The file format is documented in full, and
+                    Wrenmi can save that documentation as a text file to keep with your backups
+                    (Settings &rsaquo; Storage &amp; Data &rsaquo; Backup &rsaquo; Without Wrenmi
+                    Journal). With it, the file and your password, plus your security key if the
+                    journal uses one, every entry can be decrypted without Wrenmi.
+                  </p>
+                  <p>
+                    If you lose the password or the key and have no recovery words, nothing can be
+                    recovered by anyone. That&rsquo;s deliberate: a way back in for you would also be a way in
+                    for someone else.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>What inspired Wrenmi Journal?</summary>
+                <div class="faq-a">
+                  <p>
+                    The idea that privacy is a right, for everyone. &ldquo;Nothing to hide, nothing
+                    to fear&rdquo; misses the point, because privacy is about choosing who you share
+                    things with. You tell a friend things you wouldn&rsquo;t tell your boss, and a
+                    journal is often where you write what you haven&rsquo;t told anyone yet.
+                  </p>
+                  <p>
+                    Times have changed, too. More of what people write ends up on someone
+                    else&rsquo;s servers, where it can be breached, handed over or used in ways
+                    nobody asked for. Most people will never be searched or questioned, and you
+                    don&rsquo;t need to expect the worst to want a journal that stays yours.
+                  </p>
+                  <p>If you&rsquo;d like to read more, these are good places to start:</p>
+                  <ul>
+                    <li><a class="textlink" href="https://www.privacyguides.org/en/basics/why-privacy-matters/" target="_blank" rel="noopener noreferrer">Why Privacy Matters</a> on Privacy Guides</li>
+                    <li><a class="textlink" href="https://www.youtube.com/@NaomiBrockwellTV" target="_blank" rel="noopener noreferrer">Naomi Brockwell&rsquo;s YouTube channel</a></li>
+                    <li>The EFF&rsquo;s <a class="textlink" href="https://ssd.eff.org/" target="_blank" rel="noopener noreferrer">Surveillance Self-Defense</a></li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="faq-q">
+                <summary>What does Wrenmi mean?</summary>
+                <div class="faq-a">
+                  <p>
+                    Wrenmi is named after the marsh wren
+                    (<a class="textlink" href="https://en.wikipedia.org/wiki/Marsh_wren" target="_blank" rel="noopener noreferrer"><em>Cistothorus palustris</em></a>),
+                    a little bird that builds lots of nests but only uses a few. The empty ones are thought to act as decoys, keeping predators
+                    guessing about which nest is the real one.
+                  </p>
+                  <p>
+                    Wrenmi does the same with your journals: there&rsquo;s the one you&rsquo;re happy
+                    to show, and the one you keep to yourself, tucked in among them.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer theme-dark">
+      <div class="shell">
+        <div class="foot-top">
+          <a class="brand" href="index.html">
+            <img class="brandmark" src="assets/wrenmi-icon.png" alt="" width="28" height="28">
+            <span>Wrenmi <small>Journal</small></span>
+          </a>
+
+          <div class="footer-links">
+            <a href="use-cases.html">Prying eyes</a>
+            <a href="features.html">Features</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">Threat model</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Using it safely</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal" target="_blank" rel="noopener noreferrer">Source code</a>
+            <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Report a vulnerability</a>
+          </div>
+        </div>
+        <p>Free software under the GNU GPL v3.</p>
+      </div>
+    </footer>
+  </body>
+</html>
