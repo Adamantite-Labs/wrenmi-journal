@@ -392,7 +392,8 @@ These requests send no referrer, no cookies and a plain Chromium user agent that
 application. They go through the system's proxy, and where the system is set to find one by itself,
 the network is first asked for it (a lookup of the name `wpad`). On Windows and Linux that search is
 made only when you ask for something; left alone, the application looks nothing up (measured).
-Whether Chromium searches for a proxy as the application starts on macOS was not measured.
+On macOS, left alone for a minute with automatic proxy discovery off and then on, it asked the
+network for no proxy and held no connection (measured on Apple silicon).
 Downloading pasted pictures is set to *ask* by default; the setting *never* keeps them as addresses
 and contacts nothing. Someone watching the network sees the connections, and a site can use a unique
 picture address to track the request.
