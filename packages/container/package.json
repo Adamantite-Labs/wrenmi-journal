@@ -61,7 +61,7 @@
   },
   "dependencies": {
     "@wrenmi/core": "*",
-    "@noble/ciphers": "2.4.0"
+    "@noble/ciphers": "2.5.0"
   },
   "bin": {
     "wrenmi-container": "./dist/cli.js"
