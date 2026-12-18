@@ -174,6 +174,26 @@ export default tseslint.config(
   },
 
   {
+    files: ['website/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: Object.fromEntries(
+        [
+          'addEventListener',
+          'cancelAnimationFrame',
+          'crypto',
+          'document',
+          'IntersectionObserver',
+          'location',
+          'navigator',
+          'requestAnimationFrame',
+          'window',
+        ].map((name) => [name, 'readonly']),
+      ),
+    },
+  },
+
+  {
     files: ['scripts/**/*.mjs', 'packages/*/scripts/**/*.mjs'],
     languageOptions: {
       globals: {
