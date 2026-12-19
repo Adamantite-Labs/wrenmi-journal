@@ -215,6 +215,22 @@ export class EntryRepository {
 
   #indexEntry(docId: Uint8Array, title: string, bodyState: Uint8Array): void {
     this.#db.run('DELETE FROM entries_fts WHERE doc_id = ?', [docId]);
+    this.#addToIndex(docId, title, bodyState);
+  }
+
+  // doc_id is not indexed in entries_fts, so each delete reads the whole index: clear many at once.
+  #reindexMany(docIds: readonly Uint8Array[]): void {
+    for (let at = 0; at < docIds.length; at += 500) {
+      const batch = docIds.slice(at, at + 500);
+      this.#db.run(`DELETE FROM entries_fts WHERE doc_id IN (${batch.map(() => '?').join(', ')})`, batch);
+    }
+    for (const docId of docIds) {
+      const current = this.get(docId);
+      if (current !== null && current.deletedAt === null) this.#addToIndex(docId, current.title, current.bodyState);
+    }
+  }
+
+  #addToIndex(docId: Uint8Array, title: string, bodyState: Uint8Array): void {
     this.#db.run('INSERT INTO entries_fts (doc_id, title, body) VALUES (?, ?, ?)', [
       docId,
       title,
@@ -609,6 +625,7 @@ export class EntryRepository {
 
   removeFieldValues(fieldId: string): number {
     const holding = this.#holding(fieldId);
+    const changed: Uint8Array[] = [];
     for (const { docId, keyEpoch, bodyState } of holding) {
       const next = withFieldValues(bodyState, { [fieldId]: null });
       if (next === null) continue;
@@ -617,9 +634,9 @@ export class EntryRepository {
         'UPDATE entries SET body_state_enc = ?, hlc_ts_ms = ?, hlc_counter = ?, hlc_device_id = ?, dirty = ? WHERE doc_id = ?',
         [this.#seal(docId, keyEpoch, next), hlc.wallMs, hlc.counter, hlc.deviceId, true, docId],
       );
-      const current = this.get(docId);
-      if (current !== null && current.deletedAt === null) this.#indexEntry(docId, current.title, current.bodyState);
+      changed.push(docId);
     }
+    this.#reindexMany(changed);
     return holding.length;
   }
 

@@ -212,6 +212,7 @@ describe.skipIf(!addonBuilt)('custom fields', () => {
         updatedAt: entries.get(live)!.updatedAt,
         stamped,
         found: entries.search('zanzibar').length,
+        stillFound: entries.search('stays').map((hit) => hit.title),
         listed: fields.list().map((f) => f.name),
         known: fields.known(mood),
       };
@@ -223,6 +224,7 @@ describe.skipIf(!addonBuilt)('custom fields', () => {
     expect(outcome.untouched).toEqual({});
     expect(outcome.updatedAt).toBe(outcome.stamped);
     expect(outcome.found).toBe(0);
+    expect(outcome.stillFound).toEqual(['Live']);
     expect(outcome.listed).toEqual(['Kept']);
     expect(outcome.known).toBe(false);
   });

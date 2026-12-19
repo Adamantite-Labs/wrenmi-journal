@@ -4221,7 +4221,7 @@ function Journal({
           importAsked={importAsked}
           onOpenEntry={(docId) => followLink({ kind: 'entry', docId })}
           tagsQuery={tagsQuery}
-          onClose={() => setInSettings(false)}
+          onClose={() => (inTrash ? show(false) : setInSettings(false))}
           onLock={() => void lock()}
           onLocked={onLocked}
           onChanged={() => void refresh()}
