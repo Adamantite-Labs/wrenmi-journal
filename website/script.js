@@ -128,14 +128,14 @@ const systems = {
     desc: 'A ZIP for 64-bit Windows. Nothing is installed: extract it and run.',
     files: [['Windows, x64', 'Wrenmi-Journal-win.zip']],
     firstStart:
-      'Choose <em>Extract all</em>, then open <code>Wrenmi Journal.exe</code>. If Windows shows <em>Windows protected your PC</em>, choose <em>More info</em>, then <em>Run anyway</em>. Where Smart App Control is on, Windows can block it with no way to run it.',
+      'Choose <em>Extract all</em>, then open <code>Wrenmi Journal.exe</code>. If Windows shows <em>Windows protected your PC</em>, choose <em>More info</em>, then <em>Run anyway</em>, and give it around 15 seconds to open. That&rsquo;s only the first time: after that it opens normally, and faster. Where Smart App Control is on, Windows can block it with no way to run it. <a class="howto" href="#open-on-windows"><svg class="ic" aria-hidden="true"><use href="#gd-i-help"/></svg>Show me how</a>',
   },
   macos: {
     name: 'macOS',
     desc: 'One application for Intel and Apple silicon. Needs macOS 13 or newer.',
     files: [['macOS 13+, Intel and Apple silicon', 'Wrenmi-Journal-universal-mac.zip']],
     firstStart:
-      'Unpack it and open the application. macOS refuses the first time: go to <em>System Settings &rsaquo; Privacy &amp; Security</em> and choose <em>Open Anyway</em>.',
+      'Unpack it and open the application. macOS refuses the first time: go to <em>System Settings &rsaquo; Privacy &amp; Security</em> and choose <em>Open Anyway</em>. <a class="howto" href="#open-on-mac"><svg class="ic" aria-hidden="true"><use href="#gd-i-help"/></svg>Show me how</a>',
   },
 };
 
@@ -907,11 +907,27 @@ function startFeatureTour() {
   setAutoplay(autoplay);
 }
 
+function openGuideOnDownload() {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest(`a[href^="${DOWNLOAD}/"]`);
+    if (!link) return;
+    const file = link.getAttribute('href').slice(DOWNLOAD.length + 1);
+    const os = ['macos', 'windows'].find((key) => systems[key].files.some(([, name]) => name === file));
+    if (os) window.openGuide(os, true);
+  });
+}
+
+const GUIDE_TABS = { '#open-on-mac': 'macos', '#open-on-windows': 'windows' };
+window.addEventListener('hashchange', () => {
+  if (GUIDE_TABS[location.hash]) showOS(GUIDE_TABS[location.hash]);
+});
+
 showFeature('deniability');
 const detected = detectOS();
-showOS(detected || 'linux');
+showOS(GUIDE_TABS[location.hash] || detected || 'linux');
 if (detected) offerDownload(detected);
 openVerifyFromHash();
+openGuideOnDownload();
 startDeniabilityDemo();
 startDeniabilitySwitch();
 startFeatureTour();

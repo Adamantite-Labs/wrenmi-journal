@@ -11,6 +11,8 @@
     <link rel="icon" type="image/png" href="assets/wrenmi-icon.png">
     <link rel="stylesheet" href="styles.css">
     <script src="nav.js" defer></script>
+    <script src="guides.js" defer></script>
+    <script src="faq.js" defer></script>
   </head>
 
   <body>
@@ -55,6 +57,36 @@
           <div class="faq-group" id="start">
             <h2>Getting started</h2>
             <div class="faq-list">
+              <details class="faq-q" id="mac-wont-open">
+                <summary>My Mac won&rsquo;t open the app. What do I do?</summary>
+                <div class="faq-a">
+                  <p>
+                    That&rsquo;s normal. Apple hasn&rsquo;t notarised Wrenmi Journal yet, so macOS stops
+                    it the first time. You only have to allow it once: choose <em>Done</em>, not
+                    <em>Move to Bin</em>, then <em>Open Anyway</em> in <em>System Settings &rsaquo;
+                    Privacy &amp; Security</em>.
+                  </p>
+                  <p class="faq-howto">
+                    <a class="howto" href="#open-on-mac"><svg class="ic" aria-hidden="true"><use href="#gd-i-help"/></svg>Show me how</a>
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-q" id="windows-wont-open">
+                <summary>Windows won&rsquo;t let me open the app. What do I do?</summary>
+                <div class="faq-a">
+                  <p>
+                    That&rsquo;s normal. Wrenmi Journal isn&rsquo;t signed with a Windows certificate yet,
+                    so Windows warns you the first time you open it. Choose <em>More info</em>, then
+                    <em>Run anyway</em>, and give it around 15 seconds to open. That&rsquo;s only the
+                    first time: after that it opens normally, and faster.
+                  </p>
+                  <p class="faq-howto">
+                    <a class="howto" href="#open-on-windows"><svg class="ic" aria-hidden="true"><use href="#gd-i-help"/></svg>Show me how</a>
+                  </p>
+                </div>
+              </details>
+
               <details class="faq-q">
                 <summary>What does it run on?</summary>
                 <div class="faq-a">
@@ -423,6 +455,7 @@
           <div class="footer-links">
             <a href="use-cases.html">Prying eyes</a>
             <a href="features.html">Features</a>
+            <a href="faq.html#start">If the app won&rsquo;t open</a>
             <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/threat-model.md" target="_blank" rel="noopener noreferrer">Threat model</a>
             <a href="https://github.com/Adamantite-Labs/wrenmi-journal/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Using it safely</a>
             <a href="https://github.com/Adamantite-Labs/wrenmi-journal" target="_blank" rel="noopener noreferrer">Source code</a>
