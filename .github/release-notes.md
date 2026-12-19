@@ -1,8 +1,11 @@
-The first release of Wrenmi Journal.
+Routine update. Install it when convenient.
 
-<!-- From 1.0.1 on, the first line is one of two: "Routine update. Install it when convenient." or "Security update. Please install it soon.", followed by a Changes section. -->
+<!-- For a security release, replace the line above with: Security update. Please install it soon. -->
 
-A private journal for Linux, macOS and Windows, kept in one encrypted file on your own computer. It needs no account and runs without being installed. Before you rely on it, read [what it protects against and what it does not](https://github.com/Adamantite-Labs/wrenmi-journal#read-before-you-rely-on-it).
+## Changes
+
+- Deleting a field no longer makes the app look frozen. The dialog shows "Deleting…" until it's done, and it takes less than half as long when many entries use the field.
+- Leaving Settings after opening it from the trash now goes back to the journal, not the trash.
 
 ## Download
 
