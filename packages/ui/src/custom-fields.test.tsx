@@ -11,6 +11,7 @@ import { fieldValuesIn, inScope, setValueInDoc, valueWords } from './fields.js';
 import * as Y from 'yjs';
 import { ImportReview } from './ImportReview.js';
 import { openJournal, openSettings } from './test-nav.js';
+import type { Transport } from './transport.js';
 
 afterEach(cleanup);
 
@@ -81,6 +82,35 @@ describe('Settings › Fields', () => {
     expect(within(dialog).getByText('No entry has a value for it.')).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Delete field' }));
     await waitFor(() => expect(within(list).queryByText('Mood')).toBeNull());
+  });
+
+  it('keeps the delete dialog open, its buttons off, until the field is gone', async () => {
+    const backend = fakeBackend({ fields: [field({ fieldId: MOOD, name: 'Mood', type: 'text', position: 0 })] });
+    let release = (): void => undefined;
+    const held: Transport = {
+      request: (method, path, body) =>
+        method === 'DELETE' && path.startsWith('/fields/')
+          ? new Promise((resolve) => {
+              release = () => resolve(backend.request(method, path, body));
+            })
+          : backend.request(method, path, body),
+    };
+    await openSettings(held, 'Journal Fields');
+    const list = await screen.findByRole('list', { name: 'Fields' });
+    await userEvent.click(within(list).getByRole('button', { name: 'Delete' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Delete the field Mood' });
+    const [cancel, confirm] = within(dialog).getAllByRole('button');
+    await userEvent.click(confirm!);
+
+    await waitFor(() => expect(confirm).toHaveProperty('disabled', true));
+    expect(cancel).toHaveProperty('disabled', true);
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByRole('dialog', { name: 'Delete the field Mood' })).toBe(dialog);
+    expect(within(list).getByText('Mood')).toBeTruthy();
+
+    release();
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Delete the field Mood' })).toBeNull());
+    expect(within(list).queryByText('Mood')).toBeNull();
   });
 });
 

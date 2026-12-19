@@ -250,6 +250,32 @@ describe('the trash is not a second editor', () => {
   });
 });
 
+describe('settings opened from the trash', () => {
+  it('goes back to the journal, not the trash, however settings is left', async () => {
+    const backend = fakeBackend();
+    backend.seed({ docId: 'a'.repeat(32), title: 'Thrown away' });
+    backend.seed({ docId: 'b'.repeat(32), title: 'Still here' });
+    await openJournal(backend);
+    await trashByMenu('Thrown away');
+
+    const ways = [
+      () => userEvent.click(within(screen.getByRole('navigation', { name: 'Settings sections' })).getByRole('button', { name: 'Journal' })),
+      () => userEvent.click(screen.getByRole('button', { name: 'Back to the journal' })),
+      () => userEvent.keyboard('{Escape}'),
+    ];
+    for (const leave of ways) {
+      await goToTrash();
+      await within(trash()).findByRole('button', { name: 'Restore Thrown away' });
+      await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+      await screen.findByRole('heading', { name: 'Settings', level: 1 });
+      await leave();
+      await screen.findByRole('button', { name: /^Still here/ });
+      expect(screen.queryByRole('list', { name: 'Entries in the trash' })).toBeNull();
+      expect(screen.getByRole('button', { name: 'Trash' })).toBeTruthy();
+    }
+  });
+});
+
 describe('restoring by right-click', () => {
   const rightClick = (on: HTMLElement) => fireEvent.contextMenu(on);
 

@@ -70,6 +70,7 @@ export function FieldsSettings({ transport }: { transport: Transport }) {
   };
   const problemAt = (at: string): string | null => (problem?.at === at ? problem.text : null);
   const [deleting, setDeleting] = useState<{ field: FieldDefinition; entries: number } | null>(null);
+  const [removing, setRemoving] = useState(false);
 
   const reload = useCallback(async () => {
     const [got, books] = await Promise.all([
@@ -282,21 +283,25 @@ export function FieldsSettings({ transport }: { transport: Transport }) {
             </p>
             <p className="warn">This cannot be undone.</p>
             <div className="row modal-actions">
-              <button type="button" className="secondary" data-escape onClick={() => setDeleting(null)}>
+              <button type="button" className="secondary" data-escape disabled={removing} onClick={() => setDeleting(null)}>
                 Cancel
               </button>
               <button
                 type="button"
                 className="danger"
                 autoFocus
+                disabled={removing}
                 onClick={() => {
                   const { field } = deleting;
-                  setDeleting(null);
-                  void attempt(() => call(transport, 'DELETE', `/fields/${field.fieldId}`));
+                  setRemoving(true);
+                  void attempt(() => call(transport, 'DELETE', `/fields/${field.fieldId}`)).finally(() => {
+                    setRemoving(false);
+                    setDeleting(null);
+                  });
                 }}
               >
                 <BinIcon />
-                Delete field
+                {removing ? 'Deleting…' : 'Delete field'}
               </button>
             </div>
           </div>
